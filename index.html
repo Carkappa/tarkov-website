@@ -187,7 +187,19 @@
           </div>
           <div class="hint">The <code>Logs</code> folder in your game install, e.g. <code>C:\Battlestate Games\Escape from Tarkov\Logs</code>.
             Pick <code>Logs</code> itself, not one of the <code>log_…</code> folders inside it (picking the game folder works too).
-            Used to switch maps when a raid starts and to detect PVE / PVP.</div>
+            Used to switch maps when a raid starts, to detect PVE / PVP and to sync your quests.</div>
+          <div class="log-sync">
+            <label class="row row-check"><input type="checkbox" id="set-log-sync" checked />
+              <span><b>Quest sync from logs</b>: quests you accept in the game are tracked on the map, quests you hand in are marked Done,
+                failed ones Skipped, and the quests before them are marked Done too. PVP and PVE are kept apart.</span></label>
+            <div id="set-log-state" class="log-state" role="status">Connect the Logs folder above to sync quests from the game.</div>
+            <div class="dir-row">
+              <button type="button" id="set-log-refresh" title="Read the quest messages in every game session again">Read again</button>
+              <button type="button" id="set-log-prestige" title="Your character was reset by a wipe or a prestige: pick when, so the old character's quests stop counting">New wipe or prestige…</button>
+            </div>
+            <div class="hint">The game only keeps logs of recent sessions, so mark older quests yourself: <b>Done</b> on a quest marks the ones before it too.
+              Quests you skipped yourself are left alone.</div>
+          </div>
           <div id="set-folders-unsupported" class="hint warn" hidden>This browser can't watch folders. Use Chrome or Edge, or use <b>Load screenshot</b> in the top bar.</div>
         </section>
       </div>
@@ -258,6 +270,25 @@
           </div>
           <div class="hint" id="data-state"></div>
         </section>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Quest sync: the logs show a reset character (PVP wipe or prestige). Opened by renderer/map.js askPrestigeNotice. -->
+  <dialog id="prestige-dialog" class="qls-dialog prestige-dialog" aria-labelledby="prestige-title">
+    <form method="dialog">
+      <h2 id="prestige-title">New wipe or prestige?</h2>
+      <p id="prestige-text" class="prestige-text"></p>
+      <label class="prestige-time">New character started <input type="datetime-local" id="prestige-time" /></label>
+      <ul class="qls-list">
+        <li><b>Start from this time</b>: clears your quest marks for this mode, then quest sync rebuilds them from the game logs after this time.</li>
+        <li><b>Keep everything</b>: reads all the logs as they are.</li>
+      </ul>
+      <p class="qls-note">You can change this later: Settings → Game folders → New wipe or prestige.</p>
+      <div class="dialog-actions">
+        <button value="cancel">Not now</button>
+        <button value="keep">Keep everything</button>
+        <button value="cutoff" class="primary">Start from this time</button>
       </div>
     </form>
   </dialog>

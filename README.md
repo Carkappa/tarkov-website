@@ -9,6 +9,9 @@ It is a single-player web conversion of the open-source desktop app
 - **Map**: extracts, transits, bosses, locked doors and their keys, loot containers, hazards. The legend chooses what is shown.
 - **Your position**: from game screenshots. EFT puts your coordinates in the screenshot file name.
 - **Quests**: grouped by trader or by map. Checking a quest draws its objectives on the map.
+- **Quest sync from game logs**: with the Logs folder connected, quests you accept in the game are tracked,
+  quests you hand in are marked Done (with the quests before them), and failed ones are skipped. PVP and PVE are kept apart.
+  After a wipe or prestige the site asks once and then ignores the old character's entries.
 - **Progress**: overall and per-trader progress, plus the quests you can take now.
 - **Library**: items, ammo, armor, keys, hideout, crafts, barters and bosses, with flea and trader prices.
 - **Drawings**: pen, route, line, arrow and shapes, saved per map.
@@ -35,6 +38,10 @@ Click **Connect game** and choose your `Documents\Escape from Tarkov\Screenshots
 **Disconnect** next to each folder stops following it.
 With both connected, the site follows the map you load into and moves your marker each time you take a screenshot
 (the default screenshot key is Print Screen). Firefox and Safari can't watch folders; use **Load screenshot** there instead.
+
+The Logs folder also feeds **quest sync** (Settings → Game folders). It reads the quest messages in every session the game kept,
+then follows the current session while you play. The game only keeps recent sessions, so mark older quests yourself:
+**Done** on a quest marks the quests before it too. **Clear all quests** also makes sync ignore log entries from before that moment.
 
 ## Running it locally
 

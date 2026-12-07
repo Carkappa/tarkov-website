@@ -7,12 +7,14 @@
 // plus the "which mode am I playing" scan from main.js (detectGameModeUncached).
 //
 // In:  {type:'watch', kind, handle, autoDelete?} | {type:'unwatch', kind} | {type:'auto-delete', on}
-//      {type:'detect-mode', id}
+//      {type:'detect-mode', id} | {type:'quest-rescan', id}
 // Out: {type:'status', kind, status} | {type:'position', pos} | {type:'log-event', ev}
 //      {type:'mode', id, mode, detail}
+//      {type:'quest-events', events, reset?, info?, live?, id?}  (quest notifications, see lib/quest-events.js)
 import { parseScreenshotFilename, parseLogLine } from './lib/parsers.js';
 import { SESSION_DIR_RE } from './lib/constants.js';
 import { resolveModeSignals } from './lib/game-mode.js';
+import { parseQuestEvents, modeTimelineFromText, modeFromBackendText, modeAt } from './lib/quest-events.js';
 
 const SHOT_POLL_MS = 1000;
 const LOG_POLL_MS = 700;
@@ -217,6 +219,11 @@ async function scanLogs() {
       logs.needSync = false;
       if (!logs.sawMapEvent) await syncLastMap(logs.current);
     }
+    if (!qlog.started) {
+      qlog.started = true;
+      runQuestHistory(null);
+    }
+    await tailQuestNotes();
   } catch (e) {
     post({ type: 'status', kind: 'logs', status: { state: 'error', name: logs.handle && logs.handle.name, error: String((e && e.message) || e) } });
   } finally {
@@ -234,6 +241,167 @@ async function watchLogs(handle) {
 function unwatchLogs() {
   clearInterval(logs.timer);
   Object.assign(logs, { handle: null, timer: null, sessions: [], sessionsAt: 0, current: null, tails: new Map() });
+  resetQuestLog();
+}
+
+// ---------------------------------------------------------------------------
+// Quest notifications (push-notifications_*.log): history on connect, then the current session live.
+// Port of upstream src/quest-events.js scanLogRoot + src/quest-log-watcher.js.
+// ---------------------------------------------------------------------------
+const QUEST_FILE_CAP = 8 * 1024 * 1024;        // per notification file: its last 8 MB
+const QUEST_TOTAL_CAP = 96 * 1024 * 1024;      // all sessions together, newest first
+const QUEST_LIVE_CAP = 4 * 1024 * 1024;        // one live read
+const QUEST_CARRY = 8 * 1024;                  // text kept from the last live read: a message cut in half
+const QUEST_MAX_SESSIONS = 300;
+const MODE_HEAD = 2 * 1024 * 1024;
+const MODE_TAIL = 2 * 1024 * 1024;
+
+const qlog = {
+  gen: 0,                // bumped on unwatch: a scan still running for the old folder throws its result away
+  started: false,
+  ready: false,          // history read: live reads may start
+  scanning: null,        // promise of the running history scan
+  seen: new Set(),       // event ids already sent
+  live: null,            // { session, file: {name, handle}, pos, carry, decoder, lookedAt }
+  timelines: new Map(),  // session name -> { key, timeline }
+};
+
+function resetQuestLog() {
+  Object.assign(qlog, { gen: qlog.gen + 1, started: false, ready: false, scanning: null, seen: new Set(), live: null, timelines: new Map() });
+}
+
+async function notificationFiles(dir) {
+  const push = [];
+  const out = [];
+  for await (const [name, h] of dir.entries()) {
+    if (h.kind !== 'file') continue;
+    if (/push-notifications_\d+\.log$/i.test(name)) push.push({ name, handle: h });
+    else if (/output_\d+\.log$/i.test(name)) out.push({ name, handle: h });
+  }
+  // output_*.log repeats the same notifications: only read it when there's no push-notifications log.
+  return (push.length ? push : out).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+async function readText(file, from, to) {
+  return new TextDecoder('utf-8').decode(await file.slice(from, to).arrayBuffer());
+}
+
+/** When was which mode played in this session ("Session mode:" lines; game server host as fallback). */
+async function sessionTimeline(session) {
+  const files = [];
+  for await (const [name, h] of session.handle.entries()) {
+    if (h.kind === 'file' && /(application|backend)_\d+\.log$/i.test(name)) files.push({ name, file: await h.getFile() });
+  }
+  files.sort((a, b) => a.name.localeCompare(b.name));
+  const key = files.map((f) => `${f.name}:${f.file.size}`).join('|');
+  const hit = qlog.timelines.get(session.name);
+  if (hit && hit.key === key) return hit.timeline;
+  let timeline = [];
+  for (const f of files.filter((x) => /application_\d+\.log$/i.test(x.name))) {
+    const size = f.file.size;
+    const text = size <= MODE_HEAD + MODE_TAIL
+      ? await readText(f.file, 0, size)
+      : `${await readText(f.file, 0, MODE_HEAD)}\n${await readText(f.file, size - MODE_TAIL, size)}`;
+    timeline.push(...modeTimelineFromText(text));
+  }
+  timeline.sort((a, b) => a.ts - b.ts);
+  if (!timeline.length) {
+    for (const f of files.filter((x) => /backend_\d+\.log$/i.test(x.name))) {
+      const mode = modeFromBackendText(await readText(f.file, 0, Math.min(f.file.size, 512 * 1024)));
+      if (mode) { timeline = [{ ts: 0, mode }]; break; }
+    }
+  }
+  if (qlog.timelines.size > 64) qlog.timelines.clear();
+  qlog.timelines.set(session.name, { key, timeline });
+  return timeline;
+}
+
+/** Every session the game kept, newest first, within the byte budget. */
+async function scanQuestHistory(root) {
+  const sessions = (await listSessions(root)).slice(0, QUEST_MAX_SESSIONS);
+  const seen = new Set();
+  const events = [];
+  const info = { sessions: sessions.length, read: 0, skipped: 0, cutFiles: 0, truncated: 0, badJson: 0, at: Date.now() };
+  let budget = QUEST_TOTAL_CAP;
+  for (let rank = 0; rank < sessions.length; rank++) {
+    if (budget <= 0) { info.skipped = sessions.length - rank; break; }
+    const s = sessions[rank];
+    const files = await notificationFiles(s.handle);
+    if (!files.length) continue;
+    info.read++;
+    let timeline = null;
+    for (const f of files) {
+      const file = await f.handle.getFile();
+      const cap = Math.min(QUEST_FILE_CAP, budget);
+      const from = Math.max(0, file.size - cap);
+      let text = await readText(file, from, file.size);
+      budget -= file.size - from;
+      if (from > 0) { info.cutFiles++; text = text.slice(text.indexOf('\n') + 1); }
+      const stats = { truncated: 0, badJson: 0 };
+      const found = parseQuestEvents(text, { seen, stats });
+      info.truncated += stats.truncated;
+      info.badJson += stats.badJson;
+      if (!found.length) continue;
+      if (!timeline) timeline = await sessionTimeline(s);
+      for (const ev of found) events.push({ ...ev, mode: modeAt(timeline, ev.dt), session: s.name, rank });
+    }
+  }
+  return { events, seen, info };
+}
+
+/** Read the history (again) and send it as a fresh list. `id` answers a "read again" request. */
+function runQuestHistory(id) {
+  const gen = qlog.gen;
+  const prev = qlog.scanning || Promise.resolve();
+  const run = prev.catch(() => {}).then(async () => {
+    if (gen !== qlog.gen || !logs.handle) return;
+    qlog.ready = false;
+    try {
+      const r = await scanQuestHistory(logs.handle);
+      if (gen !== qlog.gen) return;
+      qlog.seen = r.seen;
+      post({ type: 'quest-events', reset: true, events: r.events, info: r.info, id });
+    } catch (e) {
+      if (gen !== qlog.gen) return;
+      post({ type: 'quest-events', reset: false, events: [], error: String((e && e.message) || e), id });
+    } finally {
+      if (gen === qlog.gen) qlog.ready = true;
+    }
+  });
+  qlog.scanning = run;
+  return run;
+}
+
+/** New notifications in the current session's push-notifications log. */
+async function tailQuestNotes() {
+  const cur = logs.current;
+  if (!cur || !qlog.ready) return;
+  let L = qlog.live;
+  if (!L || L.session !== cur.name) L = qlog.live = { session: cur.name, file: null, pos: 0, carry: '', decoder: null, lookedAt: 0 };
+  if (!L.file) {
+    if (Date.now() - L.lookedAt < 3000) return;
+    L.lookedAt = Date.now();
+    const f = (await notificationFiles(cur.handle)).find((x) => /push-notifications_/i.test(x.name));
+    if (!f) return;
+    Object.assign(L, { file: f, pos: 0, carry: '', decoder: new TextDecoder('utf-8') });
+  }
+  const file = await L.file.handle.getFile();
+  if (file.size < L.pos) Object.assign(L, { pos: 0, carry: '', decoder: new TextDecoder('utf-8') });   // rewritten
+  if (file.size === L.pos) return;
+  let from = L.pos;
+  if (file.size - from > QUEST_LIVE_CAP) {
+    Object.assign(L, { carry: '', decoder: new TextDecoder('utf-8') });
+    from = file.size - QUEST_LIVE_CAP;
+  }
+  const chunk = L.decoder.decode(await file.slice(from, file.size).arrayBuffer(), { stream: true });
+  L.pos = file.size;
+  const text = L.carry + chunk;
+  L.carry = text.slice(-QUEST_CARRY);
+  if (qlog.seen.size > 100000) qlog.seen = new Set();
+  const found = parseQuestEvents(text, { seen: qlog.seen });
+  if (!found.length) return;
+  const timeline = await sessionTimeline(cur);
+  post({ type: 'quest-events', live: true, events: found.map((ev) => ({ ...ev, mode: modeAt(timeline, ev.dt), session: cur.name, rank: 0 })) });
 }
 
 // ---------------------------------------------------------------------------
@@ -288,6 +456,10 @@ self.addEventListener('message', async (e) => {
     else if (msg.type === 'unwatch' && msg.kind === 'logs') unwatchLogs();
     else if (msg.type === 'auto-delete') shots.autoDelete = !!msg.on;
     else if (msg.type === 'detect-mode') post({ type: 'mode', id: msg.id, ...(await detectMode()) });
+    else if (msg.type === 'quest-rescan') {
+      if (!logs.handle) post({ type: 'quest-events', reset: false, events: [], error: 'Logs folder not connected', id: msg.id });
+      else { qlog.started = true; await runQuestHistory(msg.id); }
+    }
   } catch (err) {
     post({ type: 'status', kind: msg.kind || 'logs', status: { state: 'error', error: String((err && err.message) || err) } });
   }

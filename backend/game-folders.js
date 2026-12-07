@@ -78,6 +78,7 @@ export function createGameFolders(hooks) {
   let worker = null;
   let modeSeq = 0;
   const modeWaiters = new Map();
+  const questWaiters = new Map();
 
   function emit() { hooks.onStatus({ ...status, screenshots: { ...status.screenshots }, logs: { ...status.logs } }); }
   function setStatus(kind, s) { status[kind] = s; emit(); }
@@ -97,6 +98,11 @@ export function createGameFolders(hooks) {
         const done = modeWaiters.get(msg.id);
         modeWaiters.delete(msg.id);
         if (done) done({ mode: msg.mode, detail: msg.detail });
+      }
+      else if (msg.type === 'quest-events') {
+        if (handles.logs && hooks.onQuestEvents) hooks.onQuestEvents(msg);
+        const done = msg.id != null ? questWaiters.get(msg.id) : null;
+        if (done) { questWaiters.delete(msg.id); done(msg); }
       }
     });
     worker.addEventListener('error', (e) => console.error('[folders] worker error', e.message || e));
@@ -193,6 +199,17 @@ export function createGameFolders(hooks) {
     });
   }
 
+  /** Read the quest notifications in every session again; resolves with the worker's answer (or null). */
+  function rescanQuests() {
+    if (!worker || status.logs.state !== 'watching') return Promise.resolve(null);
+    const id = ++modeSeq;
+    return new Promise((resolve) => {
+      questWaiters.set(id, resolve);
+      worker.postMessage({ type: 'quest-rescan', id });
+      setTimeout(() => { if (questWaiters.delete(id)) resolve(null); }, 60000);
+    });
+  }
+
   /** Stop following a folder and forget it: it isn't resumed on the next visit until connected again. */
   async function disconnect(kind) {
     if (!KINDS.includes(kind)) return;
@@ -206,5 +223,5 @@ export function createGameFolders(hooks) {
     for (const kind of KINDS) await disconnect(kind);
   }
 
-  return { init, connect, connectHandle, disconnect, setAutoDelete, detectMode, forgetAll, status: () => status };
+  return { init, connect, connectHandle, disconnect, setAutoDelete, detectMode, rescanQuests, forgetAll, status: () => status };
 }

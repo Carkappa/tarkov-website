@@ -111,6 +111,23 @@ function detectPrestige(events, names) {
   }
   if (!allStarts.length) return empty;
 
+  // Web fork: a quest accepted again after it was **completed** can only happen on a fresh character
+  // (a PVP wipe or a prestige); failing and retrying never completes it in between. This catches
+  // wipes too, where the six starter quests above aren't handed out in one batch.
+  const reaccepted = [];
+  for (const [id, arr] of timeline) {
+    const sorted = [...arr].sort((a, b) => a.dt - b.dt);
+    let completedAt = 0;
+    for (const x of sorted) {
+      if (x.kind === 'completed') completedAt = x.dt;
+      else if (x.kind === 'started' && completedAt && x.dt > completedAt) {
+        reaccepted.push({ questId: id, name: nameOf(id) || id, count: 2, lastAt: x.dt });
+        break;
+      }
+    }
+  }
+  reaccepted.sort((a, b) => a.lastAt - b.lastAt);
+
   // ① 找出"**解释不了的**重新接取"：两次接取之间既没完成也没失败，才说明上一世的东西凭空没了。
   //
   // 用户 2026-11-23 明确：**任务失败后重新接取不算转生**，而且这种任务不少。
@@ -136,7 +153,7 @@ function detectPrestige(events, names) {
       lastAt: firstUnexplained,   // 第一次"解释不了"的接取时间，最接近转生那一刻
     });
   }
-  if (!repeated.length) {
+  if (!repeated.length && !reaccepted.length) {
     return { ...empty, count: allStarts.length, batches: 1, names: [] };
   }
   repeated.sort((a, b) => a.lastAt - b.lastAt);
@@ -178,6 +195,19 @@ function detectPrestige(events, names) {
   // 代价是"转生后还没接新手任务"时漏判 —— 漏判只是任务列表多几条旧的，
   // 误判却可能让人去点「删除转生前日志」（不可恢复）。宁可漏。
   const confirmed = batches >= 2;
+  if (!confirmed && reaccepted.length) {
+    // The cutoff defaults to the first such re-accept (the new character's first quests);
+    // the dialog lets the player move it.
+    return {
+      prestige: true,
+      at: reaccepted[0].lastAt,
+      source: 'reaccepted',
+      repeated: reaccepted.slice(0, 5),
+      batches,
+      count: allStarts.length,
+      names: [...used],
+    };
+  }
   return {
     prestige: confirmed,
     at: confirmed ? at : null,

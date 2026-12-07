@@ -18,6 +18,7 @@ import { quaternionToEuler } from './lib/projection.js';
 import { createRaidAlerts } from './lib/raid-alerts.js';
 import * as libraryPanel from './library-panel.js';
 import { createGameFolders } from './game-folders.js';
+import { buildQuestLogProgress } from './lib/quest-events.js';
 
 function createApi() {
   let settings = loadSettings();
@@ -86,7 +87,9 @@ function createApi() {
     broadcastQueued = true;
     queueMicrotask(() => {
       broadcastQueued = false;
-      emit('state', snapshot());
+      const snap = snapshot();
+      state.questReset = null;   // a one-off signal: later state events must not clear the quests again
+      emit('state', snap);
     });
   }
 
@@ -230,6 +233,53 @@ function createApi() {
     broadcast({ logSummary: { ...(state.logSummary || {}), lastEvent: ev } });
   }
 
+  // ---- quest sync from the game's notification logs (port of upstream main.js questLog*) ----
+  const QUEST_LOG_MAX_EVENTS = 20000;
+  const questLog = { events: [], ids: new Set(), info: null, liveSeq: 0, error: null };
+  function questLogCutoffs() {
+    const c = settings.questLogCutoff;
+    return c && typeof c === 'object' && !Array.isArray(c) ? c : {};
+  }
+  function rebuildQuestLog(live) {
+    if (!questLog.info && !questLog.events.length) { broadcast({ questLogProgress: null }); return; }
+    const p = buildQuestLogProgress(questLog.events, { cutoffs: questLogCutoffs() });
+    p.info = questLog.info;
+    p.error = questLog.error;
+    if (live && live.length) { p.live = live; p.liveSeq = ++questLog.liveSeq; }
+    broadcast({ questLogProgress: p });
+  }
+  function onQuestEvents(msg) {
+    questLog.error = msg.error || null;
+    if (msg.reset) {
+      questLog.events = (msg.events || []).slice(-QUEST_LOG_MAX_EVENTS);
+      questLog.ids = new Set(questLog.events.map((ev) => ev.eventId).filter(Boolean));
+      questLog.info = msg.info || null;
+      rebuildQuestLog(null);
+      return;
+    }
+    const added = [];
+    for (const ev of msg.events || []) {
+      if (!ev || !ev.questId) continue;
+      if (ev.eventId && questLog.ids.has(ev.eventId)) continue;
+      if (ev.eventId) questLog.ids.add(ev.eventId);
+      questLog.events.push(ev);
+      added.push(ev);
+    }
+    if (questLog.events.length > QUEST_LOG_MAX_EVENTS) questLog.events.splice(0, questLog.events.length - QUEST_LOG_MAX_EVENTS);
+    if (added.length || msg.error) rebuildQuestLog(msg.live ? added : null);
+  }
+  function clearQuestLog() {
+    Object.assign(questLog, { events: [], ids: new Set(), info: null, error: null });
+    broadcast({ questLogProgress: null });
+  }
+  function setQuestLogCutoff(mode, at) {
+    const next = { ...questLogCutoffs() };
+    if (Number.isFinite(at) && at > 0) next[mode] = at;
+    else delete next[mode];
+    settings = applyPatch(settings, { questLogCutoff: next });
+    saveSettings(settings);
+  }
+
   const folders = createGameFolders({
     onStatus: (f) => {
       const logsJustConnected = f.logs.state === 'watching' && (!state.folders || state.folders.logs.state !== 'watching');
@@ -237,6 +287,7 @@ function createApi() {
       broadcast({ folders: f });
       if (logsJustConnected) refreshGameMode({ fromLogs: true });
       if (logsJustRemoved) {
+        clearQuestLog();
         // "Auto" mode falls back to the default once nothing is reading the logs.
         state.gameModeLogs = null;
         state.gameModeDetail = null;
@@ -245,11 +296,9 @@ function createApi() {
     },
     onPosition: (pos) => applyPosition(pos),
     onLogEvent: (ev) => applyLogEvent(ev),
+    onQuestEvents: (msg) => onQuestEvents(msg),
     getAutoDelete: () => !!settings.autoDeleteScreenshots,
   });
-
-  // Desktop-only features that have no browser equivalent resolve to "not available".
-  const unavailable = async () => null;
 
   const api = {
     // state & settings
@@ -344,12 +393,34 @@ function createApi() {
     onPricesUpdated: (cb) => on('prices:updated', cb),
 
     // quests
-    clearAllQuests: async () => {
-      broadcast({ questLogProgress: null });
+    // "Clear all quests": log entries from before now no longer count for that mode,
+    // otherwise quest sync would put everything straight back.
+    clearAllQuests: async (opts) => {
+      const mode = opts && isMode(opts.mode) ? opts.mode : null;
+      if (mode) setQuestLogCutoff(mode, Date.now());
+      rebuildQuestLog(null);
       return { ok: true };
     },
-    questLogSync: unavailable,
-    questLogCutoff: unavailable,
+    // "Read again": scan every session's notifications again. null = the Logs folder isn't connected.
+    questLogSync: async () => {
+      const logs = folders.status().logs;
+      if (!logs || logs.state !== 'watching') return null;
+      await folders.rescanQuests();
+      return state.questLogProgress;
+    },
+    // After a prestige or a new wipe: ignore that mode's notifications before `at` (ms); no `at` = undo.
+    // The desktop app could also delete the old log folders; the site only reads the folder.
+    questLogCutoff: async (msg) => {
+      const mode = msg && isMode(msg.mode) ? msg.mode : null;
+      if (!mode) return { ok: false, error: 'Unknown game mode' };
+      const at = Number(msg.at);
+      const valid = Number.isFinite(at) && at > 0;
+      setQuestLogCutoff(mode, valid ? at : null);
+      const removed = valid ? questLog.events.filter((ev) => ev.mode === mode && ev.dt > 0 && ev.dt < at).length : 0;
+      if (valid) broadcast({ questReset: { mode, at, removed, seq: Date.now() } });
+      rebuildQuestLog(null);
+      return { ok: true, cutoff: valid ? at : null, deleted: 0, removed };
+    },
 
     // links
     openExternal: async (url) => {

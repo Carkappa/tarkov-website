@@ -1070,8 +1070,12 @@ async function applyMainState(s) {
   }
   if (s.gameModeSource !== undefined) state.gameModeSource = s.gameModeSource;
   if (s.gameModeDetail !== undefined) state.gameModeDetail = s.gameModeDetail;
-  if (s.questReset) resetQuestProgress(s.questReset);
-  if (s.questLogProgress !== undefined) applyQuestLogProgress(s.questLogProgress);
+  // Every state event carries the whole state: only act on a reset / log result that is new.
+  if (s.questReset && s.questReset.seq !== quest.lastResetSeq) {
+    quest.lastResetSeq = s.questReset.seq;
+    resetQuestProgress(s.questReset);
+  }
+  if (s.questLogProgress !== undefined && s.questLogProgress !== state.questLogProgress) applyQuestLogProgress(s.questLogProgress);
   if (modeEl) {
     const mode = s.gameMode || 'pve';
     const srcTxt = s.gameModeSource === 'logs' ? 'logs' : s.gameModeSource === 'config' ? 'locked' : 'default';
@@ -1089,6 +1093,7 @@ async function applyMainState(s) {
   if (s.folders) {
     state.folders = s.folders;
     renderFolderStatus();
+    paintLogState();
     const label = (f) => !f || f.state === 'none' ? 'not connected'
       : f.state === 'watching' ? 'connected'
       : f.state === 'needs-permission' ? 'click to allow' : f.state;
@@ -2116,8 +2121,18 @@ const QUEST_UI_DEFAULT = {
 };
 const MAX_DRAWN_TASKS = 40; // 一张图上同时画太多任务会糊成一片，超出只在列表里提示
 
-/** 已经处理过的转生提示（key = 模式@切点时间戳），避免每次刷新都弹 */
-const prestigeDismissed = new Set();
+/**
+ * Prestige / new-wipe prompts already answered ("mode@time"), so it isn't asked on every visit.
+ * Saved with the settings (questLogDismissed); the desktop app only remembered it until restart.
+ */
+const prestigeDismissed = {
+  has: (key) => Array.isArray(state.cfg && state.cfg.questLogDismissed) && state.cfg.questLogDismissed.includes(key),
+  add: (key) => {
+    const list = [...((state.cfg && Array.isArray(state.cfg.questLogDismissed)) ? state.cfg.questLogDismissed : []), key].slice(-20);
+    state.cfg = { ...(state.cfg || {}), questLogDismissed: list };
+    api.setConfig({ questLogDismissed: list });
+  },
+};
 
 /**
  * 用户**主动取消勾选**过的任务 id（用户 2026-11-30）。
@@ -2217,15 +2232,14 @@ function applyQuestProgress(mode) {
  */
 function resetQuestProgress(info) {
   try {
-    quest.checked.clear();
-    if (questLine.done) questLine.done.clear();
-    if (questLine.skip) questLine.skip.clear();
-    if (questLine.ignored) questLine.ignored.clear();
-    refreshQuests();
+    // The reset is for one mode; it may not be the one on screen.
+    const target = info && info.mode ? normMode(info.mode) : quest.progressMode;
+    const p = quest.byMode && quest.byMode[target];
+    if (!p) return;
+    for (const set of [p.checked, p.done, p.doneSkip, p.ignored]) if (set) set.clear();
+    if (quest.dump) refreshQuests();
     saveQuestCfg();
     qlRepaintSoon();
-    const n = info && info.removed ? ` (removed ${info.removed} pre-prestige log entries)` : '';
-    storyToast(`Cleared checked / completed / failed quests${n}`);
   } catch {}
 }
 
@@ -2239,60 +2253,145 @@ function paintLogState() {
   const el = $('#set-log-state');
   if (!el) return;
   const p = state.questLogProgress;
+  const logs = state.folders && state.folders.logs;
+  const off = quest.ui && quest.ui.logSync === false;
+  if (!logs || logs.state !== 'watching') {
+    el.textContent = 'Connect the Logs folder above to sync quests from the game.';
+    return;
+  }
   if (!p || !p.at) {
-    el.textContent = 'No logs read yet. Check that the Logs folder above is connected.';
+    el.textContent = 'Reading the logs…';
     return;
   }
   const t = new Date(p.at).toLocaleTimeString('en-US', { hour12: false });
   const n = Number(p.count) || 0;
-  const off = quest.ui && quest.ui.logSync === false;
-  el.textContent = `${off ? 'Paused · ' : ''}last read ${t} · ${n} quest events`;
+  const mode = normMode(quest.progressMode || state.gameMode);
+  const m = p.modes && p.modes[mode];
+  const sessions = p.info && p.info.sessions ? ` in ${p.info.sessions} game session${p.info.sessions === 1 ? '' : 's'}` : '';
+  const here = m ? ` · ${modeLabel(mode)}: ${m.done.length} done, ${m.checked.length} in progress` : ` · nothing for ${modeLabel(mode)} yet`;
+  const cut = m && m.cutoff ? ` · counting from ${new Date(m.cutoff).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` : '';
+  el.textContent = `${off ? 'Paused · ' : ''}Last read ${t} · ${n} quest message${n === 1 ? '' : 's'}${sessions}${here}${cut}`;
+  if (p.error) el.textContent += ` · Problem reading: ${p.error}`;
 }
 
+/**
+ * Quests the logs say are done before others: the "complete" prerequisites of `seeds`, all the way up.
+ * Only requirements that must be *completed* count (a few quests only need another one accepted or failed).
+ */
+function logPrereqClosure(seeds) {
+  const out = new Set();
+  const stack = [...seeds];
+  while (stack.length) {
+    const t = quest.taskById && quest.taskById.get(String(stack.pop()));
+    if (!t) continue;
+    const reqs = Array.isArray(t.requiresStatus) ? t.requiresStatus
+      : (t.requires || []).map((task) => ({ task, status: ['complete'] }));
+    for (const r of reqs) {
+      const st = Array.isArray(r.status) && r.status.length ? r.status : ['complete'];
+      if (st.some((x) => x !== 'complete')) continue;
+      const id = String(r.task || '');
+      if (!id || seeds.has(id) || out.has(id)) continue;
+      out.add(id);
+      stack.push(id);
+    }
+  }
+  return out;
+}
+
+function questNameOf(id) {
+  const t = quest.taskById && quest.taskById.get(String(id));
+  return (t && t.name) || 'Unknown quest';
+}
+
+/**
+ * Put the log result (built in backend/api.js from the game's notification logs) on the quest marks
+ * of each game mode (PVP and PVE are separate saves; the one on screen is redrawn). Rules:
+ *  - in the logs as started -> tracked; completed -> Done; failed -> Skipped;
+ *  - quests you skipped yourself are left alone (except by a notification that arrives live, below);
+ *  - everything a started / completed quest required is marked Done too ("fill in earlier quests"),
+ *    unless you un-marked it yourself (doneSkip) or skipped it;
+ *  - notifications that arrive while the page is open are the newest facts: they win over your own
+ *    marks, and a message says what changed.
+ */
 function applyQuestLogProgress(data) {
   state.questLogProgress = data || null;
   paintLogState();
-  if (!data || !quest.dump || !quest.ui || quest.ui.logSync === false) return false;
-  const mode = normMode(quest.progressMode || state.gameMode);
-  const m = data.modes && data.modes[mode];
-  if (!m) return false;
-  const known = new Set((quest.dump.tasks || []).map((t) => t.id));
+  if (!data || !quest.dump || !quest.byMode || !quest.ui || quest.ui.logSync === false) return false;
+  const current = normMode(quest.progressMode || state.gameMode);
+  const known = quest.taskById || new Map();
+  const modes = data.modes || {};
+  const liveText = [];
+  let stats = null;
   let changed = false;
-  const add = (set, id) => {
-    if (!known.has(id) || set.has(id)) return;
-    set.add(id);
-    changed = true;
-    // **用户刚取消、日志又勾回来**：弹横栏告诉他正确的取消方式（用户 2026-11-30）
-    if (set === quest.checked && userUnchecked.has(id)) {
-      const task = (quest.dump.tasks || []).find((t) => t.id === id);
-      const name = (task && task.name) || id;
-      showQuestNotice(`Quest sync from logs checked ${name} again. To drop it, mark it "Skipped / failed"`);
-      userUnchecked.delete(id);   // 提示过一次就够，别每次重建都弹
+
+  // 1) Live notifications, once each.
+  if (data.liveSeq && data.liveSeq !== quest.logLiveSeq) {
+    quest.logLiveSeq = data.liveSeq;
+    for (const ev of data.live || []) {
+      const id = String(ev.questId || '');
+      const p = quest.byMode[ev.mode];
+      const m = modes[ev.mode];
+      if (!p || !known.has(id)) continue;
+      if (m && m.cutoff && ev.dt && ev.dt < m.cutoff) continue;
+      const tag = ev.mode === current ? '' : `${modeLabel(ev.mode)} · `;
+      if (ev.status === 'completed') {
+        p.ignored.delete(id); p.doneSkip.delete(id); p.done.add(id); p.checked.delete(id);
+        liveText.push(`${tag}Completed: ${questNameOf(id)}`);
+      } else if (ev.status === 'failed') {
+        p.checked.delete(id); p.done.delete(id); p.ignored.add(id);
+        liveText.push(`${tag}Failed: ${questNameOf(id)}`);
+      } else if (ev.status === 'started') {
+        p.ignored.delete(id); p.doneSkip.delete(id);
+        if (!p.done.has(id)) p.checked.add(id);
+        liveText.push(`${tag}Started: ${questNameOf(id)}${tag ? '' : ' (now on the map)'}`);
+      }
+      changed = true;
     }
-  };
-  const del = (set, id) => {
-    if (set.delete(id)) changed = true;
-  };
-  for (const id of m.done || []) {
-    // **用户标了「不想做/失败」的，日志一个字都不许改**（用户 2026-11-30 明确要求）。
-    // 原来这里会 del(ignored)/del(skip)，等于日志把用户的决定推翻了。
-    if (questLine.ignored.has(id) || questLine.skip.has(id)) continue;
-    add(questLine.done, id);
-    del(quest.checked, id);
   }
-  for (const id of m.failed || []) {
-    add(questLine.ignored, id);
-    del(quest.checked, id);
+
+  // 2) The whole picture from every session read, mode by mode.
+  for (const [mode, m] of Object.entries(modes)) {
+    const p = quest.byMode[mode];
+    if (!p || !m) continue;
+    const st = { done: 0, tracked: 0, failed: 0, filled: 0 };
+    for (const id of m.done || []) {
+      // Your own "skipped" mark is never undone by old log entries.
+      if (!known.has(id) || p.ignored.has(id) || p.doneSkip.has(id)) continue;
+      if (!p.done.has(id)) { p.done.add(id); st.done++; }
+      p.checked.delete(id);
+    }
+    for (const id of m.failed || []) {
+      if (!known.has(id) || p.done.has(id)) continue;
+      if (!p.ignored.has(id)) { p.ignored.add(id); st.failed++; }
+      p.checked.delete(id);
+    }
+    for (const id of m.checked || []) {
+      if (!known.has(id) || p.done.has(id) || p.ignored.has(id) || p.doneSkip.has(id) || p.checked.has(id)) continue;
+      p.checked.add(id);
+      st.tracked++;
+      // You untracked it on this visit and the logs put it back: say how to drop it for good.
+      if (mode === current && userUnchecked.has(id)) {
+        showQuestNotice(`Quest sync tracked ${questNameOf(id)} again: you have it in the game. To drop it here, press Skip on it.`);
+        userUnchecked.delete(id);
+      }
+    }
+    // 3) Fill in earlier quests: you can only have accepted or finished these after their requirements.
+    const seeds = new Set([...(m.done || []), ...(m.checked || [])].filter((id) => known.has(id) && !p.ignored.has(id)));
+    for (const id of logPrereqClosure(seeds)) {
+      const hit = qlStepOf(id);
+      const ids = hit ? hit.ids : [id];
+      if (ids.some((x) => p.done.has(x) || p.doneSkip.has(x) || p.ignored.has(x))) continue;
+      for (const x of ids) { p.done.add(x); p.checked.delete(x); }
+      st.filled++;
+    }
+    if (st.done || st.tracked || st.failed || st.filled) changed = true;
+    if (mode === current) stats = st;
   }
-  for (const id of m.checked || []) {
-    // skip（不想做）也要跳过 —— 原来只挡了 done/ignored，日志会把"不想做"删掉
-    if (questLine.done.has(id) || questLine.ignored.has(id) || questLine.skip.has(id)) continue;
-    add(quest.checked, id);
-  }
-  // 剧情步骤也吃日志（用户 2026-11-21）：objId 本身就是任务 id，done 里出现就把那一步勾上。
-  // 只处理**当前模式**的进度（和上面的任务进度同一个口径）。
+
+  // Story chapters (on-screen mode) follow the quests the logs say are done.
+  const m = modes[current];
   let storyChanged = false;
-  if (story.index && story.index.size) {
+  if (m && story.index && story.index.size) {
     for (const id of m.done || []) {
       const hits = story.index.get(String(id));
       if (!hits) continue;
@@ -2316,7 +2415,19 @@ function applyQuestLogProgress(data) {
     saveQuestCfg();
     refreshQuests();
     if (questLine.lines) qlRepaintSoon();
+    renderProgress();
   }
+  if (liveText.length) {
+    showQuestNotice(liveText.join(' · '));
+  } else if (stats && (stats.done || stats.tracked || stats.failed || stats.filled)) {
+    const parts = [];
+    if (stats.done) parts.push(`${stats.done} done`);
+    if (stats.tracked) parts.push(`${stats.tracked} in progress`);
+    if (stats.failed) parts.push(`${stats.failed} failed`);
+    if (stats.filled) parts.push(`${stats.filled} earlier quest${stats.filled === 1 ? '' : 's'} marked done`);
+    showQuestNotice(`Synced from your game logs (${modeLabel(current)}): ${parts.join(', ')}`);
+  }
+  if (m && m.prestige && m.prestige.prestige) checkPrestigeSoon();
   return changed || storyChanged;
 }
 
@@ -2334,9 +2445,8 @@ function applyQuestMode(mode) {
     else renderStoryList();
   }
   // 切模式后，如果已经收到过日志快照，把该模式那一份立刻套上。
+  // (it also asks about a detected prestige / new wipe in this mode)
   if (state.questLogProgress) applyQuestLogProgress(state.questLogProgress);
-  // 启动时补一次转生检测（识别一直开着的用户原来永远看不到弹窗）
-  checkPrestigeOnStartup();
   // 任务面板列表 + 地图上的任务点 + 图例计数 + 地图下拉 + 底栏「本图要带」一起重来
   if (quest.dump) refreshQuests();
   // 任务线弹窗：进度换了，列表/连线图的勾选态全要重画
@@ -2349,69 +2459,47 @@ function applyQuestMode(mode) {
 }
 
 /**
- * 转生确认（用户 2026-11-22）：**只在检测到转生时**单独弹，不再混进「日志识别任务」的风险提示。
- *
- * 四个选项：
- *   - 取消：这次不开识别；
- *   - 不删除继续识别：什么都不动，照常识别（旧任务会被当成进行中）；
- *   - 只读取转生后日志：写切点，不动文件；
- *   - 删除转生前日志（谨慎）：删会话目录 + 写切点。
- *
- * @returns {Promise<'cancel'|'keep'|'cutoff'|'delete'|'skip'>} skip = 没检测到转生 / 已经处理过
- */
-/**
- * 处理转生弹窗的结果：写切点 + 清空任务状态。
- * 从 logSyncBtn 的处理块里抽出来的（用户 2026-11-30：启动时也要检测，得复用）。
+ * Answer from the prestige / new-wipe window: store the cutoff for that mode.
+ * The backend then sends a reset for that mode (clears its quest marks) together with the log result
+ * rebuilt from after the cutoff, so the marks come back from the new character's notifications.
  */
 async function handlePrestigeResult(pres) {
-  if (pres !== 'cutoff' && pres !== 'delete' && pres !== 'manual') { quest.pendingCutoff = null; return; }
+  if (pres !== 'cutoff' && pres !== 'manual') { quest.pendingCutoff = null; return; }
   const c = quest.pendingCutoff;
   quest.pendingCutoff = null;
-  if (!c) return;
+  if (!c || !c.at) return;
   try {
-    const r = await api.questLogCutoff({ mode: c.mode, at: c.at, deleteFiles: pres === 'delete' });
-    if (pres === 'delete') storyToast(`Deleted ${(r && r.deleted) || 0} pre-prestige session logs`);
-    else if (pres === 'manual') storyToast('Only reading logs after the time you picked');
-    else storyToast('Set: only reading logs after the prestige');
-  } catch { /* 存不下来就照常识别，别把功能拦死 */ }
-  // 切点定了就清空这一世之外的所有任务状态（主进程只过滤日志事件，
-  // 渲染层的 quest.checked 是用户手点的、不在日志里）
-  try {
-    quest.checked.clear();
-    if (questLine.done) questLine.done.clear();
-    if (questLine.skip) questLine.skip.clear();
-    if (questLine.ignored) questLine.ignored.clear();
-    refreshQuests();
-    saveQuestCfg();
-    qlRepaintSoon();
-  } catch { /* 清不掉也别拦着识别 */ }
+    await api.questLogCutoff({ mode: c.mode, at: c.at });
+    const when = new Date(c.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+    showQuestNotice(`${modeLabel(c.mode)} quests cleared. Quest sync now reads the logs from ${when} on.`);
+  } catch (e) {
+    console.warn('[questlog] cutoff failed', e);
+  }
 }
 
-/**
- * **启动时也检测一次转生**（用户 2026-11-30 报「没识别出来我转生」）。
- *
- * 原来只有点「开启日志识别」那一刻才调 askPrestigeNotice —— 识别一直开着的用户
- * 永远不会看到这个弹窗。日志里明明有两批新手任务，界面却一声不吭。
- * 这里在启动 3.5 秒后（等日志扫完、进度建好）主动问一次，用户点了就照常处理。
- */
-function checkPrestigeOnStartup() {
-  setTimeout(async () => {
+/** Ask about a detected prestige / new wipe once the page has settled (one window at a time). */
+function checkPrestigeSoon() {
+  if (checkPrestigeSoon.timer || checkPrestigeSoon.busy) return;
+  checkPrestigeSoon.timer = setTimeout(async () => {
+    checkPrestigeSoon.timer = null;
+    if (!quest.ui || quest.ui.logSync === false || !state.questLogProgress) return;
+    if (document.querySelector('dialog[open]')) { checkPrestigeSoon(); return; }   // wait for other windows
+    checkPrestigeSoon.busy = true;
     try {
-      if (!quest.ui || quest.ui.logSync === false) return;   // 没开识别就不打扰
-      if (!state.questLogProgress) return;
       const pres = await askPrestigeNotice();
-      if (pres === 'cancel') return;
-      await handlePrestigeResult(pres);
+      if (pres !== 'cancel' && pres !== 'skip') await handlePrestigeResult(pres);
     } catch (e) {
-      console.warn('[prestige] startup check failed', e);
+      console.warn('[prestige] check failed', e);
+    } finally {
+      checkPrestigeSoon.busy = false;
     }
-  }, 3500);
+  }, 1500);
 }
 
 /**
- * 转生提示。
- * @param {{force?:boolean}} [opts] force = 用户自己点「我转生了」，没自动检测到也照弹
- * @returns {Promise<'cancel'|'keep'|'cutoff'|'delete'|'skip'>} skip = 没检测到转生 / 已经处理过
+ * The prestige / new-wipe window.
+ * @param {{force?:boolean}} [opts] force = opened with "New wipe or prestige…" in Settings, even if nothing was detected
+ * @returns {Promise<'cancel'|'keep'|'cutoff'|'manual'|'skip'>} skip = nothing detected / already answered
  */
 async function askPrestigeNotice(opts = {}) {
   const force = Boolean(opts && opts.force);
@@ -2420,107 +2508,66 @@ async function askPrestigeNotice(opts = {}) {
   const pres = (prog && prog.prestige) || null;
   quest.pendingCutoff = null;
   const detected = Boolean(pres && pres.prestige);
-  // 自动检测没认出转生、但用户自己点了「我转生了」——照样让他设切点
   if (!detected && !force) return 'skip';
-  if (detected && prog.cutoff && !force) return 'skip';
-  // **同一个切点只弹一次**（用户 2026-11-28：原来每次点按钮刷新任务都会再弹一遍）。
-  // 按"模式 + 切点时间戳"去重：用户处理过之后就不再骚扰，真又转生一次（时间戳变了）才重弹。
-  // 手动点「我转生了」不算打扰，不看这个账本。
+  // The same reset is only asked about once (saved), a newer one asks again.
   const presKey = `${mode}@${(pres && pres.at) || 0}`;
   if (!force && prestigeDismissed.has(presKey)) return 'skip';
   const dlg = $('#prestige-dialog');
-  if (!dlg || typeof dlg.showModal !== 'function') return 'skip';
-  if (dlg.open) return 'skip';
-  // 一旦真的弹出来就记账：同一个切点不再重复打扰（用户 2026-11-28）
+  if (!dlg || typeof dlg.showModal !== 'function' || dlg.open) return 'skip';
   if (!force) prestigeDismissed.add(presKey);
 
-  const label = mode === 'regular' ? 'PVP' : mode === 'pvps' ? 'PVPS' : 'PVE';
-  const fmt = (ms) => (ms ? new Date(ms).toLocaleString('en-US', { hour12: false }) : 'unknown time');
+  const label = modeLabel(mode);
+  const fmt = (ms) => (ms ? new Date(ms).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) : 'unknown time');
   const hasAt = Number.isFinite(Number(pres && pres.at)) && Number(pres.at) > 0;
-
-  // 检测依据：用户 2026-11-22 放宽成"任何任务接取过两次"，所以把那个任务点名说出来
   const rep = (pres && pres.repeated && pres.repeated[0]) || null;
-  const why = rep
-    ? `The logs show "${rep.name}" accepted ${rep.count} times`
-    : 'The logs show quests accepted more than once';
-  // 切点能不能自动定，分三种情况说清楚（见 src/prestige.js 的注释）
-  const boundary = pres && pres.source === 'starter'
-    ? `Counting from the latest batch of the six starter quests: ${fmt(pres.at)}`
-    : pres && pres.source === 'single'
-      ? 'Only one batch of starter quests found, so the prestige time is unclear — pick it yourself'
-      : 'No starter quests in the logs — pick the prestige time yourself';
+  const repName = rep ? questNameOf(rep.questId) : '';
 
-  const text = $('#prestige-text');
-  if (text) {
-    text.textContent = detected
-      ? `Looks like you prestiged (${label}). ${why}, so notifications from before the prestige are still in the logs — `
-        + `reading them as-is would mark those old quests as "in progress", which is wrong. ${boundary}.`
-      : `You marked a prestige (${label}). Pick the prestige time and quest notifications before it will be ignored — `
-        + `otherwise quests from before would count as "in progress".`;
+  let why = '';
+  if (pres && pres.source === 'reaccepted') {
+    why = `${repName} was accepted again after you had completed it. That only happens on a fresh character, after a wipe or a prestige.`;
+  } else if (pres && pres.source === 'starter') {
+    why = 'The six quests a new character starts with were handed out again.';
+  } else if (detected) {
+    why = rep ? `${repName} was accepted ${rep.count} times.` : 'Some quests were accepted more than once.';
   }
+  const boundary = hasAt
+    ? `The new character seems to start at ${fmt(pres.at)}; change it below if that's wrong.`
+    : 'Pick when the new character started.';
 
-  // 手动选时间：有自动切点就预填它，没有就留空等用户填
-  const manualBox = $('#prestige-manual');
+  $('#prestige-title').textContent = detected ? `New wipe or prestige in ${label}?` : `New wipe or prestige in ${label}`;
+  $('#prestige-text').textContent = detected
+    ? `${why} The logs still hold the old character's quests, and reading them as they are would mark old quests as done or in progress. ${boundary}`
+    : `Pick when your new ${label} character started. Quest messages from before that are ignored, and your ${label} quest marks are cleared so sync can rebuild them.`;
+
   const timeInput = $('#prestige-time');
   const toLocalInput = (ms) => {
     const d = new Date(ms);
     const pad = (n) => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   };
-  if (timeInput) timeInput.value = hasAt ? toLocalInput(pres.at) : '';  if (manualBox) manualBox.hidden = hasAt;   // 没有自动切点就直接展开让人选
-
-  // 没有切点就不许"只读取"/"删除" —— 否则等于把整份日志都作废
-  const cutoffBtn = dlg.querySelector('button[value="cutoff"]');
-  const deleteBtn = dlg.querySelector('button[value="delete"]');
-  if (cutoffBtn) cutoffBtn.disabled = !hasAt;
-  if (deleteBtn) deleteBtn.disabled = !hasAt;
+  if (timeInput) timeInput.value = hasAt ? toLocalInput(pres.at) : '';
+  const keepBtn = dlg.querySelector('button[value="keep"]');
+  if (keepBtn) keepBtn.hidden = !detected;
 
   quest.pendingCutoff = { mode, at: hasAt ? pres.at : null };
-
   const ret = await new Promise((resolve) => {
     const onClose = () => {
       dlg.removeEventListener('close', onClose);
-      resolve(dlg.returnValue || 'cancel');   // Esc 关闭 = 取消
+      resolve(dlg.returnValue || 'cancel');   // Esc = cancel
     };
     dlg.returnValue = '';
     dlg.addEventListener('close', onClose);
     dlg.showModal();
   });
-
-  // 用户可能在输入框里改过时间：以输入框为准（cutoff / delete / manual 都走这里）
-  if (ret === 'cutoff' || ret === 'delete' || ret === 'manual') {
+  if (ret === 'cutoff') {
     const picked = timeInput && timeInput.value ? new Date(timeInput.value).getTime() : NaN;
-    if (Number.isFinite(picked) && picked > 0) quest.pendingCutoff = { mode, at: picked };
+    if (!Number.isFinite(picked) || picked <= 0) return 'cancel';
+    quest.pendingCutoff = { mode, at: picked };
   }
-  return ['cancel', 'keep', 'cutoff', 'delete', 'manual'].includes(ret) ? ret : 'cancel';
+  return ['cancel', 'keep', 'cutoff'].includes(ret) ? ret : 'cancel';
 }
 
-/** 「手动选择转生时间」：展开时间输入框，确认后把切点换成用户选的那个 */
-function wirePrestigeManual() {
-  const btn = $('#prestige-manual-btn');
-  const box = $('#prestige-manual');
-  const input = $('#prestige-time');
-  const ok = $('#prestige-time-ok');
-  const dlg = $('#prestige-dialog');
-  if (!btn || !box || !input || !ok || !dlg) return;
-  btn.addEventListener('click', () => {
-    box.hidden = false;
-    input.focus();
-  });
-  ok.addEventListener('click', () => {
-    const ms = new Date(input.value).getTime();
-    if (!Number.isFinite(ms) || ms <= 0) {
-      input.focus();
-      return;
-    }
-    if (quest.pendingCutoff) quest.pendingCutoff = { ...quest.pendingCutoff, at: ms };
-    dlg.returnValue = 'manual';
-    dlg.close();
-  });
-}
 
-// 顶层接线（脚本在 body 末尾加载，DOM 已就绪）
-wirePrestigeManual();
 
 function initQuests() {
   const cfg = (state.cfg && state.cfg.quests) || {};
@@ -2559,73 +2606,64 @@ function initQuests() {
     saveQuestCfg();
   });
 
-  // 日志识别任务：默认开；按钮只负责暂停/恢复。结果由主进程广播，按当前模式落地。
+  // Quest sync from the game logs (Settings -> Game folders): on by default; the switch pauses it.
+  const syncBox = $('#set-log-sync');
   const paintLogSync = () => {
-    const on = quest.ui.logSync !== false;
-    const btn = $('#quest-log-sync');
-    if (btn) btn.classList.toggle('active', on);
-    // 设置页「目录」里那份开关：文案跟着状态走，别让两处显示打架
-    const sbtn = $('#set-log-sync');
-    if (sbtn) {
-      sbtn.classList.toggle('active', on);
-      sbtn.textContent = on ? 'Quest sync from logs: on' : 'Quest sync from logs: off';
-    }
+    if (syncBox) syncBox.checked = quest.ui.logSync !== false;
     paintLogState();
   };
   const applyLogSync = () => {
     if (state.questLogProgress) applyQuestLogProgress(state.questLogProgress);
     api.questLogSync().then((data) => { if (data) applyQuestLogProgress(data); }).catch(() => {});
   };
-  /**
-   * 开 / 关。任务栏标题和设置页「目录」两个按钮共用这一份逻辑
-   * （用户 2026-12-01：控件在设置里也放一份，换目录时顺手就能开）。
-   */
-  const toggleLogSync = async () => {
-    const turningOn = quest.ui.logSync === false;
-    // 开启前先过一遍风险提示（转生过的账号 / 日志被清过，识别结果会错或不全）。
-    // 只有「开启」才拦：关掉是安全操作，没必要为它弹窗。
-    if (turningOn) {
-      // ① 先单独问转生（"一定出错"，和"可能出错"的通用风险提示分开，用户 2026-11-22）
+  if (syncBox) {
+    syncBox.addEventListener('change', async () => {
+      const turningOn = syncBox.checked;
+      quest.ui.logSync = turningOn;
+      saveQuestCfg();
+      paintLogSync();
+      if (!turningOn) return;
+      // A prestige / new wipe in the logs would bring the old character's quests back: ask first.
       const pres = await askPrestigeNotice();
-      if (pres === 'cancel') return;
+      if (pres === 'cancel') {
+        quest.ui.logSync = false;
+        saveQuestCfg();
+        paintLogSync();
+        return;
+      }
       await handlePrestigeResult(pres);
-    }
-    quest.ui.logSync = turningOn;
-    paintLogSync();
-    saveQuestCfg();
-    if (quest.ui.logSync) applyLogSync();
-  };
-
+      applyLogSync();
+    });
+  }
   paintLogSync();
-  const logSyncBtn = $('#quest-log-sync');
-  if (logSyncBtn) logSyncBtn.addEventListener('click', toggleLogSync);
-  const setLogSyncBtn = $('#set-log-sync');
-  if (setLogSyncBtn) setLogSyncBtn.addEventListener('click', toggleLogSync);
 
-  // 「重新读取」：换过日志目录、或手动动过日志文件之后，立刻重扫一遍
+  // "Read again": after moving or editing log files, read every session again.
   const setLogRefresh = $('#set-log-refresh');
   if (setLogRefresh) {
     setLogRefresh.addEventListener('click', async () => {
       const el = $('#set-log-state');
       if (el) el.textContent = 'Reading the logs again…';
+      setLogRefresh.disabled = true;
       try {
         const data = await api.questLogSync();
         if (data) applyQuestLogProgress(data);
-        else paintLogState();
-      } catch {
-        if (el) el.textContent = 'Reading failed; see the browser console for [questlog] lines';
+        paintLogState();
+      } catch (e) {
+        console.warn('[questlog] read again failed', e);
+        if (el) el.textContent = 'Reading the logs failed. Try Disconnect and Connect again.';
+      } finally {
+        setLogRefresh.disabled = false;
       }
     });
   }
 
-  // 「我转生了」：不等自动检测，用户自己说转生过就走一遍转生流程
+  // "New wipe or prestige…": set where the new character starts without waiting for detection.
   const setLogPrestige = $('#set-log-prestige');
   if (setLogPrestige) {
     setLogPrestige.addEventListener('click', async () => {
       const pres = await askPrestigeNotice({ force: true });
       if (pres === 'cancel' || pres === 'skip') return;
       await handlePrestigeResult(pres);
-      applyLogSync();
     });
   }
   // 「本图要带」标题栏：点一下收起/展开（清单长的时候给它腾地方，状态记在本机）
@@ -2694,13 +2732,15 @@ function initQuests() {
     const total = counts.checked + counts.done + counts.skip + counts.ignored;
     if (!total) return;
     const detail = `${counts.checked} tracked · ${counts.done} done · ${counts.skip + counts.ignored} skipped`;
-    if (!confirm(`Clear all quests (${detail})?\nThe quest markers disappear from the map too.`)) return;
+    const syncing = quest.ui.logSync !== false && state.folders && state.folders.logs && state.folders.logs.state === 'watching';
+    const syncNote = syncing ? '\nQuest sync will only read game log entries from now on for this mode.' : '';
+    if (!confirm(`Clear all ${modeLabel(quest.progressMode)} quests (${detail})?\nThe quest markers disappear from the map too.${syncNote}`)) return;
     quest.checked.clear();
     if (questLine.done) questLine.done.clear();
     if (questLine.skip) questLine.skip.clear();
     if (questLine.ignored) questLine.ignored.clear();
-    // 连事件源一起清，否则主进程重建时会把 done/failed 再算出来
-    try { api.clearAllQuests && api.clearAllQuests(); } catch {}
+    // Older log entries no longer count for this mode, or quest sync would put them straight back.
+    try { api.clearAllQuests && api.clearAllQuests({ mode: quest.progressMode }); } catch {}
     refreshQuests();
     saveQuestCfg();
     // 任务线弹窗开着就一起重画 —— 它按 quest.checked 算「进行中/已完成」，不重画的话
@@ -2765,6 +2805,8 @@ function ensureQuestData() {
       t.id, t.slug === 'fence' ? { ...t, name: 'Fence' } : t,
     ]));
     quest.taskById = new Map((dump.tasks || []).map((t) => [String(t.id), t]));
+    // A log result that arrived before the quest list did: apply it now.
+    if (state.questLogProgress) setTimeout(() => applyQuestLogProgress(state.questLogProgress), 0);
     return dump;
   })();
   quest.loading.catch((e) => {
