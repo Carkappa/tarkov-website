@@ -1,0 +1,3395 @@
+{
+  "fetchedAt": "2026-12-07T06:53:47.590Z",
+  "season": 1,
+  "source": "https://member.kaedeori.com/api/tarkov/season-document/location/list",
+  "note": "Season document spawns: where the season event's documents spawn on each map (community submitted, officially approved).",
+  "types": {
+    "6a317b9692cfdcddcb02a58e": {
+      "itemId": "6a317b9692cfdcddcb02a58e",
+      "type": "pmc",
+      "name": "PMC personnel files",
+      "shortName": "PMC",
+      "shortNameApi": "PMC",
+      "description": "Rumor has it that TerraGroup keeps a personnel file on nearly every PMC operator. Judging by these documents, the rumors are true.\n\nCan be found on: \n- Reserve\n- Lighthouse\n- Icebreaker",
+      "color": "#f97316",
+      "icon": "season_pmc.webp"
+    },
+    "6a3182dc6cd8de21cf0a3a7d": {
+      "itemId": "6a3182dc6cd8de21cf0a3a7d",
+      "type": "medical",
+      "name": "Medical documents",
+      "shortName": "Medical",
+      "shortNameApi": "Medical",
+      "description": "Medical records containing research findings. Many of them are ethically questionable, yet remarkably successful in every other regard. Truth is in the eye of the beholder.\n\nCan be found on: \n- The Lab\n- Ground Zero\n- The Labyrinth",
+      "color": "#22c55e",
+      "icon": "season_medical.webp"
+    },
+    "6a31807f17005505b70d5827": {
+      "itemId": "6a31807f17005505b70d5827",
+      "type": "finances",
+      "name": "Financial documents",
+      "shortName": "Finances",
+      "shortNameApi": "Finances",
+      "description": "Financial reports from TerraGroup and its affiliated companies. There's bound to be plenty of inconsistencies and evidence hidden inside, but are you really willing to spend hours of your life reading dry financial paperwork?\n\nCan be found on: \n- Customs\n- Streets of Tarkov\n- Interchange",
+      "color": "#eab308",
+      "icon": "season_finances.webp"
+    },
+    "6a3182b72fd891345e047eef": {
+      "itemId": "6a3182b72fd891345e047eef",
+      "type": "employee",
+      "name": "User documentation",
+      "shortName": "User",
+      "shortNameApi": "User",
+      "description": "Documentation issued to every new TerraGroup employee upon signing. It contains both useful information and the obligatory, mind-numbing office rules like how to chip in for a coworker's birthday gift.\n\nCan be found on:\n- Ground Zero\n- Streets of Tarkov\n- The Lab",
+      "color": "#38bdf8",
+      "icon": "season_employee.webp"
+    },
+    "6a31830dde69ceafd805afa0": {
+      "itemId": "6a31830dde69ceafd805afa0",
+      "type": "technical",
+      "name": "Technical documentation",
+      "shortName": "Technical",
+      "shortNameApi": "Technical",
+      "description": "Operating manuals for TerraGroup equipment. Essential for anyone who'd rather not lose a few fingers or break machinery worth millions of dollars. Or for anyone looking to make a tidy profit.\n\nCan be found on: \n- Shoreline\n- Woods\n- Lighthouse",
+      "color": "#a78bfa",
+      "icon": "season_technical.webp"
+    },
+    "6a31824878450ec91c0ea1ae": {
+      "itemId": "6a31824878450ec91c0ea1ae",
+      "type": "blueprints",
+      "name": "Blueprints and technical documentation",
+      "shortName": "Blueprints",
+      "shortNameApi": "Blueprints",
+      "description": "Blueprints and technical documentation belonging to TerraGroup. For convenience, all of the data has also been backed up onto a disk.\n\nCan be found on: \n- Interchange\n- Factory\n- The Labyrinth",
+      "color": "#06b6d4",
+      "icon": "season_blueprints.webp"
+    },
+    "6a31828557705071410ca00e": {
+      "itemId": "6a31828557705071410ca00e",
+      "type": "test",
+      "name": "Test documentation",
+      "shortName": "Test",
+      "shortNameApi": "Test",
+      "description": "Documents detailing tests of various experimental compounds from TerraGroup-controlled laboratories. It's surprising they've managed to remain in Tarkov at all.\n\nCan be found on: \n- Shoreline\n- Woods\n- Icebreaker",
+      "color": "#f472b6",
+      "icon": "season_test.webp"
+    },
+    "6a3181f178450ec91c0ea1aa": {
+      "itemId": "6a3181f178450ec91c0ea1aa",
+      "type": "project",
+      "name": "Project documentation",
+      "shortName": "Project",
+      "shortNameApi": "Project",
+      "description": "Documentation from Tarkov Infraline. The company officially specialized in road construction, but these blueprints clearly have nothing to do with transportation infrastructure.\n\nCan be found on:\n- Factory\n- Reserve\n- Customs",
+      "color": "#fb7185",
+      "icon": "season_project.webp"
+    }
+  },
+  "typeOrder": [
+    "6a317b9692cfdcddcb02a58e",
+    "6a3182dc6cd8de21cf0a3a7d",
+    "6a31807f17005505b70d5827",
+    "6a3182b72fd891345e047eef",
+    "6a31830dde69ceafd805afa0",
+    "6a31824878450ec91c0ea1ae",
+    "6a31828557705071410ca00e",
+    "6a3181f178450ec91c0ea1aa"
+  ],
+  "total": 358,
+  "maps": {
+    "69af492a4819ea4ba10a69c5": {
+      "key": "icebreaker",
+      "name": "Icebreaker",
+      "points": [
+        {
+          "uuid": "a8b124f5cb714acd90355ebb71f24e99",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 0.97,
+          "y": 20.13,
+          "z": 62.02,
+          "image": null
+        },
+        {
+          "uuid": "17eccffbaa3743a18d8f2377629ec581",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 3.07,
+          "y": 8.94,
+          "z": -18.7,
+          "image": null
+        },
+        {
+          "uuid": "3da79cac0dfc4846bd35ac88980793e9",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 3.84,
+          "y": 41.47,
+          "z": 36.23,
+          "image": null
+        },
+        {
+          "uuid": "9602350632544244bee881be147f39c8",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -1.62,
+          "y": 17.1,
+          "z": 36.89,
+          "image": null
+        },
+        {
+          "uuid": "9dc4a2aa4b364771a9743d3611c720fb",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -0.61,
+          "y": 19.82,
+          "z": 29.67,
+          "image": null
+        },
+        {
+          "uuid": "54648a674193434ca1da70cae21bf844",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -4.77,
+          "y": 21.96,
+          "z": -21.56,
+          "image": null
+        },
+        {
+          "uuid": "d2f16fb348264a949adf982febd836f2",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -1.98,
+          "y": 29.24,
+          "z": -33.17,
+          "image": null
+        },
+        {
+          "uuid": "36335a3d2fe6406293aae8c922bfef63",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 1.52,
+          "y": 29.11,
+          "z": -33.75,
+          "image": null
+        },
+        {
+          "uuid": "d9d2a72ac3a8497ebb8938e9da56ed57",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -11.51,
+          "y": 27.84,
+          "z": 39.67,
+          "image": null
+        },
+        {
+          "uuid": "1dc2c65145ab4838a3e830dba5b24a73",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -1.65,
+          "y": 19.91,
+          "z": -62.99,
+          "image": null
+        },
+        {
+          "uuid": "6a3686633dfa42de9322ee312f784be2",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -0.02,
+          "y": 22.29,
+          "z": -25.03,
+          "image": null
+        },
+        {
+          "uuid": "7734db33d499405eb597b26567ccacb5",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -3.71,
+          "y": 19.79,
+          "z": 30.11,
+          "image": null
+        },
+        {
+          "uuid": "c590b8c24eee4eecb5171489a7e21487",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -2.66,
+          "y": 27.24,
+          "z": 42.43,
+          "image": null
+        },
+        {
+          "uuid": "e11f28fe0c0a4c1196c05c25d3b5e83c",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 10.38,
+          "y": 25.18,
+          "z": 47.49,
+          "image": null
+        },
+        {
+          "uuid": "5cd04703fd1a47ebab109c049c5b37f8",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 2.28,
+          "y": 20.31,
+          "z": 64.5,
+          "image": null
+        },
+        {
+          "uuid": "f01923b05397423badde6a637c39595c",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 9.52,
+          "y": 19.91,
+          "z": 39.55,
+          "image": null
+        },
+        {
+          "uuid": "3ed05acf94cf4ce0a0f0b025d291dcc1",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -1.87,
+          "y": 30.64,
+          "z": 33.3,
+          "image": null
+        },
+        {
+          "uuid": "da8f42cf15cd4a69b0d2e6ca89e9126f",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 8.15,
+          "y": 11.77,
+          "z": -17.01,
+          "image": null
+        },
+        {
+          "uuid": "dfafe3c58b4c45eab1b8f34b4cf71aae",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 3.76,
+          "y": 22.54,
+          "z": -28.74,
+          "image": null
+        },
+        {
+          "uuid": "6f572824c2494473a0de55581140529a",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -10.33,
+          "y": 27.4,
+          "z": 43.36,
+          "image": null
+        },
+        {
+          "uuid": "a88320762cb44243b3183fab04447756",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -10.91,
+          "y": 25.11,
+          "z": 46.2,
+          "image": null
+        }
+      ]
+    },
+    "5714dc692459777137212e12": {
+      "key": "streets-of-tarkov",
+      "name": "Streets of Tarkov",
+      "points": [
+        {
+          "uuid": "6acad921854d4fe4982b56c24740af4e",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -37.77,
+          "y": 7.98,
+          "z": -111.08,
+          "image": null
+        },
+        {
+          "uuid": "6734ae912ef04b1eb883caef48d7c55c",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -41.92,
+          "y": 6.74,
+          "z": -45.69,
+          "image": null
+        },
+        {
+          "uuid": "a0108ec75127466b8b4f37495905bd05",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 116.69,
+          "y": 5.62,
+          "z": -42.24,
+          "image": null
+        },
+        {
+          "uuid": "fbddc72fa79d4f7c8642b3f3c30b0f64",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 66.18,
+          "y": 1.71,
+          "z": -59.62,
+          "image": null
+        },
+        {
+          "uuid": "ec1ed163177944cc89562965bb91fd84",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 59.7,
+          "y": 1.47,
+          "z": -72.94,
+          "image": null
+        },
+        {
+          "uuid": "b6595476badd4762b39bf95b2c3366fc",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 169.01,
+          "y": 1.41,
+          "z": 165.49,
+          "image": null
+        },
+        {
+          "uuid": "26f13b8721f24d588a77c5a83dfc7782",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 170.33,
+          "y": 2.14,
+          "z": 159.9,
+          "image": null
+        },
+        {
+          "uuid": "77ad15fbb0e249309e70c15e76462226",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 159.24,
+          "y": 2.11,
+          "z": 149.09,
+          "image": null
+        },
+        {
+          "uuid": "86a3bb8c1857460e98f19d7fd18e84ad",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -11.27,
+          "y": 37.97,
+          "z": -99.72,
+          "image": null
+        },
+        {
+          "uuid": "9fada79a6449487b8b6b68641c56c188",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 54.89,
+          "y": 1.79,
+          "z": -73.01,
+          "image": null
+        },
+        {
+          "uuid": "e566c27633934535b8f6197fa6c529ca",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -31.34,
+          "y": 8.03,
+          "z": -113.41,
+          "image": null
+        },
+        {
+          "uuid": "ee4608f1cd4b454091f913dc0c2cb8fb",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 61.29,
+          "y": 1.19,
+          "z": -62.85,
+          "image": null
+        },
+        {
+          "uuid": "35f4b075313243189c6c27cef30a01d3",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 131.51,
+          "y": 4.67,
+          "z": -55.15,
+          "image": null
+        },
+        {
+          "uuid": "84ac4588cc934dba970c990a2bec9b47",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 48.06,
+          "y": 2.01,
+          "z": 33.66,
+          "image": null
+        },
+        {
+          "uuid": "59b33934cf8d46229f44d64f63c71e1c",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 137.37,
+          "y": 7.81,
+          "z": 369.85,
+          "image": null
+        },
+        {
+          "uuid": "bed5179a5dce4fd5b57b99a778a92dbf",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -52.61,
+          "y": 2.65,
+          "z": 60.9,
+          "image": null
+        },
+        {
+          "uuid": "0ad15bf0970a4fd497a2e52da2834fb4",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 146.36,
+          "y": 3.97,
+          "z": -18.09,
+          "image": null
+        },
+        {
+          "uuid": "5d835211de7d49369ac605ab4b0f6ea3",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -26.61,
+          "y": 6.61,
+          "z": -35.83,
+          "image": null
+        },
+        {
+          "uuid": "b37417cd74314b3e9e197e152bc31fb1",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 138.16,
+          "y": 4.62,
+          "z": -18.87,
+          "image": null
+        },
+        {
+          "uuid": "558d6c7e051f4c70ababf735d152ce5c",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 134.39,
+          "y": -2.35,
+          "z": 2.73,
+          "image": null
+        },
+        {
+          "uuid": "e2bb3dfe259243798a744fc96e26de35",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -171.05,
+          "y": 7.45,
+          "z": 223.11,
+          "image": null
+        },
+        {
+          "uuid": "5b9d42add65e4fa59896fbfa4ba5bc8d",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 139.39,
+          "y": 7.9,
+          "z": 375.9,
+          "image": null
+        },
+        {
+          "uuid": "4505ae71ac6f4161a935a0b52679c613",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 219.75,
+          "y": 10.6,
+          "z": 397.95,
+          "image": null
+        },
+        {
+          "uuid": "8d85b34db1644fa9a5bbfc9e637f658c",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 83.71,
+          "y": 1.67,
+          "z": -25.41,
+          "image": null
+        },
+        {
+          "uuid": "a15cd5e19be744a298ef3805b6524f94",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -69.12,
+          "y": 6.48,
+          "z": 45.4,
+          "image": null
+        },
+        {
+          "uuid": "45cf994ad98c49b8bb284983f5fe6514",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -89.55,
+          "y": 6.47,
+          "z": 71.76,
+          "image": null
+        },
+        {
+          "uuid": "25a6c331bac44dfab21cd3abe4d50698",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -182.79,
+          "y": 4.14,
+          "z": 221.52,
+          "image": null
+        },
+        {
+          "uuid": "bbbd7e5402f84a3d9e1c38300bf5a942",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 72.71,
+          "y": 1.68,
+          "z": -23.43,
+          "image": null
+        },
+        {
+          "uuid": "9bcea78cccf04df3ac86822a30db6262",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -163.41,
+          "y": 7.49,
+          "z": 229.05,
+          "image": null
+        }
+      ]
+    },
+    "653e6760052c01c1c805532f": {
+      "key": "ground-zero",
+      "name": "Ground Zero",
+      "points": [
+        {
+          "uuid": "2975a5aeacec4f4484298ed233889eca",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -7.56,
+          "y": 31.16,
+          "z": 51.19,
+          "image": null
+        },
+        {
+          "uuid": "825c0b75b074448ea12ba45ffc63ad71",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 12.73,
+          "y": 25.61,
+          "z": 65.75,
+          "image": null
+        },
+        {
+          "uuid": "7f74c2d84c31411c9f6b4d08c1f2bdd5",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -44.55,
+          "y": 30.93,
+          "z": 67,
+          "image": null
+        },
+        {
+          "uuid": "a503566d406f4c1d8a29d982c1c09c12",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -5.55,
+          "y": 31,
+          "z": 62.76,
+          "image": null
+        },
+        {
+          "uuid": "22bfaf260bff4021b6966b8050a01561",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -27.75,
+          "y": 31,
+          "z": 82.75,
+          "image": null
+        },
+        {
+          "uuid": "6797fa8c490f4f559a6efc3796053b56",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -8.47,
+          "y": 31.07,
+          "z": 54.86,
+          "image": null
+        },
+        {
+          "uuid": "c03e77f5a7b644b896fe99f3b1d2d1ff",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -12.59,
+          "y": 31.13,
+          "z": 40.58,
+          "image": null
+        },
+        {
+          "uuid": "bad320538a9541c9a75505d61e5761f4",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 81.72,
+          "y": 14.76,
+          "z": 136.97,
+          "image": null
+        },
+        {
+          "uuid": "290c2b5fefc345f09ef49991dd5c7872",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -36.25,
+          "y": 31.07,
+          "z": 64.53,
+          "image": null
+        },
+        {
+          "uuid": "2e07f8a8fd7c4682a332324a2f9a4906",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 49.27,
+          "y": 24.14,
+          "z": 253.05,
+          "image": null
+        },
+        {
+          "uuid": "55d86231c2b647239d510f114de5d265",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 62,
+          "y": 32.33,
+          "z": 149.55,
+          "image": null
+        },
+        {
+          "uuid": "aed22679d4314bfd82a1cd80c9845441",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 81.28,
+          "y": 24.01,
+          "z": 128.96,
+          "image": null
+        },
+        {
+          "uuid": "fe89480cd38e4120900314c180d162bc",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -3.51,
+          "y": 31.14,
+          "z": 69.44,
+          "image": null
+        },
+        {
+          "uuid": "8b0f4db8ee5543c2bada501d7a276258",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 36.42,
+          "y": 24.78,
+          "z": 138.24,
+          "image": null
+        },
+        {
+          "uuid": "bad6015a70794ac591b368dab108209a",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 102.42,
+          "y": 25.82,
+          "z": 154.03,
+          "image": null
+        },
+        {
+          "uuid": "07e6d6af6d8241149ca7d01c94c8db5c",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -11.37,
+          "y": 31.17,
+          "z": 77.89,
+          "image": null
+        },
+        {
+          "uuid": "116148f5419a41b1881479d18fe6d1d5",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -22.67,
+          "y": 30.99,
+          "z": 80,
+          "image": null
+        },
+        {
+          "uuid": "7e964b8ae05743a981092c2c2f989de6",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 21.61,
+          "y": 24.13,
+          "z": 339.95,
+          "image": null
+        },
+        {
+          "uuid": "eb4849f052bc47e4aa11a2b3c8ebb9a7",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 10.68,
+          "y": 24.65,
+          "z": -45.22,
+          "image": null
+        },
+        {
+          "uuid": "d81168fc09c74963929d29d70666d4d4",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 102.9,
+          "y": 30.33,
+          "z": 117.62,
+          "image": null
+        },
+        {
+          "uuid": "e58e68d449e6436b9af289fa70ab7f3c",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 21.39,
+          "y": 25.78,
+          "z": 68.7,
+          "image": null
+        },
+        {
+          "uuid": "1055a4bb9ff14f1e9f9a15ac93bb8116",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 94.79,
+          "y": 24.1,
+          "z": 204.13,
+          "image": null
+        },
+        {
+          "uuid": "5dab2dc90a2d45e3b6644c2a4ce9b692",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 148.22,
+          "y": 23.98,
+          "z": -85.33,
+          "image": null
+        },
+        {
+          "uuid": "4afcc58c93484d7bbf12d006209f0aa7",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 196.76,
+          "y": 17.75,
+          "z": 43.54,
+          "image": null
+        },
+        {
+          "uuid": "e8b15ad2a80349d2bd69752e995a2b4f",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 79.41,
+          "y": 14.77,
+          "z": -38.63,
+          "image": null
+        },
+        {
+          "uuid": "eab07a7cf0f74009b0687fd07dc265e6",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 112.93,
+          "y": 24.04,
+          "z": -78.15,
+          "image": null
+        },
+        {
+          "uuid": "5be0e7ed1db64284b9c0a845b1926f9f",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 149,
+          "y": 24.01,
+          "z": 238.48,
+          "image": null
+        },
+        {
+          "uuid": "b147d16f1791421ebfee96631d49feaa",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 121.05,
+          "y": 30.42,
+          "z": 152.24,
+          "image": null
+        },
+        {
+          "uuid": "2ac576d635854c6083b3bf797fe5a8b2",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -18.9,
+          "y": 30.9,
+          "z": 45.74,
+          "image": null
+        },
+        {
+          "uuid": "c3687aeb4e6a41ffad63554b3783632b",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": 54.77,
+          "y": 24.28,
+          "z": 152.35,
+          "image": null
+        }
+      ]
+    },
+    "56f40101d2720b2a4d8b45d6": {
+      "key": "customs",
+      "name": "Customs",
+      "points": [
+        {
+          "uuid": "df2feccd74114aeeb7c938d2a6c88d8c",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 78.59,
+          "y": 6.13,
+          "z": -158.14,
+          "image": null
+        },
+        {
+          "uuid": "6c42c9195cc444a3afd68311dea418eb",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 196.13,
+          "y": 3.25,
+          "z": -101.56,
+          "image": null
+        },
+        {
+          "uuid": "fd750f10b02a40c7aa40383b2bbe44a9",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 78.53,
+          "y": 5.41,
+          "z": -160.18,
+          "image": null
+        },
+        {
+          "uuid": "fe07c9af3e96434e965de03aa76dd754",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 64.5,
+          "y": 2.73,
+          "z": -107.1,
+          "image": null
+        },
+        {
+          "uuid": "b7c75ff959ef4e689607ce93b3ee5ace",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 63.34,
+          "y": 9.14,
+          "z": -65.3,
+          "image": null
+        },
+        {
+          "uuid": "316540999395418ab676e50ee3a96906",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -202.28,
+          "y": 7.82,
+          "z": -105.15,
+          "image": null
+        },
+        {
+          "uuid": "4b3430d9fdf648b989e3c8bf41fa8623",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -204.19,
+          "y": 8.36,
+          "z": -109.11,
+          "image": null
+        },
+        {
+          "uuid": "0f54b17654c14e1494e53ef6d633048e",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 77.77,
+          "y": 6.1,
+          "z": -155.68,
+          "image": null
+        },
+        {
+          "uuid": "727191fb41794980bf4c2d85e921b4fa",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 91.33,
+          "y": 8.74,
+          "z": -58.81,
+          "image": null
+        },
+        {
+          "uuid": "f4e08a4ac5cc46fc8394f47581769932",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 89.59,
+          "y": 8.63,
+          "z": -54.31,
+          "image": null
+        },
+        {
+          "uuid": "840c48eb4c7343fdb0898391f8e80b41",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 264.28,
+          "y": 13.9,
+          "z": -76.25,
+          "image": null
+        },
+        {
+          "uuid": "865bc974f86d4bb5983cd7e2462f0955",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 204.31,
+          "y": 3.13,
+          "z": -121.9,
+          "image": null
+        },
+        {
+          "uuid": "2957d17bedad49c0aa863da2b3d6de6c",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 173.58,
+          "y": 4.35,
+          "z": 182.39,
+          "image": null
+        },
+        {
+          "uuid": "7c62d979ccd34c3d8e98c0bace42206c",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 68.85,
+          "y": 9.15,
+          "z": -63.98,
+          "image": null
+        },
+        {
+          "uuid": "3d287717f778445097a763f5e3cd9ad3",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 26.08,
+          "y": 5.83,
+          "z": -57.84,
+          "image": null
+        },
+        {
+          "uuid": "e58c2bcccaf14ac8855e4dcf66593094",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 317.07,
+          "y": 2.91,
+          "z": -185.22,
+          "image": null
+        },
+        {
+          "uuid": "e6cc3ac146564910a2ad881b2bc17026",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 236.48,
+          "y": 3.7,
+          "z": 159.28,
+          "image": null
+        },
+        {
+          "uuid": "1bb23e4522034ed89b86f61373342fd1",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 579.77,
+          "y": 7.7,
+          "z": -50.27,
+          "image": null
+        },
+        {
+          "uuid": "ed8d671b631f4fe5a25968184815b755",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 78.45,
+          "y": 5.91,
+          "z": -164.83,
+          "image": null
+        },
+        {
+          "uuid": "9a34ff2f13604e0db231cdc2ef23349a",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 464.22,
+          "y": 4.11,
+          "z": -62.05,
+          "image": null
+        },
+        {
+          "uuid": "7222d6ac8f64429899eec0195930deb4",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 171.05,
+          "y": 7.25,
+          "z": 153.66,
+          "image": null
+        },
+        {
+          "uuid": "87eab072dc8642f5b8601522447c034e",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 228.02,
+          "y": 3.7,
+          "z": 161.1,
+          "image": null
+        },
+        {
+          "uuid": "f5d3f79736534b75b8e8048518d442d0",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 225.35,
+          "y": 3.62,
+          "z": 138.86,
+          "image": null
+        },
+        {
+          "uuid": "c0dcaba781954b7c956430cd7e9923c0",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 68.76,
+          "y": 2.55,
+          "z": -169.74,
+          "image": null
+        },
+        {
+          "uuid": "7bec29d66d114608a8425984d3695d4a",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -185.35,
+          "y": 3.01,
+          "z": -184.74,
+          "image": null
+        },
+        {
+          "uuid": "3ce884da7758432b83b208a82f91beef",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -204.17,
+          "y": 2.74,
+          "z": -33.14,
+          "image": null
+        },
+        {
+          "uuid": "2e017633283541cb86b15d94e0516110",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 316.81,
+          "y": 2.31,
+          "z": -180.62,
+          "image": null
+        },
+        {
+          "uuid": "e84ad7b6bd92460bb7319e61e96c7678",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 105.85,
+          "y": 2.74,
+          "z": -87.68,
+          "image": null
+        },
+        {
+          "uuid": "67e96751e58b429d8cbb4105c83c3781",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 224.77,
+          "y": 1.29,
+          "z": 139.63,
+          "image": null
+        }
+      ]
+    },
+    "55f2d3fd4bdc2d5f408b4567": {
+      "key": "factory",
+      "name": "Factory",
+      "points": [
+        {
+          "uuid": "b53e77818fb646fc9797c5f4303148b8",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 27.9,
+          "y": 5,
+          "z": -34.56,
+          "image": null
+        },
+        {
+          "uuid": "a415b35736f640ccac5ccfff98911da3",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 27.21,
+          "y": 2.27,
+          "z": 41.12,
+          "image": null
+        },
+        {
+          "uuid": "e03216dab8c94c2099cdb113198df720",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 31.39,
+          "y": 1.5,
+          "z": 17.78,
+          "image": null
+        },
+        {
+          "uuid": "f6b6bf77684743bb865a509b9bbbabad",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 73.16,
+          "y": 1.41,
+          "z": -34.26,
+          "image": null
+        },
+        {
+          "uuid": "7c89f77016f948bea4a571373fab593c",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 13.91,
+          "y": 2.37,
+          "z": 42.31,
+          "image": null
+        },
+        {
+          "uuid": "db84a80573b8420fa1d4306173b54bea",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 19.11,
+          "y": -1.33,
+          "z": -21.58,
+          "image": null
+        },
+        {
+          "uuid": "b127b292a599477ea816d39df45fb4a4",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 29.9,
+          "y": 1.43,
+          "z": -34.73,
+          "image": null
+        },
+        {
+          "uuid": "5b4908aa94834e8dba25508085299200",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -15.5,
+          "y": 1.46,
+          "z": -26.39,
+          "image": null
+        },
+        {
+          "uuid": "210e1b284b154e8891955ff524a0eed5",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 26.07,
+          "y": 1.33,
+          "z": -34.67,
+          "image": null
+        },
+        {
+          "uuid": "673e37cbcf1c47fa816a6b89af7f20ef",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 12.28,
+          "y": 8.9,
+          "z": 38.24,
+          "image": null
+        },
+        {
+          "uuid": "8ee39aea0c1e425eb1d0bee2cf5b2257",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 33.51,
+          "y": 1.46,
+          "z": -34.91,
+          "image": null
+        },
+        {
+          "uuid": "5f7e90e362c343f5b5fc1a33d17c5ca4",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 28.55,
+          "y": 9.1,
+          "z": 38.09,
+          "image": null
+        },
+        {
+          "uuid": "0d0cdcf8a1a346ab9771fee097c11822",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 24.04,
+          "y": 9.04,
+          "z": 38.66,
+          "image": null
+        },
+        {
+          "uuid": "737ab7ae0d264f22af96afc10ecab4fa",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 41.68,
+          "y": 1.36,
+          "z": -14.98,
+          "image": null
+        },
+        {
+          "uuid": "b48099e5bda4465e944210ede601c998",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -0.74,
+          "y": -1.38,
+          "z": 49,
+          "image": null
+        },
+        {
+          "uuid": "671c175c68124ef1ae27c52d3a0bb2ea",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 26.36,
+          "y": 4.86,
+          "z": -18.57,
+          "image": null
+        },
+        {
+          "uuid": "303dcfff98bd45c684d50717bdae986e",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 25.66,
+          "y": 9.52,
+          "z": 35.09,
+          "image": null
+        },
+        {
+          "uuid": "09d1bb7a08a34cea9eaac5b79fb8e7a2",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 54.29,
+          "y": 1.62,
+          "z": 22.93,
+          "image": null
+        },
+        {
+          "uuid": "5fa6774651cd4f43804776c0221ff75c",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -21.81,
+          "y": 4.01,
+          "z": 29.69,
+          "image": null
+        },
+        {
+          "uuid": "fba85b2c0bbd4d2db460b2decb6639ce",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -19.12,
+          "y": -1.39,
+          "z": 46.89,
+          "image": null
+        },
+        {
+          "uuid": "a3c602aaa1d64553b44ac218bbcbb01d",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 46.41,
+          "y": 1.7,
+          "z": -45.96,
+          "image": null
+        },
+        {
+          "uuid": "82d72f944650429ab7106ab8899fc454",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 21.06,
+          "y": 9.69,
+          "z": 37.88,
+          "image": null
+        },
+        {
+          "uuid": "e4b07d05555b45e6a6cb2a171f2ea93c",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 35.86,
+          "y": 1.42,
+          "z": -35.25,
+          "image": null
+        },
+        {
+          "uuid": "e0032b0e02dc4197b2529f435de30fde",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -21.01,
+          "y": -1.22,
+          "z": 48.01,
+          "image": null
+        },
+        {
+          "uuid": "d447c5c0def44130b0862174e3aa8395",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -130.76,
+          "y": -4.49,
+          "z": -151.15,
+          "image": null
+        },
+        {
+          "uuid": "32114ef7567d40ea8b719521d8c64430",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 12.36,
+          "y": 9.31,
+          "z": 40.91,
+          "image": null
+        },
+        {
+          "uuid": "24ad37d3171047f78314ed650162cb25",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 13.93,
+          "y": 2.38,
+          "z": 38.98,
+          "image": null
+        },
+        {
+          "uuid": "f6f73950933a4f7fba2bacd3d4002b31",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 21.03,
+          "y": 9.58,
+          "z": 40.43,
+          "image": null
+        },
+        {
+          "uuid": "a4c60fed711c4d6296e9ce97e7e2a4a5",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 29.16,
+          "y": 9.83,
+          "z": 40.98,
+          "image": null
+        },
+        {
+          "uuid": "2fdac924d70e4c67b56d2c70329e1b64",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 54.64,
+          "y": 1.46,
+          "z": 25.06,
+          "image": null
+        }
+      ]
+    },
+    "5714dbc024597771384a510d": {
+      "key": "interchange",
+      "name": "Interchange",
+      "points": [
+        {
+          "uuid": "6f4ce6846b044b929773eb80ebfc4a98",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -65.25,
+          "y": 28.55,
+          "z": 40.3,
+          "image": null
+        },
+        {
+          "uuid": "239cda4a86734cf78d1fccf902a73cf3",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 428.61,
+          "y": 28.46,
+          "z": 163.78,
+          "image": null
+        },
+        {
+          "uuid": "145c872a50474b4bbb1f4233aea326c3",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 23.87,
+          "y": 28.59,
+          "z": -136.76,
+          "image": null
+        },
+        {
+          "uuid": "18637a060fc84fe8ac816152a00f9ba4",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 3.97,
+          "y": 28.55,
+          "z": -292.66,
+          "image": null
+        },
+        {
+          "uuid": "37e79d59b52542aca90434e9873ef766",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -78.98,
+          "y": 28.44,
+          "z": 45.73,
+          "image": null
+        },
+        {
+          "uuid": "c114d25f7ebd4eff9b63dbceba759420",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 86.12,
+          "y": 28.53,
+          "z": 99.34,
+          "image": null
+        },
+        {
+          "uuid": "c8899866aba649348cf370ba6d81e82f",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 66.02,
+          "y": 28.59,
+          "z": -28.61,
+          "image": null
+        },
+        {
+          "uuid": "3023dbe5cc7d46cd9adefa4c90d3fa61",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 0.75,
+          "y": 28.47,
+          "z": -302.28,
+          "image": null
+        },
+        {
+          "uuid": "5c24ede57a0a418c815136edad0f571a",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 139.08,
+          "y": 26.15,
+          "z": 268.91,
+          "image": null
+        },
+        {
+          "uuid": "e66617b2fe6043de81eabc53a663e30c",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -27.37,
+          "y": 28.06,
+          "z": -199.88,
+          "image": null
+        },
+        {
+          "uuid": "982f6602323046b99de46f0fe7736ec8",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -202.06,
+          "y": 22.9,
+          "z": -360.01,
+          "image": null
+        },
+        {
+          "uuid": "cde87f7674f04e3f8f25f18305f05051",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -65.09,
+          "y": 28.48,
+          "z": -162.24,
+          "image": null
+        },
+        {
+          "uuid": "05b36beae4e6442590cfb3112bf663d1",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -21.57,
+          "y": 28.48,
+          "z": -167.14,
+          "image": null
+        },
+        {
+          "uuid": "98f16d50ff984d90b746f3b3f60f8931",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -63.85,
+          "y": 28.51,
+          "z": -104.9,
+          "image": null
+        },
+        {
+          "uuid": "a45888c6dc334eee9e3aa2a228efac3c",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 98.4,
+          "y": 28.09,
+          "z": -87.34,
+          "image": null
+        },
+        {
+          "uuid": "c2f02d42e02f473ea93aea6a298d17a9",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -78.64,
+          "y": 28.53,
+          "z": -149.03,
+          "image": null
+        },
+        {
+          "uuid": "64953076f3ea4b78bb0e1e80568027fe",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -47.27,
+          "y": 28.58,
+          "z": 127.45,
+          "image": null
+        },
+        {
+          "uuid": "2949b9a01ffa40baba02d227675337d1",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -67.89,
+          "y": 28.51,
+          "z": -159.05,
+          "image": null
+        },
+        {
+          "uuid": "b0d47f1b52784dd5bd12f1f00ac4f5f6",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -205.1,
+          "y": 18.95,
+          "z": -359.13,
+          "image": null
+        },
+        {
+          "uuid": "b72107f34eff4fa5a4f4819aa4ceffec",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -60.37,
+          "y": 28.47,
+          "z": -49.69,
+          "image": null
+        },
+        {
+          "uuid": "e8d1833a9e244257809444a72fe2e6e4",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -84.33,
+          "y": 28.54,
+          "z": 111.81,
+          "image": null
+        },
+        {
+          "uuid": "b4cbf7bfc70646c48439b9ecbc904352",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -78.31,
+          "y": 28.49,
+          "z": -153.52,
+          "image": null
+        },
+        {
+          "uuid": "1c509f1e6cc641088c40820936d8e396",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 86.68,
+          "y": 28.45,
+          "z": 103.44,
+          "image": null
+        },
+        {
+          "uuid": "0672f534e5254d5798c5c2b7c7a117fe",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -67.42,
+          "y": 28.52,
+          "z": 52.94,
+          "image": null
+        },
+        {
+          "uuid": "a0ec77a7fa214f17ac5146f142a95ed9",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -64.47,
+          "y": 28.58,
+          "z": 52.39,
+          "image": null
+        },
+        {
+          "uuid": "2d964a10ed43473595a6d662b3ceb890",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 90.19,
+          "y": 28.52,
+          "z": 114.22,
+          "image": null
+        },
+        {
+          "uuid": "cde5323103ff4fd19ba855110866aaec",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": -12.44,
+          "y": 37.98,
+          "z": -98.81,
+          "image": null
+        },
+        {
+          "uuid": "c2a47e3ccab94474a17ab55c958fa854",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 40.21,
+          "y": 28.46,
+          "z": -206.36,
+          "image": null
+        },
+        {
+          "uuid": "180d18a072754d67895b7e55d34cc314",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 479.77,
+          "y": 28.9,
+          "z": 81.18,
+          "image": null
+        },
+        {
+          "uuid": "bed4040f0bc646cf947bb35f028beb60",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 13.42,
+          "y": 2.38,
+          "z": 39.31,
+          "image": null
+        },
+        {
+          "uuid": "6119d30e4a934fe5b6bc5fda1aa7522e",
+          "itemId": "6a31807f17005505b70d5827",
+          "type": "finances",
+          "x": 55.14,
+          "y": 1.79,
+          "z": -73.24,
+          "image": null
+        },
+        {
+          "uuid": "96cb27b0a4cf471db4ffa0ff64d86148",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -91.39,
+          "y": 28.42,
+          "z": 110.68,
+          "image": null
+        }
+      ]
+    },
+    "5b0fc42d86f7744a585f9105": {
+      "key": "the-lab",
+      "name": "The Lab",
+      "points": [
+        {
+          "uuid": "d50d1a7ccc0c4e96ad555d4328fb5e01",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -87.3,
+          "y": 1.5,
+          "z": -431.19,
+          "image": null
+        },
+        {
+          "uuid": "adc25d4d49414d86a418731d68aea845",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -230.01,
+          "y": 5.43,
+          "z": -345.17,
+          "image": null
+        },
+        {
+          "uuid": "0a06af66a2b84133ac5333a999486d58",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -173.17,
+          "y": 5.57,
+          "z": -341.45,
+          "image": null
+        },
+        {
+          "uuid": "2d1d2c66d08b40119dd97198e13442a4",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -194.43,
+          "y": 5.58,
+          "z": -400.05,
+          "image": null
+        },
+        {
+          "uuid": "41eee80e20df49e78799b2bcee5e8b24",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -266.15,
+          "y": 5.6,
+          "z": -370.55,
+          "image": null
+        },
+        {
+          "uuid": "240b3dc6cb7744938a93a1eb74e83a3a",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -262.81,
+          "y": 0.96,
+          "z": -342.47,
+          "image": null
+        },
+        {
+          "uuid": "023389b8638c4ba0aa9ff46c93d1eda6",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -133.06,
+          "y": 5.55,
+          "z": -377.24,
+          "image": null
+        },
+        {
+          "uuid": "f47aafb3a724400780381a08085fb20b",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -122.3,
+          "y": 5.53,
+          "z": -361.66,
+          "image": null
+        },
+        {
+          "uuid": "8558f647f3184b238bf32860d27cbb9e",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -268.27,
+          "y": 5.45,
+          "z": -326.24,
+          "image": null
+        },
+        {
+          "uuid": "d48cb8cf94884d88b8fb42c54d7999d2",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -183.77,
+          "y": 1.53,
+          "z": -364.29,
+          "image": null
+        },
+        {
+          "uuid": "f2503ddcdb06495d82004b1292b7a88c",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -138.96,
+          "y": 4.92,
+          "z": -388.91,
+          "image": null
+        },
+        {
+          "uuid": "a56889c53d5c42878bb623bece776cb7",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -119.52,
+          "y": 1.5,
+          "z": -444.24,
+          "image": null
+        },
+        {
+          "uuid": "3d6690a8520446ffbfe1918c3bfcde6c",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -244.28,
+          "y": 5.55,
+          "z": -381.6,
+          "image": null
+        },
+        {
+          "uuid": "abab9f27e1e24626bb71eb6c2dbbbb25",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -130.51,
+          "y": 1.5,
+          "z": -392.17,
+          "image": null
+        },
+        {
+          "uuid": "05257b6d374e42e0a90d52ba95c35cbe",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -142.5,
+          "y": 5.51,
+          "z": -408.57,
+          "image": null
+        },
+        {
+          "uuid": "1d98ae846ea8437a8fd0c99aa5b50b2d",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -133.62,
+          "y": 1.42,
+          "z": -411.27,
+          "image": null
+        },
+        {
+          "uuid": "dadfe576448643a8aeb8810c69c93eba",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -126.34,
+          "y": 0.84,
+          "z": -353.25,
+          "image": null
+        },
+        {
+          "uuid": "97a5c7bc0c7d43f0b0061732095cb22a",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -135,
+          "y": 1.53,
+          "z": -397.27,
+          "image": null
+        },
+        {
+          "uuid": "57266e9bb65049b5bb1f8e167864e38e",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -250.98,
+          "y": 5.63,
+          "z": -368.32,
+          "image": null
+        },
+        {
+          "uuid": "b1cc8280bac34372865c470b8c009c6c",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -215.32,
+          "y": 5.48,
+          "z": -381.97,
+          "image": null
+        },
+        {
+          "uuid": "00dd20f1394843dfadfc557702accc58",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -115.02,
+          "y": 5.5,
+          "z": -364.43,
+          "image": null
+        },
+        {
+          "uuid": "047ef5d4ab464c76b177da780a03f746",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -124.8,
+          "y": 5.65,
+          "z": -392.85,
+          "image": null
+        },
+        {
+          "uuid": "9e44a8134b6f4961884778ac89de5a8a",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -171.69,
+          "y": 5.72,
+          "z": -284.21,
+          "image": null
+        },
+        {
+          "uuid": "6f16e2093ce34117a4b1ddb435f84064",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -229.97,
+          "y": 5.47,
+          "z": -341.19,
+          "image": null
+        },
+        {
+          "uuid": "7a3446d2e96845b3b33b336c8e11222e",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -148.59,
+          "y": 5.52,
+          "z": -394.55,
+          "image": null
+        },
+        {
+          "uuid": "7591b2cf13aa4c52b3885c2e0550942a",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -108.84,
+          "y": 1.5,
+          "z": -443.03,
+          "image": null
+        },
+        {
+          "uuid": "c998c9a3d088446c8c72f3248fa0b169",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -187.38,
+          "y": 5.34,
+          "z": -407.42,
+          "image": null
+        },
+        {
+          "uuid": "e71b76cfa1e44c17a47e878c4d8f7790",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -232.97,
+          "y": 5.66,
+          "z": -311.54,
+          "image": null
+        },
+        {
+          "uuid": "a20a68695cfe412db7836c6fdc84d3df",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -137.44,
+          "y": 1.25,
+          "z": -401.79,
+          "image": null
+        },
+        {
+          "uuid": "04aef720fb8e446dbf7fe33b965ce751",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -225.64,
+          "y": 5.47,
+          "z": -308.14,
+          "image": null
+        },
+        {
+          "uuid": "e64481023dbf488b8695b406cbd97fc6",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -139.55,
+          "y": 5.58,
+          "z": -283.8,
+          "image": null
+        },
+        {
+          "uuid": "8ec91782ae484af0b4cf2bfa36d8fc03",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -139.35,
+          "y": 1.41,
+          "z": -389.82,
+          "image": null
+        },
+        {
+          "uuid": "da812493a47a4678bc332a8db7f527db",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -122.23,
+          "y": 5.63,
+          "z": -397.8,
+          "image": null
+        },
+        {
+          "uuid": "f8fd9db8b0a743fd9ad4172b24fae1cc",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -163.54,
+          "y": 5.56,
+          "z": -348.39,
+          "image": null
+        },
+        {
+          "uuid": "7d07072d685b4dce9f597a1cfdb7c8d0",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -172.6,
+          "y": 1.52,
+          "z": -345.33,
+          "image": null
+        },
+        {
+          "uuid": "06dd6f13e06a487fa0f42be472d4ae98",
+          "itemId": "6a3182b72fd891345e047eef",
+          "type": "employee",
+          "x": -19.41,
+          "y": 1.41,
+          "z": -444.41,
+          "image": null
+        },
+        {
+          "uuid": "6fdb7f3094454df0932d9be6191c858f",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -134.67,
+          "y": 5.47,
+          "z": -408.45,
+          "image": null
+        }
+      ]
+    },
+    "5704e4dad2720bb55b8b4567": {
+      "key": "lighthouse",
+      "name": "Lighthouse",
+      "points": [
+        {
+          "uuid": "5e01909ab23d40b7a0072e845123068a",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -117.22,
+          "y": 22.26,
+          "z": -21.43,
+          "image": null
+        },
+        {
+          "uuid": "56fe4913683a4457aa88ee8ae7438ae5",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -73.61,
+          "y": 10.47,
+          "z": -295.32,
+          "image": null
+        },
+        {
+          "uuid": "67ab41d989df4f6f94e608dbad69809f",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -65.56,
+          "y": 6.46,
+          "z": -733.4,
+          "image": null
+        },
+        {
+          "uuid": "0928be2d520041eaad04e816a6f95e7a",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": 35.58,
+          "y": 13.39,
+          "z": -849.96,
+          "image": null
+        },
+        {
+          "uuid": "cc95c71588494b84ad4df2e8c614647e",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -178.66,
+          "y": 8.97,
+          "z": -648.41,
+          "image": null
+        },
+        {
+          "uuid": "7af058bec18a4c83aadbcb62c406ad47",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 141.22,
+          "y": 4.65,
+          "z": -131.17,
+          "image": null
+        },
+        {
+          "uuid": "2cd3808fe37b463e8c90e93619a302db",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -60.73,
+          "y": 21.09,
+          "z": -129.8,
+          "image": null
+        },
+        {
+          "uuid": "6b6f0ceca95a41cf83a484f30b7eb221",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -185.37,
+          "y": 16.82,
+          "z": -211.1,
+          "image": null
+        },
+        {
+          "uuid": "09aca45977464dd78904ef637f0afbce",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -99.02,
+          "y": 1.63,
+          "z": -492.53,
+          "image": null
+        },
+        {
+          "uuid": "d3023f15052448718a38e275ee932976",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -171.49,
+          "y": 6.11,
+          "z": -497.52,
+          "image": null
+        },
+        {
+          "uuid": "435bc261bf314cf5956652672dc57b60",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -85.67,
+          "y": 23.2,
+          "z": -73.91,
+          "image": null
+        },
+        {
+          "uuid": "eeb4e917673f458aa418fbfdb8d238c4",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 136.99,
+          "y": 4.64,
+          "z": -187.09,
+          "image": null
+        },
+        {
+          "uuid": "52efe22b06d643ba8dc618c3b64c3a20",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 52.16,
+          "y": 6.26,
+          "z": -552.93,
+          "image": null
+        },
+        {
+          "uuid": "187f9a40d36d4a7e8d022183f6f0acb9",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 127.49,
+          "y": 7.48,
+          "z": 288.56,
+          "image": null
+        },
+        {
+          "uuid": "2656d1468fb0497385ac167eda5a24ee",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -71.62,
+          "y": 10.52,
+          "z": -278.58,
+          "image": null
+        },
+        {
+          "uuid": "54ba000f65134204a728e688c8a3a115",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 50.07,
+          "y": 9.65,
+          "z": -638.22,
+          "image": null
+        },
+        {
+          "uuid": "a9e39f61efd247a0a1aa0a4c2c4a0afe",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -121.47,
+          "y": 41.13,
+          "z": 103.79,
+          "image": null
+        },
+        {
+          "uuid": "f32869ff6bb74977bc509d49b107395f",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -188.59,
+          "y": 14.16,
+          "z": -199.73,
+          "image": null
+        },
+        {
+          "uuid": "eff41995e21749eab2cefada1c533415",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -94.63,
+          "y": 14.69,
+          "z": -742.8,
+          "image": null
+        },
+        {
+          "uuid": "069e1f1aa32c4e9c98e7f3a43199b764",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -84.64,
+          "y": 25.09,
+          "z": -71.73,
+          "image": null
+        },
+        {
+          "uuid": "e7bdf164af1246beb6b0100abe9f18ec",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -121.93,
+          "y": 41.39,
+          "z": 83.35,
+          "image": null
+        },
+        {
+          "uuid": "0d295a67ac934900a9929ccba979ddf0",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": 132.73,
+          "y": 6.76,
+          "z": 290.08,
+          "image": null
+        },
+        {
+          "uuid": "b56f3e96eb9d42049a6152f6b2d0a723",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -67.43,
+          "y": 28.34,
+          "z": 110.51,
+          "image": null
+        },
+        {
+          "uuid": "fc0c2419af8d4c1db9d2fae261affd45",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -92.83,
+          "y": 1.55,
+          "z": -489.47,
+          "image": null
+        },
+        {
+          "uuid": "928c49384890462a8806f2d507bd0984",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -80.82,
+          "y": 19.7,
+          "z": -83.79,
+          "image": null
+        },
+        {
+          "uuid": "d672b01b77a1473291aa616611d3954a",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": 134.74,
+          "y": 4.12,
+          "z": -186.88,
+          "image": null
+        },
+        {
+          "uuid": "2ea33f5706584f7ab1425c9d87f6b8d3",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": 52.56,
+          "y": 9.64,
+          "z": -638.15,
+          "image": null
+        },
+        {
+          "uuid": "3a5fd6e22d034abe94d0683165a5984c",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -175.22,
+          "y": 9.02,
+          "z": -652.04,
+          "image": null
+        },
+        {
+          "uuid": "57d2d27017f44dab8013b7c8b1a92ece",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -119.04,
+          "y": 40.61,
+          "z": 94.67,
+          "image": null
+        },
+        {
+          "uuid": "a168338fef4e473e8b3541395a40dd77",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": 48.32,
+          "y": 6.36,
+          "z": -552.77,
+          "image": null
+        },
+        {
+          "uuid": "e1b3b27bd56645959bca31af06a5d93f",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 34.24,
+          "y": 13.38,
+          "z": -845.32,
+          "image": null
+        },
+        {
+          "uuid": "270c889c25744b67bc7f2da264c337da",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -64.18,
+          "y": 28.3,
+          "z": 112.45,
+          "image": null
+        }
+      ]
+    },
+    "5704e5fad2720bc05b8b4567": {
+      "key": "reserve",
+      "name": "Reserve",
+      "points": [
+        {
+          "uuid": "e45c6e3afd4e4324a6850fea37afd12a",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -121.97,
+          "y": 3.19,
+          "z": 94.32,
+          "image": null
+        },
+        {
+          "uuid": "ab77e08cd6164c6ab5bc2f5263b7a635",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -129.73,
+          "y": -2.35,
+          "z": -15.95,
+          "image": null
+        },
+        {
+          "uuid": "638f33931ce2485ead2ba84927c5c4c4",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -115.87,
+          "y": -13.25,
+          "z": 32.55,
+          "image": null
+        },
+        {
+          "uuid": "95c8bd2721c14b23877fc9e1f270a9d4",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -42.91,
+          "y": -13.3,
+          "z": 133.05,
+          "image": null
+        },
+        {
+          "uuid": "126a31a8e0ff49a6977f331728377d55",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -128.12,
+          "y": -7.94,
+          "z": -21.78,
+          "image": null
+        },
+        {
+          "uuid": "976b810a41244d698a4bda55ca62f55d",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -172.6,
+          "y": 1.23,
+          "z": -10.24,
+          "image": null
+        },
+        {
+          "uuid": "8fe9b45971084a46b64b6073c037c112",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 14.05,
+          "y": 0.44,
+          "z": -27.88,
+          "image": null
+        },
+        {
+          "uuid": "2473079eef7d4038b2712a0a61c583a2",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 28.78,
+          "y": -4.2,
+          "z": -93.9,
+          "image": null
+        },
+        {
+          "uuid": "5803315452124b2eb7b8f71447f1e095",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 60.7,
+          "y": -3.56,
+          "z": -114.57,
+          "image": null
+        },
+        {
+          "uuid": "869d32cc0b9e401a8fd8987ab285ed56",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -4.59,
+          "y": 23.66,
+          "z": 175.69,
+          "image": null
+        },
+        {
+          "uuid": "13ff017d5eaf482eb2463145e698201d",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 80.63,
+          "y": 0.11,
+          "z": -13.7,
+          "image": null
+        },
+        {
+          "uuid": "e4419b7d96394c3483bfaaf749906351",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 59.17,
+          "y": -5.44,
+          "z": 99.47,
+          "image": null
+        },
+        {
+          "uuid": "bd64c6970e314dedb084135f6a6aed5f",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 147.68,
+          "y": -5.56,
+          "z": -234.97,
+          "image": null
+        },
+        {
+          "uuid": "122fb463ffdf40ed9c818717e2f9cada",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -42.8,
+          "y": 19.89,
+          "z": 185.55,
+          "image": null
+        },
+        {
+          "uuid": "478e27686e9b4f09bf9fdf0e89c87da8",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -160.29,
+          "y": 0.96,
+          "z": 68.87,
+          "image": null
+        },
+        {
+          "uuid": "619dd0eadd7c4c84bfb75ef930445d52",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -42.26,
+          "y": 19.99,
+          "z": 174.59,
+          "image": null
+        },
+        {
+          "uuid": "13194716c76e475d86f406129edf52b8",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -9.48,
+          "y": 23.87,
+          "z": 196.35,
+          "image": null
+        },
+        {
+          "uuid": "436284795b644f338b54a90bdb791f37",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -108.15,
+          "y": -13.22,
+          "z": 18.2,
+          "image": null
+        },
+        {
+          "uuid": "deeaa3938fb0446c8f4545eb248c0768",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -154.65,
+          "y": -2.15,
+          "z": 72.67,
+          "image": null
+        },
+        {
+          "uuid": "b049d029eb064eea8baee1d4a7231439",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -165.24,
+          "y": 0.85,
+          "z": 34.88,
+          "image": null
+        },
+        {
+          "uuid": "71d1d4891f404f90847fa2aed1874016",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -85.69,
+          "y": -3.02,
+          "z": 83.18,
+          "image": null
+        },
+        {
+          "uuid": "837b2daf34d9491d8c6eb0b326fc1db0",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 59.68,
+          "y": -5.43,
+          "z": 102.44,
+          "image": null
+        },
+        {
+          "uuid": "1a8c2744bb0e4a1a90589ea6403bf508",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -159.66,
+          "y": -1.76,
+          "z": -0.76,
+          "image": null
+        },
+        {
+          "uuid": "cd411e83ab8848a5a1af24a56ab7025d",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -54.48,
+          "y": 0.56,
+          "z": 36.79,
+          "image": null
+        },
+        {
+          "uuid": "464cdb6d467644fcbccb66a3761c1e5c",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": 15.17,
+          "y": 0.49,
+          "z": -28.47,
+          "image": null
+        },
+        {
+          "uuid": "f482ae7b21a84afdafadcaea2ff342bc",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": 77.53,
+          "y": -0.14,
+          "z": -17.35,
+          "image": null
+        },
+        {
+          "uuid": "eef953b892604e44853ed1b6f26575a1",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -164.26,
+          "y": 4.04,
+          "z": 31.25,
+          "image": null
+        },
+        {
+          "uuid": "29f0d625c01043519904de2500aa4d65",
+          "itemId": "6a317b9692cfdcddcb02a58e",
+          "type": "pmc",
+          "x": -15.31,
+          "y": 23.84,
+          "z": 177.27,
+          "image": null
+        },
+        {
+          "uuid": "0e8d7e7719c4442ebccb05cc0175bf43",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -61.49,
+          "y": 0.05,
+          "z": 13.73,
+          "image": null
+        },
+        {
+          "uuid": "ad7c621e241846d080bda3381dc7efef",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -14.63,
+          "y": 23.23,
+          "z": 173.25,
+          "image": null
+        },
+        {
+          "uuid": "6d49300b056f4ea4a5d081cbe70685ff",
+          "itemId": "6a3181f178450ec91c0ea1aa",
+          "type": "project",
+          "x": -122.49,
+          "y": -1.97,
+          "z": 95.21,
+          "image": null
+        }
+      ]
+    },
+    "5704e554d2720bac5b8b456e": {
+      "key": "shoreline",
+      "name": "Shoreline",
+      "points": [
+        {
+          "uuid": "f12b820ddf964fd6a08a1a0db3ae36bc",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -329.32,
+          "y": 0.51,
+          "z": -88.47,
+          "image": null
+        },
+        {
+          "uuid": "3417fa24db7b4889bb990436be8de53d",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -520.05,
+          "y": -14.67,
+          "z": -340.29,
+          "image": null
+        },
+        {
+          "uuid": "2fd42e3f92d742e3b48cd1a144e190a1",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -196.81,
+          "y": 0.51,
+          "z": -76.8,
+          "image": null
+        },
+        {
+          "uuid": "6ebfbc082c7641318f72718ab37ba211",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -182.65,
+          "y": -54.62,
+          "z": 375.86,
+          "image": null
+        },
+        {
+          "uuid": "5ca231d4a80941238a88fc7d002e841e",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -627.64,
+          "y": -25.49,
+          "z": -232.22,
+          "image": null
+        },
+        {
+          "uuid": "edbcd8d90aee4d3d85977ee15913b37f",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -319.52,
+          "y": -60.25,
+          "z": 483.47,
+          "image": null
+        },
+        {
+          "uuid": "bcdf086d85844f48b587a373901bb9aa",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -536.33,
+          "y": -16.97,
+          "z": -336.38,
+          "image": null
+        },
+        {
+          "uuid": "6791127bb51c41318deecd55bbec3bca",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -512.13,
+          "y": -20.91,
+          "z": 236.06,
+          "image": null
+        },
+        {
+          "uuid": "df51f0f6a2a343fd8b3501bd4dc074ec",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -241.17,
+          "y": -39.29,
+          "z": 202.37,
+          "image": null
+        },
+        {
+          "uuid": "ffc38a3e76fb47f9aa86516023da1714",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -273.79,
+          "y": 8.42,
+          "z": -405.25,
+          "image": null
+        },
+        {
+          "uuid": "8c62d37cf639428499d6dad74a93b70c",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -211.55,
+          "y": -16.35,
+          "z": 19.62,
+          "image": null
+        },
+        {
+          "uuid": "cf5aea141f9a42cbb55b1f1ed3bf2e9f",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -707.03,
+          "y": -26.58,
+          "z": 97.7,
+          "image": null
+        },
+        {
+          "uuid": "cb7c4f0f0ac2435a96c796b56f4a1334",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -348.12,
+          "y": 3.25,
+          "z": -89.8,
+          "image": null
+        },
+        {
+          "uuid": "848a8307f2de41109e7c58d02c8f7fc1",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -273.94,
+          "y": 0.41,
+          "z": -140.2,
+          "image": null
+        },
+        {
+          "uuid": "ec3f451772624cb2b9ebd0e4fdff4447",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -511.53,
+          "y": -12.85,
+          "z": 263.13,
+          "image": null
+        },
+        {
+          "uuid": "d62a06b21fa04506be34f58cd972647f",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -239.21,
+          "y": -0.1,
+          "z": -147.24,
+          "image": null
+        },
+        {
+          "uuid": "a3d23b2712da468e911710194d7369f8",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -231.68,
+          "y": 3.43,
+          "z": -102.18,
+          "image": null
+        },
+        {
+          "uuid": "2d5f3c81280547268a9df95d21d17469",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -318.68,
+          "y": -60.76,
+          "z": 496.46,
+          "image": null
+        },
+        {
+          "uuid": "be07410c75c146a4992cc708e79d8c90",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -136.56,
+          "y": -20.43,
+          "z": -14.17,
+          "image": null
+        },
+        {
+          "uuid": "2acea64e15704b97a4040c4c13f67784",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -311.58,
+          "y": 0.55,
+          "z": -77.8,
+          "image": null
+        },
+        {
+          "uuid": "f2835419b521474a9cd8ea96239f5bb5",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -613.17,
+          "y": -28.52,
+          "z": -179.64,
+          "image": null
+        },
+        {
+          "uuid": "ce59a6c54b904537b3d95d996db5acee",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -180.63,
+          "y": 2.84,
+          "z": -80.48,
+          "image": null
+        },
+        {
+          "uuid": "8c0321b8e37b4b7c8c186c58e929a231",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 279.82,
+          "y": -54.15,
+          "z": 181.72,
+          "image": null
+        },
+        {
+          "uuid": "19e89bb4cc824cc7b2b7989222015e32",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 442.84,
+          "y": -52.62,
+          "z": 154.73,
+          "image": null
+        },
+        {
+          "uuid": "cfd2e38edf904a4aa2ee715524fe78a1",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -270.73,
+          "y": 3.4,
+          "z": -102.03,
+          "image": null
+        },
+        {
+          "uuid": "78bc05fbe41249299e8c4d95d984b455",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -179.71,
+          "y": -54.3,
+          "z": 374.42,
+          "image": null
+        },
+        {
+          "uuid": "09bc2d142b564ffc810cfc59b504c568",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": 94.45,
+          "y": -46.7,
+          "z": 116.37,
+          "image": null
+        },
+        {
+          "uuid": "420f00bf5d334214922f2bd4db512b24",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": 412.87,
+          "y": -53.37,
+          "z": 160.49,
+          "image": null
+        },
+        {
+          "uuid": "7ee3073841134798824898abd820c5fa",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 98.1,
+          "y": -47.17,
+          "z": 97.83,
+          "image": null
+        },
+        {
+          "uuid": "219f821628384702adc4f53d6d676739",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -218.42,
+          "y": -0.03,
+          "z": -86.69,
+          "image": null
+        }
+      ]
+    },
+    "5704e3c2d2720bac5b8b4567": {
+      "key": "woods",
+      "name": "Woods",
+      "points": [
+        {
+          "uuid": "c6866fb9fa554f329331c396d988a0b9",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -0.91,
+          "y": -0.07,
+          "z": -80.72,
+          "image": null
+        },
+        {
+          "uuid": "37c6f51be4034fe2b353e70ba38400b2",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 240.98,
+          "y": -0.68,
+          "z": -80.58,
+          "image": null
+        },
+        {
+          "uuid": "3874e12c6394462c8a1277fbba7607eb",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": 294.45,
+          "y": 24.27,
+          "z": -506.46,
+          "image": null
+        },
+        {
+          "uuid": "1738abac72e24795adfd66748c40a94a",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 271.97,
+          "y": 24.35,
+          "z": -510.51,
+          "image": null
+        },
+        {
+          "uuid": "58a8c36107b04aaea980b335b4422256",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -190.05,
+          "y": -1.1,
+          "z": 207.73,
+          "image": null
+        },
+        {
+          "uuid": "3447139b8dd5453dbf7c026303e70610",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 279.67,
+          "y": 24.23,
+          "z": -434.15,
+          "image": null
+        },
+        {
+          "uuid": "d7471177b66a44039416c2a4865797db",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -210.02,
+          "y": -0.41,
+          "z": 218.65,
+          "image": null
+        },
+        {
+          "uuid": "83b29e5269704fa093c08ba98a2a7f38",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -274.32,
+          "y": 8.15,
+          "z": -405.69,
+          "image": null
+        },
+        {
+          "uuid": "8325e163d3c340eca3145c8f80e76677",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 271.07,
+          "y": 23.67,
+          "z": -439.98,
+          "image": null
+        },
+        {
+          "uuid": "941411353fb84b6aa6f854a1a8464133",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -26.38,
+          "y": -2.13,
+          "z": 46.96,
+          "image": null
+        },
+        {
+          "uuid": "ce9cf180249e469cbd31d86bfdaa2d6c",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 58.28,
+          "y": -1.23,
+          "z": -50.24,
+          "image": null
+        },
+        {
+          "uuid": "af6b5f554c194df791fafc1edd73069f",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": 140.91,
+          "y": 28.55,
+          "z": -725.59,
+          "image": null
+        },
+        {
+          "uuid": "eddc232e109647fe85424288989c8b59",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": 371.58,
+          "y": -9.44,
+          "z": 122.39,
+          "image": null
+        },
+        {
+          "uuid": "14a844d120a34af9883de8c560aafe81",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -248.93,
+          "y": 13.12,
+          "z": -24.65,
+          "image": null
+        },
+        {
+          "uuid": "46339860b3ed4020a8b605131b0577b8",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 238.82,
+          "y": 0.02,
+          "z": -71.5,
+          "image": null
+        },
+        {
+          "uuid": "a227e736d4f84068b2b1a43ee908a456",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -201.86,
+          "y": -0.51,
+          "z": 231.95,
+          "image": null
+        },
+        {
+          "uuid": "0a6bb722db4b424ea6078a1bdbfb6ff2",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -153.9,
+          "y": 52.58,
+          "z": -274.93,
+          "image": null
+        },
+        {
+          "uuid": "ce75dcfc370e41738273009e4b7c3990",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 282.59,
+          "y": 24.29,
+          "z": -516.77,
+          "image": null
+        },
+        {
+          "uuid": "a8514723b4a84b188b547d8a48281f9f",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -545.52,
+          "y": 19.54,
+          "z": -200.51,
+          "image": null
+        },
+        {
+          "uuid": "78854e4ba6aa4129b2f665da0f25a9bc",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -512.64,
+          "y": 19.87,
+          "z": -394.2,
+          "image": null
+        },
+        {
+          "uuid": "87496ce43a0b4a6282d23a59c72d95db",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -46.37,
+          "y": 21.31,
+          "z": -251.42,
+          "image": null
+        },
+        {
+          "uuid": "0367681f344042a295df33b77be90751",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -512.41,
+          "y": 17.32,
+          "z": -177.69,
+          "image": null
+        },
+        {
+          "uuid": "5cfe226e141044999c4993ce3dff857d",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": 227.29,
+          "y": 25.92,
+          "z": -711.82,
+          "image": null
+        },
+        {
+          "uuid": "a20d668378704d079e928468e972eb7d",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -55.38,
+          "y": 10.09,
+          "z": -501.7,
+          "image": null
+        },
+        {
+          "uuid": "7fb630c7276b4e40a88a84295e2485b6",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": 309.31,
+          "y": 24.29,
+          "z": -462.76,
+          "image": null
+        },
+        {
+          "uuid": "3232ea697ce34c5f9e45fccec00f4a49",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -458.81,
+          "y": 16.31,
+          "z": -365.52,
+          "image": null
+        },
+        {
+          "uuid": "bb0da56995b947d5a67d067fdf50f035",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -129.02,
+          "y": 11.31,
+          "z": -689.5,
+          "image": null
+        },
+        {
+          "uuid": "d375808fb853420fa3868b0b879adb10",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -475.29,
+          "y": 14.77,
+          "z": -177.29,
+          "image": null
+        },
+        {
+          "uuid": "7e1032f54e4d42e9a1d23c31d3b4c547",
+          "itemId": "6a31830dde69ceafd805afa0",
+          "type": "technical",
+          "x": -674.74,
+          "y": 11.23,
+          "z": 132.6,
+          "image": null
+        },
+        {
+          "uuid": "f424643c637e46579387f56342268dff",
+          "itemId": "6a31828557705071410ca00e",
+          "type": "test",
+          "x": -456.09,
+          "y": 16.35,
+          "z": -365.33,
+          "image": null
+        }
+      ]
+    },
+    "6733700029c367a3d40b02af": {
+      "key": "the-labyrinth",
+      "name": "The Labyrinth",
+      "points": [
+        {
+          "uuid": "4e375c44857c42d8858f7c9c64efb90a",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -6.52,
+          "y": 1.55,
+          "z": 26.55,
+          "image": null
+        },
+        {
+          "uuid": "c5d180e52af74927980ad0e9d64ddba2",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -7.04,
+          "y": 1.3,
+          "z": 23.45,
+          "image": null
+        },
+        {
+          "uuid": "1b487cccbb544f678b755bbd2a8e4a4a",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 11.76,
+          "y": 1.49,
+          "z": 18.98,
+          "image": null
+        },
+        {
+          "uuid": "64b9e2cf3cb2433cbda1c258c4cfc198",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -25.25,
+          "y": 1.49,
+          "z": 41.43,
+          "image": null
+        },
+        {
+          "uuid": "33489f2f950b47ddb3242e514f4ac960",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -15.72,
+          "y": 1.5,
+          "z": 51.03,
+          "image": null
+        },
+        {
+          "uuid": "6148193817344931ad9c6884c38272a7",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -1.07,
+          "y": 1.3,
+          "z": 36.11,
+          "image": null
+        },
+        {
+          "uuid": "88804103eeb34e0292274ec0f72bbc8b",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 19.01,
+          "y": 1.42,
+          "z": 4.87,
+          "image": null
+        },
+        {
+          "uuid": "b087f367fc7e434e82a5e6e97f85751d",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 7.99,
+          "y": 1.3,
+          "z": 4.7,
+          "image": null
+        },
+        {
+          "uuid": "5a27306648cf42b19285fefb0af3100b",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -172.16,
+          "y": 1.53,
+          "z": -345.74,
+          "image": null
+        },
+        {
+          "uuid": "3d058a5afd83419499e51ecb5fdba952",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -17,
+          "y": 1.51,
+          "z": 8.55,
+          "image": null
+        },
+        {
+          "uuid": "6226f124ccb0466c903f328875636c9a",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 8.29,
+          "y": 1.17,
+          "z": -11.41,
+          "image": null
+        },
+        {
+          "uuid": "bd4a7a60c93a40b7b7bf116e276e2b92",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 15.22,
+          "y": 1.48,
+          "z": 16.89,
+          "image": null
+        },
+        {
+          "uuid": "5dad4b393a6d46c3add6cc611dde9b45",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -0.06,
+          "y": 1.56,
+          "z": 53.89,
+          "image": null
+        },
+        {
+          "uuid": "462de73706144102a578fc6a54772681",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -27,
+          "y": 1.38,
+          "z": 35.47,
+          "image": null
+        },
+        {
+          "uuid": "af69ceacc65544ec916a3f37acc27898",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 11.57,
+          "y": 1.22,
+          "z": 33.87,
+          "image": null
+        },
+        {
+          "uuid": "628d38ff1c7348019eacb3a802a1bd36",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -6.78,
+          "y": 1.55,
+          "z": 34.59,
+          "image": null
+        },
+        {
+          "uuid": "9cced56726ad46a2a7d276390c160399",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 0.32,
+          "y": 0.84,
+          "z": -0.94,
+          "image": null
+        },
+        {
+          "uuid": "b96cdfa7b0e44c1a944bcc6117b4fccf",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": -10.81,
+          "y": 1.5,
+          "z": 26.4,
+          "image": null
+        },
+        {
+          "uuid": "65e88867ca1042aebcb6f069a508b045",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -5.47,
+          "y": 1.32,
+          "z": 11.11,
+          "image": null
+        },
+        {
+          "uuid": "5f4633cbb6444ba69eb6181341c5556a",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": 15.07,
+          "y": 0.9,
+          "z": 10.2,
+          "image": null
+        },
+        {
+          "uuid": "03e5acdd84804ad2afddc84c2ce44dc5",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 9.9,
+          "y": 0.92,
+          "z": 30.23,
+          "image": null
+        },
+        {
+          "uuid": "f98d1a2c0e0c449f90bce21f080ee713",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -16.6,
+          "y": 1.29,
+          "z": 34.72,
+          "image": null
+        },
+        {
+          "uuid": "74fb97c5c7a94157ac99705d841343a3",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -87.48,
+          "y": 1.43,
+          "z": -431.91,
+          "image": null
+        },
+        {
+          "uuid": "2b54217367f44c5988072e740d8b7efa",
+          "itemId": "6a31824878450ec91c0ea1ae",
+          "type": "blueprints",
+          "x": 17.02,
+          "y": 0.87,
+          "z": 3.1,
+          "image": null
+        },
+        {
+          "uuid": "a6f9a924c00e41dc90b4faac2c7760a2",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -26.49,
+          "y": 1.36,
+          "z": 9.62,
+          "image": null
+        },
+        {
+          "uuid": "3c202e1255754a93a47180ba6eddc2c7",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -122.38,
+          "y": 5.51,
+          "z": -361.14,
+          "image": null
+        },
+        {
+          "uuid": "7070575aa8454def9577814d01e56093",
+          "itemId": "6a3182dc6cd8de21cf0a3a7d",
+          "type": "medical",
+          "x": -7.41,
+          "y": 31.13,
+          "z": 51.11,
+          "image": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "_note": "Points missing from upstream map data (kaedeori / tarkov.dev), added by hand. maps-dump.json is overwritten by data fetches, so they live here and are merged into the map details at load time.",
+  "_sources": {
+    "TarkovMarket": "https://tarkov-market.com/maps/lighthouse (marker names / types / costs; coordinates aligned with ICP)",
+    "Tarkov Wiki": "Escape from Tarkov wiki / 2021 Lighthouse release info (extracts and requirements)"
+  },
+  "_coordinateMethod": "tarkov-market marker coordinates use a rotated / flipped system; 108 markers present on both sides were aligned with ICP (66 inliers, RMS 3.7 m). The converted Lighthouse vehicle extract lands 45 m from the \"Transit to Reserve\" point, matching the road to the military base.",
+  "version": 1,
+  "maps": {
+    "5704e4dad2720bb55b8b4567": {
+      "_mapName": "Lighthouse / lighthouse",
+      "extracts": [
+        {
+          "id": "manual-lighthouse-vex-military-base",
+          "name": "Road to Military Base V-Ex",
+          "enName": "Road to Military Base V-Ex (Paid)",
+          "faction": "pmc",
+          "switches": [],
+          "position": {
+            "x": -338.56,
+            "y": 0,
+            "z": -782.37
+          },
+          "outline": [
+            {
+              "x": -348.56,
+              "y": 0,
+              "z": -792.37
+            },
+            {
+              "x": -348.56,
+              "y": 0,
+              "z": -772.37
+            },
+            {
+              "x": -328.56,
+              "y": 0,
+              "z": -772.37
+            },
+            {
+              "x": -328.56,
+              "y": 0,
+              "z": -792.37
+            }
+          ],
+          "top": 5,
+          "bottom": -5,
+          "sourceName": "TarkovMarket",
+          "sourceUrl": "https://tarkov-market.com/maps/lighthouse",
+          "note": "Paid vehicle extract: single use, about 5,000 roubles per person (up to 4), Scav karma bonus after extracting. Missing from both upstream sources; still in game after the 1.1.5.0 rework (checked). | 2026-11-17: name aligned with upstream to avoid a duplicate on the map."
+        },
+        {
+          "id": "manual-lighthouse-extract-southern-road",
+          "name": "Southern Road",
+          "enName": "Southern Road",
+          "faction": "pmc",
+          "switches": [],
+          "position": {
+            "x": -267.71,
+            "y": 0,
+            "z": 420.21
+          },
+          "outline": [
+            {
+              "x": -277.71,
+              "y": 0,
+              "z": 410.21
+            },
+            {
+              "x": -277.71,
+              "y": 0,
+              "z": 430.21
+            },
+            {
+              "x": -257.71,
+              "y": 0,
+              "z": 430.21
+            },
+            {
+              "x": -257.71,
+              "y": 0,
+              "z": 410.21
+            }
+          ],
+          "top": 5,
+          "bottom": -5,
+          "sourceName": "TarkovMarket",
+          "sourceUrl": "https://tarkov-market.com/maps/lighthouse",
+          "note": "PMC Southern Road; a different spot from the Scav \"Southern Road landslide\". Missing from upstream data."
+        },
+        {
+          "id": "manual-lighthouse-extract-side-tunnel",
+          "name": "Side Tunnel (Co-Op)",
+          "enName": "Side Tunnel (Co-Op)",
+          "faction": "shared",
+          "switches": [],
+          "position": {
+            "x": -57.82,
+            "y": 0,
+            "z": 322.52
+          },
+          "outline": [
+            {
+              "x": -67.82,
+              "y": 0,
+              "z": 312.52
+            },
+            {
+              "x": -67.82,
+              "y": 0,
+              "z": 332.52
+            },
+            {
+              "x": -47.82,
+              "y": 0,
+              "z": 332.52
+            },
+            {
+              "x": -47.82,
+              "y": 0,
+              "z": 312.52
+            }
+          ],
+          "top": 5,
+          "bottom": -5,
+          "sourceName": "TarkovMarket",
+          "sourceUrl": "https://tarkov-market.com/maps/lighthouse",
+          "note": "Needs one PMC and one Scav extracting together. Missing from upstream data."
+        },
+        {
+          "id": "manual-lighthouse-extract-industrial-gates",
+          "name": "Industrial Zone Gates",
+          "enName": "Industrial Zone Gates",
+          "faction": "scav",
+          "switches": [],
+          "position": {
+            "x": -149.5,
+            "y": 0,
+            "z": -789.53
+          },
+          "outline": [
+            {
+              "x": -159.5,
+              "y": 0,
+              "z": -799.53
+            },
+            {
+              "x": -159.5,
+              "y": 0,
+              "z": -779.53
+            },
+            {
+              "x": -139.5,
+              "y": 0,
+              "z": -779.53
+            },
+            {
+              "x": -139.5,
+              "y": 0,
+              "z": -799.53
+            }
+          ],
+          "top": 5,
+          "bottom": -5,
+          "sourceName": "TarkovMarket",
+          "sourceUrl": "https://tarkov-market.com/maps/lighthouse",
+          "note": "Scav extract. Missing from upstream data."
+        },
+        {
+          "id": "manual-lighthouse-extract-landing-stage",
+          "name": "Hideout Under the Landing Stage",
+          "enName": "Hideout Under the Landing Stage",
+          "faction": "scav",
+          "switches": [],
+          "position": {
+            "x": 131.44,
+            "y": 0,
+            "z": 288
+          },
+          "outline": [
+            {
+              "x": 121.44,
+              "y": 0,
+              "z": 278
+            },
+            {
+              "x": 121.44,
+              "y": 0,
+              "z": 298
+            },
+            {
+              "x": 141.44,
+              "y": 0,
+              "z": 298
+            },
+            {
+              "x": 141.44,
+              "y": 0,
+              "z": 278
+            }
+          ],
+          "top": 5,
+          "bottom": -5,
+          "sourceName": "TarkovMarket",
+          "sourceUrl": "https://tarkov-market.com/maps/lighthouse",
+          "note": "Scav extract. Missing from upstream data."
+        }
+      ]
+    }
+  }
+}

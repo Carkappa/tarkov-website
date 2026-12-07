@@ -1,0 +1,60 @@
+{
+  "_comment": "Corrections for bosses upstream assigns to the wrong map. maps-dump.json is overwritten by data fetches and bosses-live.json by update-bosses, so corrections live here. Applied by applyBossFixes after applyBossOverlay (the daily layer).",
+  "_schema": {
+    "maps.<mapKey|mapId>": {
+      "removeBosses": "Matched by normalizedName / id: removes bosses upstream wrongly placed on this map",
+      "addBosses": "Adds bosses missing upstream; entries have the same shape as maps-dump detail.bosses",
+      "spawnChance": "null = chance unknown (no percentage shown); fill in 0–1 once verified"
+    }
+  },
+  "updatedAt": "2026-11-29",
+  "maps": {
+    "lighthouse": {
+      "_note": "Upstream (kaedeori / tarkov.dev) puts Glukhar on Lighthouse Zone_Hellicopter at 100%. tarkov.dev/map/lighthouse doesn't list him; in game Glukhar is on Reserve.",
+      "removeBosses": [
+        "glukhar"
+      ]
+    },
+    "reserve": {
+      "_note": "The Reserve map has 18 boss spawn points; upstream detail.bosses only assigns ZoneRailStrorage(2) + ZoneSubCommand(10) to the Raiders, leaving ZoneBarrack(3) / ZonePTOR1(2) / ZoneSubStorage(1) — 6 points unclaimed, which are exactly Glukhar's areas (barracks, PTOR buildings, underground storage).",
+      "addBosses": [
+        {
+          "boss": {
+            "id": "bossGluhar",
+            "name": "Glukhar",
+            "normalizedName": "glukhar"
+          },
+          "spawnChance": null,
+          "spawnLocations": [
+            {
+              "spawnKey": "ZoneBarrack",
+              "name": "ZoneBarrack",
+              "chance": null
+            },
+            {
+              "spawnKey": "ZonePTOR1",
+              "name": "ZonePTOR1",
+              "chance": null
+            },
+            {
+              "spawnKey": "ZoneSubStorage",
+              "name": "ZoneSubStorage",
+              "chance": null
+            }
+          ],
+          "spawnTime": -1
+        }
+      ]
+    },
+    "icebreaker": {
+      "_note": "Upstream attaches other maps' bosses to Icebreaker (checked against eftarkov.com 2026-11-29): Glukhar is on Reserve, Killa on Interchange, Reshala on Customs, Sanitar on Shoreline, Tagilla on Factory — none are on Icebreaker. Knight, the Black Division and the garrison stay; those really are on Icebreaker.",
+      "removeBosses": [
+        "glukhar",
+        "bossKilla",
+        "bossBully",
+        "bossSanitar",
+        "bossTagilla"
+      ]
+    }
+  }
+}

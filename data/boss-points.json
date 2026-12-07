@@ -1,0 +1,478 @@
+{
+  "_note": "Boss spawn points with coordinates from eftarkov.com (fetched 2026-11-29), converted to game coordinates with the local transform + bounds; all 13 maps fall within bounds. Terminal is left out (upstream transform lacks an offset). Reshala's three points use the official zone centers (the eftarkov pixel conversion was 40–85 m off).",
+  "_source": "https://www.eftarkov.com/map/<mapId>",
+  "fetchedAt": "2026-11-29T07:18:09.649Z",
+  "maps": {
+    "factory": {
+      "mapId": "55f2d3fd4bdc2d5f408b4567",
+      "points": [
+        {
+          "name": "Tagilla",
+          "bossId": "657f8b05f4c82973640b2348",
+          "floor": "1",
+          "x": 14.03,
+          "z": -3.38
+        },
+        {
+          "name": "Cultist",
+          "bossId": "65764fae2bc38ef78e07648d",
+          "floor": "1",
+          "x": 7.95,
+          "z": -3.38
+        }
+      ]
+    },
+    "customs": {
+      "mapId": "56f40101d2720b2a4d8b45d6",
+      "points": [
+        {
+          "name": "Knight",
+          "bossId": "65764e1e2bc38ef78e076489",
+          "floor": "1",
+          "x": 109.82,
+          "z": -91.39
+        },
+        {
+          "name": "Partisan",
+          "bossId": "6575d9d8945bf78edd04c42b",
+          "floor": "1",
+          "x": 117.99,
+          "z": 18.87
+        },
+        {
+          "name": "The Huntsman Path - Angry Watchman",
+          "bossId": "6570e5100b57c03ec90b970a",
+          "floor": "1",
+          "x": 135.75,
+          "z": 106.86
+        },
+        {
+          "name": "Cultist",
+          "bossId": "65764fae2bc38ef78e07648d",
+          "floor": "1",
+          "x": 144.26,
+          "z": -131.07
+        },
+        {
+          "name": "Reshala",
+          "bossId": "6570e479a6560e4ee50c2b02",
+          "floor": "1",
+          "x": 175,
+          "z": 145,
+          "_place": "Dorms (ZoneDormitory)"
+        },
+        {
+          "name": "Reshala",
+          "bossId": "6570e479a6560e4ee50c2b02",
+          "floor": "1",
+          "x": 323,
+          "z": -108,
+          "_place": "New Gas (ZoneGasStation)"
+        },
+        {
+          "name": "Reshala",
+          "bossId": "6570e479a6560e4ee50c2b02",
+          "floor": "1",
+          "x": 110,
+          "z": -46,
+          "_place": "Fortress (ZoneScavBase)"
+        }
+      ]
+    },
+    "woods": {
+      "mapId": "5704e3c2d2720bac5b8b4567",
+      "points": [
+        {
+          "name": "Knight",
+          "bossId": "65764e1e2bc38ef78e076489",
+          "floor": "1",
+          "x": 238.78,
+          "z": -726.33
+        },
+        {
+          "name": "Partisan",
+          "bossId": "6575d9d8945bf78edd04c42b",
+          "floor": "1",
+          "x": -38.05,
+          "z": -210.06
+        },
+        {
+          "name": "Shturman",
+          "bossId": "6570e5100b57c03ec90b970a",
+          "floor": "1",
+          "x": 69.96,
+          "z": -31.27
+        },
+        {
+          "name": "Cultist",
+          "bossId": "65764fae2bc38ef78e07648d",
+          "floor": "1",
+          "x": 319.16,
+          "z": -59.59
+        },
+        {
+          "name": "Cultist",
+          "bossId": "65764fae2bc38ef78e07648d",
+          "floor": "1",
+          "x": -47.47,
+          "z": -649.07
+        }
+      ]
+    },
+    "lighthouse": {
+      "mapId": "5704e4dad2720bb55b8b4567",
+      "points": [
+        {
+          "name": "Knight",
+          "bossId": "65764e1e2bc38ef78e076489",
+          "floor": "1",
+          "x": -97.07,
+          "z": 23.34
+        },
+        {
+          "name": "Partisan",
+          "bossId": "6575d9d8945bf78edd04c42b",
+          "floor": "1",
+          "x": -46.85,
+          "z": -212.81
+        },
+        {
+          "name": "Zryachiy",
+          "bossId": "6575d9cf0546f8b1de093df2",
+          "floor": "1",
+          "x": 378.06,
+          "z": 555.89
+        },
+        {
+          "name": "Rogue",
+          "bossId": "6575d9b8945bf78edd04c427",
+          "floor": "1",
+          "x": -102.12,
+          "z": 95.14
+        },
+        {
+          "name": "The Huntsman Path - Administrator",
+          "bossId": "65764e1e2bc38ef78e076489",
+          "floor": "1",
+          "x": -52.38,
+          "z": -808.96
+        },
+        {
+          "name": "The Huntsman Path - Administrator",
+          "bossId": "65764e1e2bc38ef78e076489",
+          "floor": "1",
+          "x": -21.71,
+          "z": -795.21
+        }
+      ]
+    },
+    "shoreline": {
+      "mapId": "5704e554d2720bac5b8b456e",
+      "points": [
+        {
+          "name": "Knight",
+          "bossId": "65764e1e2bc38ef78e076489",
+          "floor": "1",
+          "x": -467.5,
+          "z": 240.29
+        },
+        {
+          "name": "Partisan",
+          "bossId": "6575d9d8945bf78edd04c42b",
+          "floor": "1",
+          "x": -265.69,
+          "z": 36.59
+        },
+        {
+          "name": "Sanitar",
+          "bossId": "6570e59b0b57c03ec90b970e",
+          "floor": "1",
+          "x": 92.96,
+          "z": 103.13
+        },
+        {
+          "name": "Sanitar",
+          "bossId": "6570e59b0b57c03ec90b970e",
+          "floor": "1",
+          "x": -325.15,
+          "z": 492.2
+        },
+        {
+          "name": "Russian outpost guard",
+          "bossId": "6575dd94945bf78edd04c43c",
+          "floor": "1",
+          "x": -891.69,
+          "z": 375.17
+        },
+        {
+          "name": "Russian outpost guard",
+          "bossId": "6575dd94945bf78edd04c43c",
+          "floor": "1",
+          "x": -934.81,
+          "z": 361.12
+        },
+        {
+          "name": "Cultist",
+          "bossId": "65764fae2bc38ef78e07648d",
+          "floor": "1",
+          "x": -228.6,
+          "z": -98.39
+        },
+        {
+          "name": "Cultist",
+          "bossId": "65764fae2bc38ef78e07648d",
+          "floor": "1",
+          "x": 158.96,
+          "z": -260.39
+        }
+      ]
+    },
+    "reserve": {
+      "mapId": "5704e5fad2720bc05b8b4567",
+      "points": [
+        {
+          "name": "Glukhar",
+          "bossId": "6570e5674cc0d2ab1e05edbb",
+          "floor": "1",
+          "x": 193.3,
+          "z": -135.18
+        },
+        {
+          "name": "Glukhar",
+          "bossId": "6570e5674cc0d2ab1e05edbb",
+          "floor": "1",
+          "x": 47.26,
+          "z": -114.97
+        },
+        {
+          "name": "Glukhar",
+          "bossId": "6570e5674cc0d2ab1e05edbb",
+          "floor": "1",
+          "x": 66.27,
+          "z": -21.68
+        },
+        {
+          "name": "Glukhar",
+          "bossId": "6570e5674cc0d2ab1e05edbb",
+          "floor": "1",
+          "x": -152.45,
+          "z": 9.24
+        },
+        {
+          "name": "Glukhar",
+          "bossId": "6570e5674cc0d2ab1e05edbb",
+          "floor": "-1",
+          "x": 81.64,
+          "z": -133.9
+        },
+        {
+          "name": "Glukhar",
+          "bossId": "6570e5674cc0d2ab1e05edbb",
+          "floor": "1",
+          "x": -78.68,
+          "z": 160.64
+        },
+        {
+          "name": "Glukhar",
+          "bossId": "6570e5674cc0d2ab1e05edbb",
+          "floor": "1",
+          "x": -110.7,
+          "z": -180.65
+        },
+        {
+          "name": "Raider",
+          "bossId": "6575d9c40546f8b1de093dee",
+          "floor": "1",
+          "x": 150.41,
+          "z": -126.19
+        },
+        {
+          "name": "Raider",
+          "bossId": "6575d9c40546f8b1de093dee",
+          "floor": "-1",
+          "x": -124.17,
+          "z": -10.7
+        }
+      ]
+    },
+    "interchange": {
+      "mapId": "5714dbc024597771384a510d",
+      "points": [
+        {
+          "name": "Killa",
+          "bossId": "657f8a8d7db258e5600fe33d",
+          "floor": "2",
+          "x": -34.03,
+          "z": -48.42
+        },
+        {
+          "name": "Killa",
+          "bossId": "657f8a8d7db258e5600fe33d",
+          "floor": "3",
+          "x": 11.13,
+          "z": -46.96
+        },
+        {
+          "name": "Tagilla",
+          "bossId": "657f8b05f4c82973640b2348",
+          "floor": "1",
+          "x": -163.8,
+          "z": -140.59
+        },
+        {
+          "name": "Provocation",
+          "bossId": "657f8b05f4c82973640b2348",
+          "floor": "2",
+          "x": -16.71,
+          "z": -47.53
+        },
+        {
+          "name": "Provocation",
+          "bossId": "657f8b05f4c82973640b2348",
+          "floor": "2",
+          "x": -23.85,
+          "z": -14.1
+        },
+        {
+          "name": "Provocation",
+          "bossId": "657f8b05f4c82973640b2348",
+          "floor": "1",
+          "x": -52.21,
+          "z": 43.38
+        },
+        {
+          "name": "Provocation",
+          "bossId": "657f8b05f4c82973640b2348",
+          "floor": "1",
+          "x": 140.87,
+          "z": 245.69
+        }
+      ]
+    },
+    "streets-of-tarkov": {
+      "mapId": "5714dc692459777137212e12",
+      "points": [
+        {
+          "name": "Kaban",
+          "bossId": "6576500f526e320fbe03577f",
+          "floor": "1",
+          "x": 71.72,
+          "z": 286.74
+        },
+        {
+          "name": "Kollontay",
+          "bossId": "6576504b526e320fbe035783",
+          "floor": "1",
+          "x": -236.82,
+          "z": 140.29
+        },
+        {
+          "name": "Kollontay",
+          "bossId": "6576504b526e320fbe035783",
+          "floor": "2",
+          "x": -132.85,
+          "z": -28.58
+        }
+      ]
+    },
+    "ground-zero": {
+      "mapId": "653e6760052c01c1c805532f",
+      "points": [
+        {
+          "name": "Cultist",
+          "bossId": "65764fae2bc38ef78e07648d",
+          "floor": "1",
+          "x": 38.41,
+          "z": 37.49
+        }
+      ]
+    },
+    "the-labyrinth": {
+      "mapId": "6733700029c367a3d40b02af",
+      "points": [
+        {
+          "name": "Shadow of Tagilla",
+          "bossId": "6575da159e27f4a85e081131",
+          "floor": "1",
+          "x": -4.84,
+          "z": 19.3
+        }
+      ]
+    },
+    "icebreaker": {
+      "mapId": "69af492a4819ea4ba10a69c5",
+      "points": [
+        {
+          "name": "Knight",
+          "bossId": "65764e1e2bc38ef78e076489",
+          "floor": "-1",
+          "x": 5.77,
+          "z": 23.9
+        },
+        {
+          "name": "Wedge",
+          "bossId": "6575dd800546f8b1de093df6",
+          "floor": "3",
+          "x": 7.78,
+          "z": 21.77
+        },
+        {
+          "name": "Wedge",
+          "bossId": "6575dd800546f8b1de093df6",
+          "floor": "4",
+          "x": 5.8,
+          "z": 21.28
+        },
+        {
+          "name": "Rogue",
+          "bossId": "6575d9b8945bf78edd04c427",
+          "floor": "-1",
+          "x": 5.77,
+          "z": 23.9
+        },
+        {
+          "name": "Rogue",
+          "bossId": "6575d9b8945bf78edd04c427",
+          "floor": "1",
+          "x": 5.86,
+          "z": 20.77
+        },
+        {
+          "name": "Black Div.",
+          "bossId": "6575dd6e9d3a0ddf660b9047",
+          "floor": "-1",
+          "x": 4.76,
+          "z": -38.04
+        },
+        {
+          "name": "Black Div.",
+          "bossId": "6575dd6e9d3a0ddf660b9047",
+          "floor": "1",
+          "x": 5.77,
+          "z": -9.17
+        },
+        {
+          "name": "Black Div.",
+          "bossId": "6575dd6e9d3a0ddf660b9047",
+          "floor": "2",
+          "x": -8.11,
+          "z": 11.31
+        },
+        {
+          "name": "Black Div.",
+          "bossId": "6575dd6e9d3a0ddf660b9047",
+          "floor": "7",
+          "x": 10.71,
+          "z": 21.46
+        },
+        {
+          "name": "Black Div.",
+          "bossId": "6575dd6e9d3a0ddf660b9047",
+          "floor": "2",
+          "x": 5.68,
+          "z": -32.02
+        }
+      ]
+    }
+  }
+}

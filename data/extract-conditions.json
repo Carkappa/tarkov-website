@@ -1,0 +1,256 @@
+{
+  "_note": "Hand-checked extract requirements. Upstream extracts (kaedeori / tarkov.dev) carry almost no requirements, so this table adds them; extract-conditions.js applies it at load time to each extract's condition / conditionShort. Requirements that can be derived from upstream fields (conditions, switches, transferItem) are derived in code; this table only holds well-known ones that can't (Red Rebel + paracord, no backpack, green flare, ZB keys, train times...). Keys = map id + extract name (optionally faction for same-named extracts).",
+  "_sources": {
+    "Escape from Tarkov Wiki": "escapefromtarkov.fandom.com map pages, Extractions tables (checked 2026-11)",
+    "Checked in game": "Reserve D-2 / Bunker Hermetic Door switch locations and alarms, and the Lighthouse / Reserve train times, are from the wiki"
+  },
+  "version": 1,
+  "maps": {
+    "5704e5fad2720bc05b8b4567": {
+      "_mapName": "Reserve",
+      "extracts": {
+        "D-2": {
+          "short": "Needs power",
+          "text": "Pull the D-2 power switch in the underground bunker, then press the open button next to the sliding door. Pulling the switch may bring Scav raiders"
+        },
+        "Bunker Hermetic Door": {
+          "short": "Needs power",
+          "text": "First pull the lever in the shed on the west side of the White Bishop building. It stays open only 4 minutes with the alarm sounding, and may bring Scav raiders to the train yard"
+        },
+        "Cliff Descent": {
+          "short": "Red Rebel + Paracord · no armor",
+          "text": "Requires a Red Rebel ice pick and a Paracord, and no body armor"
+        },
+        "Sewer Manhole": {
+          "short": "No backpack",
+          "text": "No backpack allowed"
+        },
+        "Armored Train": {
+          "short": "Train arrival",
+          "text": "The train arrives with 16–12 minutes of raid time left (two horn blasts) and stays 7 minutes; one horn blast 1 minute before it leaves"
+        }
+      }
+    },
+    "56f40101d2720b2a4d8b45d6": {
+      "_mapName": "Customs",
+      "extracts": {
+        "ZB-013": {
+          "short": "Power + key",
+          "text": "First pull the lever at the warehouse 4 crane yard to turn on the power, then open the door with the ZB-1013 key (Scav base basement)"
+        },
+        "Old Gas Station": {
+          "short": "Needs green smoke",
+          "text": "Only works while green smoke is rising (no smoke = not active this raid); the smoke is set off by the map itself",
+          "random": true
+        },
+        "Smugglers' Bunker (ZB-1012)": {
+          "short": "Note + lights on",
+          "text": "Hidden extract, activated by its own extract note (the one with the password \"Voron\"). Inside the bunker, turn the lights on first; the door won't open in the dark"
+        },
+        "Smugglers' Boat": {
+          "short": "Needs note",
+          "text": "Hidden extract, activated by its own extract note"
+        }
+      }
+    },
+    "5704e3c2d2720bac5b8b4567": {
+      "_mapName": "Woods",
+      "extracts": {
+        "ZB-016": {
+          "short": "Needs green smoke",
+          "text": "Only works while green smoke is rising (no smoke = not active this raid); the smoke is set off by the map itself"
+        },
+        "RUAF Gate": {
+          "short": "Needs green smoke",
+          "text": "Only works while green smoke is rising (no smoke = not active this raid); the smoke is set off by the map itself"
+        },
+        "ZB-014": {
+          "short": "Key + green smoke",
+          "text": "Open with the ZB-014 key; only works while green smoke is rising (no smoke = not active this raid)"
+        },
+        "Railway Bridge to Tarkov": {
+          "short": "Needs note + BTR",
+          "text": "Hidden extract, activated by its own extract note (minefield map). You can only get here by riding the BTR to the train depot; it can't be reached on foot"
+        },
+        "Bridge V-Ex": {
+          "short": "Paid + vehicle",
+          "text": "The vehicle must arrive and you pay roubles (from 5,000, depending on Scav karma), up to 4 players. Once paid, the prompt at the bottom right changes to \"available\" and you can leave"
+        }
+      }
+    },
+    "5704e4dad2720bb55b8b4567": {
+      "_mapName": "Lighthouse",
+      "extracts": {
+        "Mountain Pass": {
+          "short": "Red Rebel + Paracord · no armor",
+          "text": "Requires a Red Rebel ice pick and a Paracord, and no body armor"
+        },
+        "Armored Train": {
+          "short": "Train arrival",
+          "text": "The train arrives with 20–15 minutes of raid time left (two horn blasts) and stays 7 minutes; one horn blast 1 minute before it leaves"
+        },
+        "Road to Military Base V-Ex": {
+          "short": "Vehicle · paid",
+          "text": "The vehicle must be there and you pay roubles (up to 5 people; the price depends on Scav karma). It doesn't appear every raid. Once paid, the prompt at the bottom right changes to \"available\" and you can leave"
+        },
+        "Passage by the Lake": {
+          "short": "Needs note",
+          "text": "Hidden extract, activated by its own extract note"
+        }
+      }
+    },
+    "5704e554d2720bac5b8b456e": {
+      "_mapName": "Shoreline",
+      "extracts": {
+        "Climber's Trail": {
+          "short": "Red Rebel + Paracord · no armor",
+          "text": "Requires a Red Rebel ice pick and a Paracord, and no body armor"
+        },
+        "Pier Boat": {
+          "short": "Needs green smoke",
+          "text": "Only works while green smoke is rising (no smoke = not active this raid); the smoke is set off by the map itself"
+        },
+        "Ruined House Fence": {
+          "short": "No backpack",
+          "text": "No backpack allowed: drop your backpack on the ground before extracting, otherwise it won't open"
+        },
+        "Mountain Bunker": {
+          "short": "Needs note",
+          "text": "Hidden extract, activated by its own extract note"
+        },
+        "Road to North V-Ex": {
+          "short": "Paid + vehicle",
+          "text": "On Shoreline the vehicle extract always spawns; pay roubles to extract. Once paid, the prompt at the bottom right changes to \"available\" and you can leave"
+        },
+        "Railway Bridge": {
+          "short": "Not recommended",
+          "text": "Easy to get shot here by the soldiers at the pier transit; not recommended — walk a little further to \"Road to Customs\""
+        }
+      }
+    },
+    "5714dbc024597771384a510d": {
+      "_mapName": "Interchange",
+      "extracts": {
+        "Saferoom Exfil": {
+          "short": "Power + flush + keycard",
+          "text": "① Turn on the power at the power station ② Flush a urinal in Burger Spot once ③ Swipe the Object #11SR keycard ④ Lock the door from the inside with the button (single use)"
+        },
+        "Smugglers' Tunnel": {
+          "short": "Needs note",
+          "text": "Hidden extract, activated by its own extract note. Crawl in through the back of the van and keep left all the way to the end; Tagilla may spawn inside"
+        }
+      }
+    },
+    "5714dc692459777137212e12": {
+      "_mapName": "Streets of Tarkov",
+      "extracts": {
+        "Courtyard": {
+          "short": "Needs green smoke",
+          "text": "The green smoke is set off by the map itself; once you see it rising you can extract"
+        },
+        "Smugglers' Basement": {
+          "short": "Needs note",
+          "text": "Hidden extract, activated by its own extract note"
+        }
+      }
+    },
+    "5b0fc42d86f7744a585f9105": {
+      "_mapName": "The Lab",
+      "extracts": {
+        "Hangar Gate": {
+          "short": "Open at B24",
+          "text": "Open the door inside compartment B24 on floor 2 of the hangar; the switch may bring Scav raiders"
+        },
+        "Parking Gate": {
+          "short": "Open at Y21",
+          "text": "Open the door in room Y21 on floor 2 (next to R22); the switch may bring Scav raiders"
+        },
+        "Main Elevator": {
+          "short": "Power + call",
+          "text": "Turn on the power opposite basement room R4, then call the elevator between R6 and R8 in the basement, get in and press the extract button. This may bring Scav raiders"
+        },
+        "Medical Block Elevator": {
+          "short": "Power + call",
+          "text": "Turn on the power in basement room G6, then call the elevator between G3 and G4 in the basement, get in and press the extract button. This may bring Scav raiders"
+        },
+        "Cargo Elevator": {
+          "short": "Power + call",
+          "text": "Turn on the power in basement room G1, then call the elevator opposite G21 on floor 2, get in and press the extract button. This may bring Scav raiders"
+        },
+        "Sewage Conduit": {
+          "short": "Drain with pump",
+          "text": "Press the pump button in basement room B1 to lower the water (switch on the left, extract on the right; the water takes about 80 s to drop)"
+        },
+        "Ventilation Shaft": {
+          "short": "No backpack",
+          "text": "No backpack allowed"
+        }
+      }
+    },
+    "halloween-laboratory": {
+      "_mapName": "The Lab (Halloween)",
+      "extracts": {
+        "Parking Gate": {
+          "short": "Needs key",
+          "text": "Pick up the key from the desk in office A"
+        },
+        "Sewer river extract": {
+          "short": "Hand in note",
+          "text": "Hand in note"
+        }
+      }
+    },
+    "6733700029c367a3d40b02af": {
+      "_mapName": "The Labyrinth",
+      "extracts": {
+        "The Way Up": {
+          "short": "After 15 min",
+          "text": "Opens 15 minutes after the raid starts"
+        }
+      }
+    },
+    "653e6760052c01c1c805532f": {
+      "_mapName": "Ground Zero",
+      "extracts": {
+        "Tartowers Sales Office": {
+          "short": "Needs note",
+          "text": "Hidden extract, activated by its own extract note"
+        },
+        "Police Cordon V-Ex": {
+          "short": "Paid + vehicle",
+          "text": "On Ground Zero the vehicle extract always spawns; pay roubles to extract. Once paid, the prompt at the bottom right changes to \"available\" and you can leave"
+        },
+        "Mira Ave (Flare)": {
+          "short": "Needs flare",
+          "text": "Fire a green flare (RSP-30 or green 26x75mm) straight up inside the flare zone; it won't open if it isn't high enough. When the \"flare zone\" prompt at the bottom right changes to \"available\" you can extract. Tip: the body next to the yellow bus always has a green flare, but someone may have swapped it for a yellow one"
+        }
+      }
+    },
+    "69af492a4819ea4ba10a69c5": {
+      "_mapName": "Icebreaker",
+      "extracts": {
+        "Helicopter": {
+          "short": "Helicopter + euros",
+          "text": "Pop a green flare to call the helicopter (about 45 s from flying in to landing and being usable; 7 s extract countdown). Extracting costs €2,500"
+        }
+      }
+    },
+    "55f2d3fd4bdc2d5f408b4567": {
+      "_mapName": "Factory",
+      "extracts": {
+        "Med Tent Gate": {
+          "short": "Needs key",
+          "text": "Open it with the Factory emergency exit key to extract"
+        },
+        "Cellars": {
+          "short": "Needs key",
+          "text": "Open it with the Factory emergency exit key to extract"
+        },
+        "Smugglers' Passage": {
+          "short": "Needs note",
+          "text": "Hidden extract, activated by its own extract note"
+        }
+      }
+    }
+  }
+}

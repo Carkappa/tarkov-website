@@ -1,0 +1,21 @@
+{
+  "_note": "Removes points that upstream attached to the wrong map. maps-dump.json is overwritten by data fetches, so removals live here; applied at load time by applyExtractFixes.",
+  "version": 1,
+  "maps": {
+    "653e6760052c01c1c805532f": {
+      "_mapName": "Ground Zero",
+      "removeExtracts": [
+        "UN Roadblock",
+        "Scav Bunker"
+      ],
+      "_reason": "These two are Woods extracts that upstream also put on Ground Zero: UN Roadblock at about (-528,288) vs. the Woods one at (-536,287); Scav Bunker (220.43,20.54,-705.8) is identical to Woods. eftarkov's Ground Zero page doesn't have them either."
+    },
+    "5714dbc024597771384a510d": {
+      "_mapName": "Interchange",
+      "removeExtracts": [
+        "Hole in the Fence"
+      ],
+      "_reason": "Removed in game update 1.3.x (checked in game 2026-11-29: it no longer exists). Upstream maps-dump still has it, so it is deleted on load."
+    }
+  }
+}

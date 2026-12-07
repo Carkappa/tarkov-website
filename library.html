@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://json.tarkov.dev; frame-src 'self'; object-src 'none'; base-uri 'self'" />
+  <title>Item library · Raidbook</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="renderer/fonts.css" />
+  <link rel="stylesheet" href="renderer/library.css" />
+  <script src="renderer/library-redirect.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Item library</h1>
+    </div>
+    <nav id="tabs" class="tabs" aria-label="Library tabs"></nav>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search items" autocomplete="off" />
+      <div class="mode-switch" id="mode-switch" role="group" aria-label="Game mode">
+        <button type="button" data-mode="pve" title="PVE prices">PVE</button>
+        <button type="button" data-mode="regular" class="active" title="PVP prices">PVP</button>
+        <button type="button" data-mode="pvps" title="PVP season prices: season characters have their own flea market">PVPS</button>
+      </div>
+      <span id="data-time" class="data-time" title="When these prices were fetched from tarkov.dev. The published site refreshes them every 6 hours.">Prices from: -</span>
+    </div>
+  </header>
+
+  <main class="lib-body">
+    <section class="lib-list" id="list-pane">
+      <div id="list-host" class="list-host"><div class="placeholder">Loading data…</div></div>
+    </section>
+    <aside id="detail" class="lib-detail hidden" aria-live="polite"></aside>
+  </main>
+
+  <script type="module" src="renderer/library.js"></script>
+</body>
+</html>

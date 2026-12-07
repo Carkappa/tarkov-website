@@ -1,0 +1,6428 @@
+{
+  "_note": "Key index: locations = where the key is used (map / floor / count); spawns = where the key itself spawns. src=map from eftarkov map markers, src=item from item pages (safes and container locks are only there), src=lock maps with upstream lock points only, src=list map known only from the key list (approx: true, count unconfirmed). Upstream locks have world coordinates but no floors; eftarkov marker coordinates are SVG pixels, so only map / floor / count are used.",
+  "_source": "https://www.eftarkov.com/key",
+  "keys": {
+    "5448ba0b4bdc2d02308b456c": {
+      "name": "Factory emergency exit key",
+      "locations": [
+        {
+          "mapId": "55f2d3fd4bdc2d5f408b4567",
+          "map": "Factory",
+          "floors": [
+            "Basement 1",
+            "Floor 1",
+            "Floor 3"
+          ],
+          "count": 3
+        }
+      ],
+      "points": [
+        {
+          "mapId": "55f2d3fd4bdc2d5f408b4567",
+          "map": "factory",
+          "floor": "-1",
+          "x": 60.08,
+          "z": -22.51,
+          "title": "Factory emergency exit key"
+        },
+        {
+          "mapId": "55f2d3fd4bdc2d5f408b4567",
+          "map": "factory",
+          "floor": "1",
+          "x": -15.82,
+          "z": -38.62,
+          "title": "Factory emergency exit key"
+        },
+        {
+          "mapId": "55f2d3fd4bdc2d5f408b4567",
+          "map": "factory",
+          "floor": "3",
+          "x": 28.47,
+          "z": 31.6,
+          "title": "Factory emergency exit key"
+        }
+      ]
+    },
+    "5672c92d4bdc2d180f8b4567": {
+      "name": "Dorm room 118 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 157.5,
+          "z": 122.94,
+          "title": "Dorm room 118 key"
+        }
+      ]
+    },
+    "5780cda02459777b272ede61": {
+      "name": "Dorm room 306 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "3",
+          "x": 139.6,
+          "z": 106.68,
+          "title": "Dorm room 306 key"
+        }
+      ]
+    },
+    "5780cf692459777de4559321": {
+      "name": "Dorm room 315 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "3",
+          "x": 144.93,
+          "z": 123.29,
+          "title": "Dorm room 315 key"
+        }
+      ]
+    },
+    "5780cf722459777a5108b9a1": {
+      "name": "Dorm room 308 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "3",
+          "x": 142.61,
+          "z": 126.53,
+          "title": "Dorm room 308 key"
+        }
+      ]
+    },
+    "5780cf7f2459777de4559322": {
+      "name": "Dorm room 314 marked key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "3",
+          "x": 146.28,
+          "z": 131.69,
+          "title": "Dorm room 314 marked key"
+        }
+      ]
+    },
+    "5780cf942459777df90dcb72": {
+      "name": "Dorm room 214 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "2",
+          "x": 143.28,
+          "z": 132.24,
+          "title": "Dorm room 214 key"
+        }
+      ]
+    },
+    "5780cf9e2459777df90dcb73": {
+      "name": "Dorm room 218 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "2",
+          "x": 154.77,
+          "z": 123.27,
+          "title": "Dorm room 218 key"
+        }
+      ]
+    },
+    "5780cfa52459777dfb276eb1": {
+      "name": "Dorm room 220 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "2",
+          "x": 157.63,
+          "z": 122.87,
+          "title": "Dorm room 220 key"
+        }
+      ]
+    },
+    "5780d0532459777a5108b9a2": {
+      "name": "Tarcone Director's office key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "2",
+          "x": -199.17,
+          "z": -135.2,
+          "title": "Tarcone Director's office key"
+        },
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": -173.02,
+          "z": -75.51,
+          "title": "Tarcone Director's office key spawn"
+        }
+      ]
+    },
+    "5780d0652459777df90dcb74": {
+      "name": "Gas station office key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 355.05,
+          "z": 3.21,
+          "title": "Gas station office key"
+        }
+      ]
+    },
+    "5780d07a2459777de4559324": {
+      "name": "Portable cabin key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": -243.32,
+          "z": -232.23,
+          "title": "Portable cabin key"
+        }
+      ]
+    },
+    "5913611c86f77479e0084092": {
+      "name": "Trailer park portable cabin key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": -189.79,
+          "z": -223.01,
+          "title": "Trailer park portable cabin key"
+        }
+      ]
+    },
+    "59136a4486f774447a1ed172": {
+      "name": "Dorm guard desk key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 186.6,
+          "z": 90.08,
+          "title": "Dorm guard desk key"
+        }
+      ]
+    },
+    "59136e1e86f774432f15d133": {
+      "name": "Dorm room 110 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 190.65,
+          "z": 110.71,
+          "title": "Dorm room 110 key"
+        },
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 42.6,
+          "z": -93.57,
+          "title": "Dorm room 110 key spawn"
+        }
+      ]
+    },
+    "591382d986f774465a6413a7": {
+      "name": "Dorm room 105 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 187.5,
+          "z": 87.65,
+          "title": "Dorm room 105 key"
+        }
+      ]
+    },
+    "591383f186f7744a4c5edcf3": {
+      "name": "Dorm room 104 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 190.4,
+          "z": 87.5,
+          "title": "Dorm room 104 key"
+        }
+      ]
+    },
+    "5913877a86f774432f15d444": {
+      "name": "Gas station storage room key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 354.57,
+          "z": 0.21,
+          "title": "Gas station storage room key"
+        }
+      ]
+    },
+    "5913915886f774123603c392": {
+      "name": "Military checkpoint key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 499.72,
+          "z": -30.53,
+          "title": "Military checkpoint key"
+        }
+      ]
+    },
+    "5914578086f774123569ffa4": {
+      "name": "Dorm room 108 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 142.5,
+          "z": 126.63,
+          "title": "Dorm room 108 key"
+        }
+      ]
+    },
+    "59148c8a86f774197930e983": {
+      "name": "Dorm room 204 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "2",
+          "x": 138.78,
+          "z": 101.05,
+          "title": "Dorm room 204 key"
+        }
+      ]
+    },
+    "591afe0186f77431bd616a11": {
+      "name": "ZB-014 key",
+      "locations": [
+        {
+          "mapId": "5704e3c2d2720bac5b8b4567",
+          "map": "Woods",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e3c2d2720bac5b8b4567",
+          "map": "woods",
+          "floor": "-1",
+          "x": 494.15,
+          "z": 37.76,
+          "title": "ZB-014 key"
+        }
+      ]
+    },
+    "5937ee6486f77408994ba448": {
+      "name": "Machinery key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 75.2,
+          "z": -41.22,
+          "title": "Machinery key"
+        },
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "2",
+          "x": 145.21,
+          "z": 103.1,
+          "title": "Machinery key spawn"
+        }
+      ]
+    },
+    "5938144586f77473c2087145": {
+      "name": "Portable bunkhouse key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "2",
+          "x": 164.83,
+          "z": -23.94,
+          "title": "Portable bunkhouse key"
+        }
+      ]
+    },
+    "5938504186f7740991483f30": {
+      "name": "Dorm room 203 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "2",
+          "x": 141.56,
+          "z": 100.59,
+          "title": "Dorm room 203 key"
+        }
+      ]
+    },
+    "5938603e86f77435642354f4": {
+      "name": "Dorm room 206 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "2",
+          "x": 190.71,
+          "z": 90.34,
+          "title": "Dorm room 206 key"
+        }
+      ]
+    },
+    "59387a4986f77401cc236e62": {
+      "name": "Dorm room 114 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 193.32,
+          "z": 110.4,
+          "title": "Dorm room 114 key"
+        }
+      ]
+    },
+    "5938994586f774523a425196": {
+      "name": "Dorm room 103 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 141.44,
+          "z": 100.57,
+          "title": "Dorm room 103 key"
+        }
+      ]
+    },
+    "593962ca86f774068014d9af": {
+      "name": "Unknown key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 314.63,
+          "z": -80.94,
+          "title": "Unknown key"
+        },
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 8.94,
+          "z": -134.37,
+          "title": "Unknown key spawn"
+        }
+      ]
+    },
+    "593aa4be86f77457f56379f8": {
+      "name": "Dorm room 303 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "3",
+          "x": 141.59,
+          "z": 100.7,
+          "title": "Dorm room 303 key"
+        }
+      ]
+    },
+    "5a0dc45586f7742f6b0b73e3": {
+      "name": "Health Resort west wing office room 104 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": -162.9,
+          "z": -72.39,
+          "title": "Health Resort west wing office room 104 key"
+        }
+      ]
+    },
+    "5a0dc95c86f77452440fc675": {
+      "name": "Health Resort west wing office room 112 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": -192.51,
+          "z": -72.32,
+          "title": "Health Resort west wing office room 112 key"
+        }
+      ]
+    },
+    "5a0ea64786f7741707720468": {
+      "name": "Health Resort east wing office room 107 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": -325.07,
+          "z": -67.18,
+          "title": "Health Resort east wing office room 107 key"
+        }
+      ]
+    },
+    "5a0ea79b86f7741d4a35298e": {
+      "name": "Health Resort universal utility room key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2",
+            "Floor 3"
+          ],
+          "count": 2
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -149.88,
+          "z": -67.69,
+          "title": "Health Resort universal utility room key"
+        },
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -149.2,
+          "z": -67.64,
+          "title": "Health Resort universal utility room key"
+        }
+      ]
+    },
+    "5a0eb38b86f774153b320eb0": {
+      "name": "SMW car key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": 124.69,
+          "z": 134.32,
+          "title": "SMW car key"
+        }
+      ]
+    },
+    "5a0eb6ac86f7743124037a28": {
+      "name": "Cottage back door key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": 76.52,
+          "z": 105.71,
+          "title": "Cottage back door key"
+        }
+      ]
+    },
+    "5a0ec6d286f7742c0b518fb5": {
+      "name": "Health Resort west wing room 205 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -222.47,
+          "z": -80.07,
+          "title": "Health Resort west wing room 205 key"
+        }
+      ]
+    },
+    "5a0ee30786f774023b6ee08f": {
+      "name": "Health Resort west wing room 216 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -183.91,
+          "z": -68.47,
+          "title": "Health Resort west wing room 216 key"
+        }
+      ]
+    },
+    "5a0ee34586f774023b6ee092": {
+      "name": "Health Resort west wing room 220 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -171.96,
+          "z": -68.47,
+          "title": "Health Resort west wing room 220 key"
+        }
+      ]
+    },
+    "5a0ee37f86f774023657a86f": {
+      "name": "Health Resort west wing room 221 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -170.5,
+          "z": -71.6,
+          "title": "Health Resort west wing room 221 key"
+        }
+      ]
+    },
+    "5a0ee4b586f7743698200d22": {
+      "name": "Health Resort east wing room 206 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -281.93,
+          "z": -79.91,
+          "title": "Health Resort east wing room 206 key"
+        }
+      ]
+    },
+    "5a0eec9686f77402ac5c39f2": {
+      "name": "Health Resort east wing room 310 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -297.84,
+          "z": -69.5,
+          "title": "Health Resort east wing room 310 key"
+        }
+      ]
+    },
+    "5a0eecf686f7740350630097": {
+      "name": "Health Resort east wing room 313 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -306.23,
+          "z": -72.05,
+          "title": "Health Resort east wing room 313 key"
+        }
+      ]
+    },
+    "5a0eed4386f77405112912aa": {
+      "name": "Health Resort east wing room 314 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -310.02,
+          "z": -71.8,
+          "title": "Health Resort east wing room 314 key"
+        }
+      ]
+    },
+    "5a0eee1486f77402aa773226": {
+      "name": "Health Resort east wing room 328 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -347.74,
+          "z": -67.62,
+          "title": "Health Resort east wing room 328 key"
+        }
+      ]
+    },
+    "5a0eff2986f7741fd654e684": {
+      "name": "Health Resort west wing room 321 safe key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1,
+          "world": {
+            "x": -165.9,
+            "z": -89.4
+          }
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -171.14,
+          "z": -76.64,
+          "title": "Health Resort west wing room 321 safe key"
+        }
+      ]
+    },
+    "5a0f068686f7745b0d4ea242": {
+      "name": "Cottage safe key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1,
+          "world": {
+            "x": 92.8,
+            "z": 110.6
+          }
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": 66.76,
+          "z": 112.95,
+          "title": "Cottage safe key"
+        }
+      ]
+    },
+    "5a0f08bc86f77478f33b84c2": {
+      "name": "Health Resort management office safe key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1,
+          "world": {
+            "x": -266.1,
+            "z": -146.9
+          }
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -263.22,
+          "z": -131.1,
+          "title": "Health Resort management office safe key"
+        }
+      ]
+    },
+    "5a0f0f5886f7741c4e32a472": {
+      "name": "Health Resort management warehouse safe key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1,
+          "world": {
+            "x": -241.4,
+            "z": -153.1
+          }
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -240.62,
+          "z": -137,
+          "title": "Health Resort management warehouse safe key"
+        }
+      ]
+    },
+    "5a13eebd86f7746fd639aa93": {
+      "name": "Health Resort west wing room 218 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -178.35,
+          "z": -71.57,
+          "title": "Health Resort west wing room 218 key"
+        }
+      ]
+    },
+    "5a13ef0686f7746e5a411744": {
+      "name": "Health Resort west wing room 219 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -176.31,
+          "z": -68.73,
+          "title": "Health Resort west wing room 219 key"
+        }
+      ]
+    },
+    "5a13ef7e86f7741290491063": {
+      "name": "Health Resort west wing room 301 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -228.98,
+          "z": -86.95,
+          "title": "Health Resort west wing room 301 key"
+        }
+      ]
+    },
+    "5a13f24186f77410e57c5626": {
+      "name": "Health Resort east wing room 222 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -333.89,
+          "z": -71.78,
+          "title": "Health Resort east wing room 222 key"
+        }
+      ]
+    },
+    "5a13f35286f77413ef1436b0": {
+      "name": "Health Resort east wing room 226 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -341.2,
+          "z": -71.55,
+          "title": "Health Resort east wing room 226 key"
+        }
+      ]
+    },
+    "5a13f46386f7741dd7384b04": {
+      "name": "Health Resort west wing room 306 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -218.47,
+          "z": -80.22,
+          "title": "Health Resort west wing room 306 key"
+        }
+      ]
+    },
+    "5a144bdb86f7741d374bbde0": {
+      "name": "Health Resort east wing room 205 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -277.67,
+          "z": -80,
+          "title": "Health Resort east wing room 205 key"
+        }
+      ]
+    },
+    "5a144dfd86f77445cb5a0982": {
+      "name": "Health Resort west wing room 203 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -230.38,
+          "z": -80.05,
+          "title": "Health Resort west wing room 203 key"
+        }
+      ]
+    },
+    "5a1452ee86f7746f33111763": {
+      "name": "Health Resort west wing room 222 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -166.56,
+          "z": -71.79,
+          "title": "Health Resort west wing room 222 key"
+        }
+      ]
+    },
+    "5a145d4786f7744cbb6f4a12": {
+      "name": "Health Resort east wing room 306 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -281.03,
+          "z": -80.43,
+          "title": "Health Resort east wing room 306 key"
+        }
+      ]
+    },
+    "5a145d7b86f7744cbb6f4a13": {
+      "name": "Health Resort east wing room 308 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -289.21,
+          "z": -80.57,
+          "title": "Health Resort east wing room 308 key"
+        }
+      ]
+    },
+    "5a145ebb86f77458f1796f05": {
+      "name": "Health Resort east wing room 316 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -316.07,
+          "z": -68.96,
+          "title": "Health Resort east wing room 316 key"
+        }
+      ]
+    },
+    "5ad5ccd186f774446d5706e9": {
+      "name": "OLI administration office key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "2",
+          "x": 83.17,
+          "z": 98.74,
+          "title": "OLI administration office key"
+        }
+      ]
+    },
+    "5ad5cfbd86f7742c825d6104": {
+      "name": "OLI logistics department office key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "2",
+          "x": 81.45,
+          "z": 108.69,
+          "title": "OLI logistics department office key"
+        }
+      ]
+    },
+    "5ad5d20586f77449be26d877": {
+      "name": "OLI outlet utility room key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "2",
+          "x": -108.64,
+          "z": 76.81,
+          "title": "OLI outlet utility room key"
+        }
+      ]
+    },
+    "5ad5d49886f77455f9731921": {
+      "name": "Power substation utility cabin key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "1",
+          "x": -229.23,
+          "z": -248.29,
+          "title": "Power substation utility cabin key"
+        }
+      ]
+    },
+    "5ad5d64486f774079b080af8": {
+      "name": "NecrusPharm pharmacy key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "1",
+          "x": 67.66,
+          "z": -228.58,
+          "title": "NecrusPharm pharmacy key"
+        }
+      ]
+    },
+    "5ad5d7d286f77450166e0a89": {
+      "name": "Kiba Arms outer door key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "2",
+          "x": -12.62,
+          "z": -26.25,
+          "title": "Kiba Arms outer door key"
+        }
+      ]
+    },
+    "5ad5db3786f7743568421cce": {
+      "name": "EMERCOM medical unit key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 3
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "2",
+          "x": 32.6,
+          "z": -98.49,
+          "title": "EMERCOM medical unit key"
+        },
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "2",
+          "x": 17.37,
+          "z": -100.36,
+          "title": "EMERCOM medical unit key"
+        },
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "2",
+          "x": 3.45,
+          "z": -93.66,
+          "title": "EMERCOM medical unit key"
+        }
+      ]
+    },
+    "5ad7217186f7746744498875": {
+      "name": "OLI cash register key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1,
+          "world": {
+            "x": -16.9,
+            "z": 101.5
+          }
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "2",
+          "x": -20.25,
+          "z": 94.55,
+          "title": "OLI cash register key"
+        }
+      ]
+    },
+    "5ad7242b86f7740a6a3abd43": {
+      "name": "IDEA cash register key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1,
+          "world": {
+            "x": 25.7,
+            "z": -242.1
+          }
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "2",
+          "x": 26.38,
+          "z": -218.83,
+          "title": "IDEA cash register key"
+        }
+      ]
+    },
+    "5ad7247386f7747487619dc3": {
+      "name": "Goshan cash register key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1,
+          "world": {
+            "x": -89.1,
+            "z": -65.4
+          }
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "2",
+          "x": -93.07,
+          "z": -57.98,
+          "title": "Goshan cash register key"
+        }
+      ]
+    },
+    "5addaffe86f77470b455f900": {
+      "name": "Kiba Arms inner grate door key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "2",
+          "x": -13.82,
+          "z": -26.25,
+          "title": "Kiba Arms inner grate door key"
+        }
+      ]
+    },
+    "5c1d0c5f86f7744bb2683cf0": {
+      "name": "TerraGroup Labs keycard (Blue)",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -123.68,
+          "z": -413.74,
+          "title": "TerraGroup Labs keycard (Blue)"
+        }
+      ]
+    },
+    "5c1d0d6d86f7744bb2683e1f": {
+      "name": "TerraGroup Labs keycard (Yellow)",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "2",
+          "x": -212.54,
+          "z": -379.79,
+          "title": "TerraGroup Labs keycard (Yellow)"
+        }
+      ]
+    },
+    "5c1d0dc586f7744baf2e7b79": {
+      "name": "TerraGroup Labs keycard (Green)",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "2",
+          "x": -137.69,
+          "z": -345.46,
+          "title": "TerraGroup Labs keycard (Green)"
+        }
+      ]
+    },
+    "5c1d0efb86f7744baf2e7b7b": {
+      "name": "TerraGroup Labs keycard (Red)",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "2",
+          "x": -256.61,
+          "z": -317.08,
+          "title": "TerraGroup Labs keycard (Red)"
+        }
+      ]
+    },
+    "5c1d0f4986f7744bb01837fa": {
+      "name": "TerraGroup Labs keycard (Black)",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 1",
+            "Floor 2"
+          ],
+          "count": 4
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 104.8,
+          "z": -14.22,
+          "title": "TerraGroup Labs keycard (Black)"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -132.93,
+          "z": -348.16,
+          "title": "TerraGroup Labs keycard (Black)"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -128.64,
+          "z": -348.09,
+          "title": "TerraGroup Labs keycard (Black)"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "2",
+          "x": -261.16,
+          "z": -376.17,
+          "title": "TerraGroup Labs keycard (Black)"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "2",
+          "x": -268.87,
+          "z": -375.16,
+          "title": "TerraGroup Labs keycard (Black)"
+        }
+      ]
+    },
+    "5c1e2a1e86f77431ea0ea84c": {
+      "name": "TerraGroup Labs manager's office room key",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 2
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "2",
+          "x": -165.48,
+          "z": -334.64,
+          "title": "TerraGroup Labs manager's office room key"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "2",
+          "x": -165.45,
+          "z": -347.35,
+          "title": "TerraGroup Labs manager's office room key"
+        }
+      ]
+    },
+    "5c1e2d1f86f77431e9280bee": {
+      "name": "TerraGroup Labs weapon testing area key",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 2
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -182.95,
+          "z": -312.43,
+          "title": "TerraGroup Labs weapon testing area key"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -179.75,
+          "z": -304.48,
+          "title": "TerraGroup Labs weapon testing area key"
+        }
+      ]
+    },
+    "5c1e495a86f7743109743dfb": {
+      "name": "TerraGroup Labs keycard (Violet)",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "2",
+          "x": -261.8,
+          "z": -311.78,
+          "title": "TerraGroup Labs keycard (Violet)"
+        }
+      ]
+    },
+    "5c1f79a086f7746ed066fb8f": {
+      "name": "TerraGroup Labs arsenal storage room key",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "2",
+          "x": -251.6,
+          "z": -321.55,
+          "title": "TerraGroup Labs arsenal storage room key"
+        }
+      ]
+    },
+    "5d08d21286f774736e7c94c3": {
+      "name": "Shturman's stash key",
+      "locations": [
+        {
+          "mapId": "5704e3c2d2720bac5b8b4567",
+          "map": "Woods",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1,
+          "world": {
+            "x": 20.3,
+            "z": -35.8
+          }
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e3c2d2720bac5b8b4567",
+          "map": "woods",
+          "floor": "1",
+          "x": 64.71,
+          "z": -58.43,
+          "title": "Shturman's stash key"
+        }
+      ]
+    },
+    "5d80c60f86f77440373c4ece": {
+      "name": "RB-BK marked key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": -176.12,
+          "z": 17.78,
+          "title": "RB-BK marked key"
+        }
+      ]
+    },
+    "5d80c62a86f7744036212b3f": {
+      "name": "RB-VO marked key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "1",
+          "x": 231.12,
+          "z": -194.29,
+          "title": "RB-VO marked key"
+        }
+      ]
+    },
+    "5d80c66d86f774405611c7d6": {
+      "name": "RB-AO key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "1",
+          "x": 230.5,
+          "z": -172.08,
+          "title": "RB-AO key"
+        }
+      ]
+    },
+    "5d80c6c586f77440351beef1": {
+      "name": "RB-OB key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 3
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "3",
+          "x": -174.43,
+          "z": -24.4,
+          "title": "RB-OB key"
+        },
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "3",
+          "x": -78.38,
+          "z": -27.23,
+          "title": "RB-OB key spawn #1"
+        },
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "3",
+          "x": -71.36,
+          "z": -26.22,
+          "title": "RB-OB key spawn #2"
+        },
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "3",
+          "x": -64.15,
+          "z": -29,
+          "title": "RB-OB key spawn #3"
+        }
+      ]
+    },
+    "5d80c6fc86f774403a401e3c": {
+      "name": "RB-TB key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": -179.48,
+          "z": 9.54,
+          "title": "RB-TB key"
+        }
+      ]
+    },
+    "5d80c78786f774403a401e3e": {
+      "name": "RB-AK key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "2",
+          "x": -131.54,
+          "z": -64.2,
+          "title": "RB-AK key"
+        }
+      ]
+    },
+    "5d80c88d86f77440556dbf07": {
+      "name": "RB-AM key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "1",
+          "x": -130,
+          "z": -67.13,
+          "title": "RB-AM key"
+        }
+      ]
+    },
+    "5d80c8f586f77440373c4ed0": {
+      "name": "RB-OP key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": -77.94,
+          "z": -10.12,
+          "title": "RB-OP key"
+        }
+      ]
+    },
+    "5d80c93086f7744036212b41": {
+      "name": "RB-MP11 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "2",
+          "x": 6.65,
+          "z": -29.66,
+          "title": "RB-MP11 key"
+        }
+      ]
+    },
+    "5d80c95986f77440351beef3": {
+      "name": "RB-MP12 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "1",
+          "x": 6.65,
+          "z": -29.66,
+          "title": "RB-MP12 key"
+        }
+      ]
+    },
+    "5d80ca9086f774403a401e40": {
+      "name": "RB-MP21 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "2",
+          "x": 6.59,
+          "z": -18.5,
+          "title": "RB-MP21 key"
+        }
+      ]
+    },
+    "5d80cab086f77440535be201": {
+      "name": "RB-MP22 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "2",
+          "x": 86.44,
+          "z": -29.26,
+          "title": "RB-MP22 key"
+        }
+      ]
+    },
+    "5d80cb3886f77440556dbf09": {
+      "name": "RB-PSP1 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 2
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": 98.1,
+          "z": -149.09,
+          "title": "RB-PSP1 key"
+        },
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": 99.87,
+          "z": -122.39,
+          "title": "RB-PSP1 key"
+        }
+      ]
+    },
+    "5d80cb5686f77440545d1286": {
+      "name": "RB-PSV1 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": 63.75,
+          "z": -95.83,
+          "title": "RB-PSV1 key"
+        }
+      ]
+    },
+    "5d80cbd886f77470855c26c2": {
+      "name": "RB-MP13 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "1",
+          "x": 86.42,
+          "z": -29.11,
+          "title": "RB-MP13 key"
+        }
+      ]
+    },
+    "5d80ccac86f77470841ff452": {
+      "name": "RB-ORB1 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 4"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "4",
+          "x": -149.15,
+          "z": 53.75,
+          "title": "RB-ORB1 key"
+        }
+      ]
+    },
+    "5d80ccdd86f77474f7575e02": {
+      "name": "RB-ORB2 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "2",
+          "x": -149.15,
+          "z": 53.75,
+          "title": "RB-ORB2 key"
+        }
+      ]
+    },
+    "5d80cd1a86f77402aa362f42": {
+      "name": "RB-ORB3 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "2",
+          "x": -176.25,
+          "z": -26.08,
+          "title": "RB-ORB3 key"
+        }
+      ]
+    },
+    "5d8e0db586f7744450412a42": {
+      "name": "RB-KORL key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "2",
+          "x": -53.98,
+          "z": 166.23,
+          "title": "RB-KORL key"
+        }
+      ]
+    },
+    "5d8e0e0e86f774321140eb56": {
+      "name": "RB-KPRL key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 2
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "1",
+          "x": -87.23,
+          "z": 154.24,
+          "title": "RB-KPRL key"
+        },
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "1",
+          "x": -92.69,
+          "z": 152.81,
+          "title": "RB-KPRL key"
+        }
+      ]
+    },
+    "5d8e15b686f774445103b190": {
+      "name": "HEP station storage room key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -221.02,
+          "z": 190.38,
+          "title": "HEP station storage room key"
+        }
+      ]
+    },
+    "5d8e3ecc86f774414c78d05e": {
+      "name": "RB-GN key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": -74.91,
+          "z": 1.06,
+          "title": "RB-GN key"
+        }
+      ]
+    },
+    "5d947d3886f774447b415893": {
+      "name": "RB-SMP key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "2",
+          "x": -74.35,
+          "z": -66.47,
+          "title": "RB-SMP key"
+        }
+      ]
+    },
+    "5d947d4e86f774447b415895": {
+      "name": "RB-KSM key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "2",
+          "x": -54.57,
+          "z": -66.51,
+          "title": "RB-KSM key"
+        }
+      ]
+    },
+    "5d95d6be86f77424444eb3a7": {
+      "name": "RB-PSV2 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 2
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": 63.94,
+          "z": -149.19,
+          "title": "RB-PSV2 key"
+        },
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": 61.88,
+          "z": -122.34,
+          "title": "RB-PSV2 key"
+        }
+      ]
+    },
+    "5d95d6fa86f77424484aa5e9": {
+      "name": "RB-PSP2 key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": 98.82,
+          "z": -95.8,
+          "title": "RB-PSP2 key"
+        }
+      ]
+    },
+    "5d9f1fa686f774726974a992": {
+      "name": "RB-ST key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 3
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "1",
+          "x": 78.87,
+          "z": 58.19,
+          "title": "RB-ST key"
+        },
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "3",
+          "x": 3.23,
+          "z": -36.43,
+          "title": "RB-ST key spawn #1"
+        },
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "3",
+          "x": 2.47,
+          "z": -40.65,
+          "title": "RB-ST key spawn #2"
+        },
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "3",
+          "x": 5.72,
+          "z": -39.5,
+          "title": "RB-ST key spawn #3"
+        }
+      ]
+    },
+    "5da46e3886f774653b7a83fe": {
+      "name": "RB-RS key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "2",
+          "x": -53.97,
+          "z": 175.64,
+          "title": "RB-RS key"
+        }
+      ]
+    },
+    "5da5cdcd86f774529238fb9b": {
+      "name": "RB-RH key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "3",
+          "x": -60.66,
+          "z": -8.13,
+          "title": "RB-RH key"
+        }
+      ]
+    },
+    "5da743f586f7744014504f72": {
+      "name": "USEC stash key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 2
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 491.17,
+          "z": -81.54,
+          "title": "USEC stash key"
+        },
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 485.72,
+          "z": -88.26,
+          "title": "USEC stash key"
+        }
+      ]
+    },
+    "5e42c71586f7747f245e1343": {
+      "name": "ULTRA medical storage key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "3",
+          "x": 66.51,
+          "z": 39.16,
+          "title": "ULTRA medical storage key"
+        }
+      ]
+    },
+    "5e42c81886f7742a01529f57": {
+      "name": "Object #11SR keycard",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "3",
+          "x": -56.91,
+          "z": -111.55,
+          "title": "Object #11SR keycard"
+        }
+      ]
+    },
+    "5e42c83786f7742a021fdf3c": {
+      "name": "Object #21WS keycard",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "1",
+          "x": 141.33,
+          "z": 238.88,
+          "title": "Object #21WS keycard"
+        }
+      ]
+    },
+    "5ede7a8229445733cb4c18e2": {
+      "name": "RB-PKPM marked key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": -128.84,
+          "z": -18.64,
+          "title": "RB-PKPM marked key"
+        }
+      ]
+    },
+    "5ede7b0c6d23e5473e6e8c66": {
+      "name": "RB-RLSA key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "2",
+          "x": -63.24,
+          "z": 169.83,
+          "title": "RB-RLSA key"
+        }
+      ]
+    },
+    "5efde6b4f5448336730dbd61": {
+      "name": "Keycard with a blue marking",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "2",
+          "x": -131,
+          "z": -337.25,
+          "title": "Keycard with a blue marking"
+        }
+      ]
+    },
+    "5eff09cd30a7dc22fd1ddfed": {
+      "name": "Health Resort office key with a blue tape",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": -315.5,
+          "z": -67.36,
+          "title": "Health Resort office key with a blue tape"
+        }
+      ]
+    },
+    "61a64428a8c6aa1b795f0ba1": {
+      "name": "Convenience store storage room key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": -73.09,
+          "z": -232.16,
+          "title": "Convenience store storage room key"
+        }
+      ]
+    },
+    "61a6444b8c141d68246e2d2f": {
+      "name": "Hillside house key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": -160.76,
+          "z": -180.03,
+          "title": "Hillside house key"
+        }
+      ]
+    },
+    "61a64492ba05ef10d62adcc1": {
+      "name": "Rogue USEC stash key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": 28.76,
+          "z": -493.07,
+          "title": "Rogue USEC stash key"
+        }
+      ]
+    },
+    "61aa5aed32a4743c3453d319": {
+      "name": "Police truck cabin key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": 62.39,
+          "z": -496.95,
+          "title": "Police truck cabin key"
+        }
+      ]
+    },
+    "61aa5b518f5e7a39b41416e2": {
+      "name": "Merin car trunk key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": 72.48,
+          "z": -65.34,
+          "title": "Merin car trunk key"
+        }
+      ]
+    },
+    "61aa5b7db225ac1ead7957c1": {
+      "name": "USEC cottage first safe key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "2",
+          "x": -94.52,
+          "z": -28.22,
+          "title": "USEC cottage first safe key"
+        }
+      ]
+    },
+    "61aa5ba8018e9821b7368da9": {
+      "name": "USEC cottage second safe key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "2",
+          "x": -94.58,
+          "z": 6.93,
+          "title": "USEC cottage second safe key"
+        }
+      ]
+    },
+    "61aa81fcb225ac1ead7957c3": {
+      "name": "Rogue USEC workshop key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": -176.36,
+          "z": -437.36,
+          "title": "Rogue USEC workshop key"
+        }
+      ]
+    },
+    "62987c658081af308d7558c6": {
+      "name": "Radar station commandant room key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": 316.9,
+          "z": 620.04,
+          "title": "Radar station commandant room key"
+        }
+      ]
+    },
+    "62987cb98081af308d7558c8": {
+      "name": "Conference room key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "2",
+          "x": 303.29,
+          "z": 592.41,
+          "title": "Conference room key"
+        }
+      ]
+    },
+    "62987da96188c076bc0d8c51": {
+      "name": "Operating room key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": 16.44,
+          "z": -578.3,
+          "title": "Operating room key"
+        },
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": 35.31,
+          "z": -584.77,
+          "title": "Operating room key spawn #1"
+        },
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": 37.8,
+          "z": -592.87,
+          "title": "Operating room key spawn #2"
+        },
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": -77.28,
+          "z": -678.9,
+          "title": "Operating room key spawn #3"
+        },
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "2",
+          "x": -121.62,
+          "z": -693.54,
+          "title": "Operating room key spawn #4"
+        },
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "2",
+          "x": -186.25,
+          "z": -594.65,
+          "title": "Operating room key spawn #5"
+        }
+      ]
+    },
+    "62987dfc402c7f69bf010923": {
+      "name": "Substation marked key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": -64.25,
+          "z": -585.83,
+          "title": "Substation marked key"
+        }
+      ]
+    },
+    "62987e26a77ec735f90a2995": {
+      "name": "Water treatment plant storage room key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": -132.87,
+          "z": -681.01,
+          "title": "Water treatment plant storage room key"
+        }
+      ]
+    },
+    "62a9cb937377a65d7b070cef": {
+      "name": "Rogue USEC barrack key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "1",
+          "x": -186.18,
+          "z": -598.16,
+          "title": "Rogue USEC barrack key"
+        }
+      ]
+    },
+    "6398fd8ad3de3849057f5128": {
+      "name": "Backup hideout key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": -116.95,
+          "z": 388.77,
+          "title": "Backup hideout key"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": -24.41,
+          "z": 240.51,
+          "title": "Backup hideout key spawn"
+        }
+      ]
+    },
+    "63a39667c9b3aa4b61683e98": {
+      "name": "Financial institution office key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": -154.62,
+          "z": 230.55,
+          "title": "Financial institution office key"
+        }
+      ]
+    },
+    "63a397d3af870e651d58e65b": {
+      "name": "Car dealership closed section key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 68.97,
+          "z": 300.82,
+          "title": "Car dealership closed section key"
+        }
+      ]
+    },
+    "63a399193901f439517cafb6": {
+      "name": "Car dealership director's office room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 73.35,
+          "z": 313.39,
+          "title": "Car dealership director's office room key"
+        }
+      ]
+    },
+    "63a39c69af870e651d58e6aa": {
+      "name": "Store manager's key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 122.08,
+          "z": 290.29,
+          "title": "Store manager's key"
+        }
+      ]
+    },
+    "63a39c7964283b5e9c56b280": {
+      "name": "Concordia security room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "-1",
+          "x": 209.21,
+          "z": 401.67,
+          "title": "Concordia security room key"
+        }
+      ]
+    },
+    "63a39cb1c9b3aa4b61683ee2": {
+      "name": "Construction site bunkhouse key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 182.08,
+          "z": 310.34,
+          "title": "Construction site bunkhouse key"
+        }
+      ]
+    },
+    "63a39ce4cd6db0635c1975fa": {
+      "name": "Supply department director's office key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 62.96,
+          "z": 332.8,
+          "title": "Supply department director's office key"
+        }
+      ]
+    },
+    "63a39df18a56922e82001f25": {
+      "name": "Zmeisky 5 apartment 20 key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 5"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "5",
+          "x": 126.44,
+          "z": 146.06,
+          "title": "Zmeisky 5 apartment 20 key"
+        }
+      ]
+    },
+    "63a39dfe3901f439517cafba": {
+      "name": "Zmeisky 3 apartment 8 key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 106.87,
+          "z": 131.5,
+          "title": "Zmeisky 3 apartment 8 key"
+        }
+      ]
+    },
+    "63a39e1d234195315d4020bd": {
+      "name": "Primorsky 46-48 skybridge key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 4"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 117.32,
+          "z": 122.11,
+          "title": "Primorsky 46-48 skybridge key spawn"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "4",
+          "x": 54.01,
+          "z": 149.39,
+          "title": "Primorsky 46-48 skybridge key"
+        }
+      ]
+    },
+    "63a39e49cd6db0635c1975fc": {
+      "name": "Archive room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 83.36,
+          "z": 139.45,
+          "title": "Archive room key"
+        }
+      ]
+    },
+    "63a39f08cd6db0635c197600": {
+      "name": "Pinewood hotel room 215 key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": -56.72,
+          "z": 64.09,
+          "title": "Pinewood hotel room 215 key"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": -31.56,
+          "z": 47.09,
+          "title": "Pinewood hotel room 215 key spawn"
+        }
+      ]
+    },
+    "63a39fc0af870e651d58e6ae": {
+      "name": "Chekannaya 15 apartment key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 110.01,
+          "z": 227.17,
+          "title": "Chekannaya 15 apartment key"
+        }
+      ]
+    },
+    "63a39fd1c9b3aa4b61683efb": {
+      "name": "Stair landing key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 109.9,
+          "z": 224.25,
+          "title": "Stair landing key"
+        }
+      ]
+    },
+    "63a39fdf1e21260da44a0256": {
+      "name": "Cargo container mesh door key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 86.34,
+          "z": 295.77,
+          "title": "Cargo container mesh door key"
+        }
+      ]
+    },
+    "63a3a93f8a56922e82001f5d": {
+      "name": "Abandoned factory marked key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "3",
+          "x": -120.63,
+          "z": 270.73,
+          "title": "Abandoned factory marked key"
+        }
+      ]
+    },
+    "63a71e781031ac76fe773c7d": {
+      "name": "Concordia apartment 8 room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "3",
+          "x": 222.03,
+          "z": 394.93,
+          "title": "Concordia apartment 8 room key"
+        }
+      ]
+    },
+    "63a71e86b7f4570d3a293169": {
+      "name": "Concordia apartment 64 office room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 268.6,
+          "z": 379.91,
+          "title": "Concordia apartment 64 office room key"
+        }
+      ]
+    },
+    "63a71e922b25f7513905ca20": {
+      "name": "Concordia apartment 64 key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 267.37,
+          "z": 376.01,
+          "title": "Concordia apartment 64 key"
+        }
+      ]
+    },
+    "63a71eb5b7f4570d3a29316b": {
+      "name": "Primorsky 48 apartment key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 4"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 50.97,
+          "z": 152.14,
+          "title": "Primorsky 48 apartment key"
+        }
+      ]
+    },
+    "63a71ed21031ac76fe773c7f": {
+      "name": "Financial institution small office key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": -171.68,
+          "z": 229.31,
+          "title": "Financial institution small office key"
+        }
+      ]
+    },
+    "64ccc1d4a0f13c24561edf27": {
+      "name": "Concordia apartment 34 room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "3",
+          "x": 224.55,
+          "z": 400.41,
+          "title": "Concordia apartment 34 room key"
+        }
+      ]
+    },
+    "64ccc1ec1779ad6ba200a137": {
+      "name": "Concordia apartment 8 home cinema key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "3",
+          "x": 216.34,
+          "z": 395.12,
+          "title": "Concordia apartment 8 home cinema key"
+        }
+      ]
+    },
+    "64ccc1f4ff54fb38131acf27": {
+      "name": "Concordia apartment 63 room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 264.02,
+          "z": 383.1,
+          "title": "Concordia apartment 63 room key"
+        }
+      ]
+    },
+    "64ccc1fe088064307e14a6f7": {
+      "name": "Beluga restaurant director key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 2
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "3",
+          "x": -19.02,
+          "z": -55.7,
+          "title": "Beluga restaurant director key"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "3",
+          "x": -11.56,
+          "z": -59.23,
+          "title": "Beluga restaurant director key"
+        }
+      ]
+    },
+    "64ccc206793ca11c8f450a38": {
+      "name": "TerraGroup meeting room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 51.91,
+          "z": -52.96,
+          "title": "TerraGroup meeting room key"
+        }
+      ]
+    },
+    "64ccc2111779ad6ba200a139": {
+      "name": "Tarbank cash register department key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 2
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 71.68,
+          "z": 231.04,
+          "title": "Tarbank cash register department key"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 73.46,
+          "z": 231.08,
+          "title": "Tarbank cash register department key"
+        }
+      ]
+    },
+    "64ccc246ff54fb38131acf29": {
+      "name": "X-ray room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1",
+            "Floor 2"
+          ],
+          "count": 6
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 183.89,
+          "z": 105.5,
+          "title": "X-ray room key"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 212.09,
+          "z": 173.82,
+          "title": "X-ray room key spawn #1"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 217.06,
+          "z": 173.24,
+          "title": "X-ray room key spawn #2"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 228.89,
+          "z": 175.76,
+          "title": "X-ray room key spawn #3"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 181.98,
+          "z": 119.67,
+          "title": "X-ray room key spawn #4"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 182.13,
+          "z": 126.47,
+          "title": "X-ray room key spawn #5"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 190.68,
+          "z": 104.61,
+          "title": "X-ray room key spawn #6"
+        }
+      ]
+    },
+    "64ccc24de61ea448b507d34d": {
+      "name": "TerraGroup security armory key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 65.28,
+          "z": -73.24,
+          "title": "TerraGroup security armory key"
+        }
+      ]
+    },
+    "64ccc25f95763a1ae376e447": {
+      "name": "Mysterious room marked key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 185.16,
+          "z": 227.3,
+          "title": "Mysterious room marked key"
+        }
+      ]
+    },
+    "64ccc268c41e91416064ebc7": {
+      "name": "PE teacher's office key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 206.65,
+          "z": 141.59,
+          "title": "PE teacher's office key"
+        }
+      ]
+    },
+    "64ce572331dd890873175115": {
+      "name": "Aspect company office key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 60.8,
+          "z": 330.72,
+          "title": "Aspect company office key"
+        }
+      ]
+    },
+    "64d4b23dc1b37504b41ac2b6": {
+      "name": "Rusted bloody key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 4"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "4",
+          "x": 175.95,
+          "z": 82.42,
+          "title": "Rusted bloody key"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": -134.39,
+          "z": -36.26,
+          "title": "Rusted bloody key spawn"
+        }
+      ]
+    },
+    "6581998038c79576a2569e11": {
+      "name": "Unity Credit Bank cash register key",
+      "locations": [
+        {
+          "mapId": "653e6760052c01c1c805532f",
+          "map": "Ground Zero",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "653e6760052c01c1c805532f",
+          "map": "ground-zero",
+          "floor": "1",
+          "x": 38.17,
+          "z": 160.49,
+          "title": "Unity Credit Bank cash register key"
+        }
+      ]
+    },
+    "658199972dc4e60f6d556a2f": {
+      "name": "Underground parking utility room key",
+      "locations": [
+        {
+          "mapId": "653e6760052c01c1c805532f",
+          "map": "Ground Zero",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "653e6760052c01c1c805532f",
+          "map": "ground-zero",
+          "floor": "-1",
+          "x": 81.82,
+          "z": 53.49,
+          "title": "Underground parking utility room key"
+        }
+      ]
+    },
+    "658199aa38c79576a2569e13": {
+      "name": "TerraGroup science office key",
+      "locations": [
+        {
+          "mapId": "653e6760052c01c1c805532f",
+          "map": "Ground Zero",
+          "floors": [
+            "Floor 1",
+            "Floor 2"
+          ],
+          "count": 2
+        }
+      ],
+      "points": [
+        {
+          "mapId": "653e6760052c01c1c805532f",
+          "map": "ground-zero",
+          "floor": "1",
+          "x": -66.06,
+          "z": 31.63,
+          "title": "TerraGroup science office key"
+        },
+        {
+          "mapId": "653e6760052c01c1c805532f",
+          "map": "ground-zero",
+          "floor": "2",
+          "x": -30.26,
+          "z": 60.6,
+          "title": "TerraGroup science office key"
+        }
+      ]
+    },
+    "6582dbe43a2e5248357dbe9a": {
+      "name": "\"Negotiation\" room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 164.58,
+          "z": 166.92,
+          "title": "\"Negotiation\" room key"
+        }
+      ]
+    },
+    "6582dbf0b8d7830efc45016f": {
+      "name": "Relaxation room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 12
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": -193.16,
+          "z": 292.53,
+          "title": "Relaxation room key"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 167.89,
+          "z": 163.35,
+          "title": "Relaxation room key spawn #1"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 154.86,
+          "z": 139.37,
+          "title": "Relaxation room key spawn #10"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 152.85,
+          "z": 138.06,
+          "title": "Relaxation room key spawn #11"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 164.19,
+          "z": 168.81,
+          "title": "Relaxation room key spawn #12"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 169.09,
+          "z": 167.18,
+          "title": "Relaxation room key spawn #2"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 168.22,
+          "z": 165.86,
+          "title": "Relaxation room key spawn #3"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 166.1,
+          "z": 166.82,
+          "title": "Relaxation room key spawn #4"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 164.15,
+          "z": 159.77,
+          "title": "Relaxation room key spawn #5"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 167.63,
+          "z": 157.12,
+          "title": "Relaxation room key spawn #6"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 165.45,
+          "z": 149.02,
+          "title": "Relaxation room key spawn #7"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 165.18,
+          "z": 147,
+          "title": "Relaxation room key spawn #8"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 158.18,
+          "z": 141.69,
+          "title": "Relaxation room key spawn #9"
+        }
+      ]
+    },
+    "6582dc4b6ba9e979af6b79f4": {
+      "name": "MVD academy entrance hall guard room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": -232.94,
+          "z": 134.81,
+          "title": "MVD academy entrance hall guard room key"
+        }
+      ]
+    },
+    "6582dc5740562727a654ebb1": {
+      "name": "Real estate agency office room key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": -45.98,
+          "z": 451.59,
+          "title": "Real estate agency office room key"
+        }
+      ]
+    },
+    "66265d7be65f224b2e17c6aa": {
+      "name": "USEC cottage room key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "2",
+          "x": -122.5,
+          "z": 49.89,
+          "title": "USEC cottage room key"
+        }
+      ]
+    },
+    "664d3db6db5dea2bad286955": {
+      "name": "Shatun's hideout key",
+      "locations": [
+        {
+          "mapId": "5704e3c2d2720bac5b8b4567",
+          "map": "Woods",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e3c2d2720bac5b8b4567",
+          "map": "woods",
+          "floor": "1",
+          "x": -469.84,
+          "z": -397.7,
+          "title": "Shatun's hideout key"
+        }
+      ]
+    },
+    "664d3dd590294949fe2d81b7": {
+      "name": "Grumpy's hideout key",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "1",
+          "x": -205.54,
+          "z": -313.99,
+          "title": "Grumpy's hideout key"
+        }
+      ]
+    },
+    "664d3ddfdda2e85aca370d75": {
+      "name": "Voron's hideout key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": -237.09,
+          "z": 196.98,
+          "title": "Voron's hideout key"
+        }
+      ]
+    },
+    "664d3de85f2355673b09aed5": {
+      "name": "Leon's hideout key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "2",
+          "x": -90.21,
+          "z": -230.5,
+          "title": "Leon's hideout key"
+        }
+      ]
+    },
+    "664d4b0103ef2c61246afb56": {
+      "name": "Dorm overseer key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 4
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "2",
+          "x": 143.72,
+          "z": 114.76,
+          "title": "Dorm overseer key"
+        },
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": -588.58,
+          "z": -215.55,
+          "title": "Dorm overseer key spawn #1"
+        },
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": -601.51,
+          "z": -203.13,
+          "title": "Dorm overseer key spawn #2"
+        },
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": -617.79,
+          "z": -213.92,
+          "title": "Dorm overseer key spawn #3"
+        },
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": -618.49,
+          "z": -218.66,
+          "title": "Dorm overseer key spawn #4"
+        }
+      ]
+    },
+    "66acd6702b17692df20144c0": {
+      "name": "TerraGroup storage room keycard",
+      "locations": [
+        {
+          "mapId": "55f2d3fd4bdc2d5f408b4567",
+          "map": "Factory",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "55f2d3fd4bdc2d5f408b4567",
+          "map": "factory",
+          "floor": "-1",
+          "x": -16.55,
+          "z": 36.9,
+          "title": "TerraGroup storage room keycard"
+        }
+      ]
+    },
+    "6711039f9e648049e50b3307": {
+      "name": "TerraGroup Labs residential unit keycard",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 12
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -118.26,
+          "z": -451.35,
+          "title": "TerraGroup Labs residential unit keycard"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -118.96,
+          "z": -436.36,
+          "title": "TerraGroup Labs residential unit keycard spawn #1"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -91.98,
+          "z": -436.47,
+          "title": "TerraGroup Labs residential unit keycard spawn #10"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -85.32,
+          "z": -439.33,
+          "title": "TerraGroup Labs residential unit keycard spawn #11"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -83.79,
+          "z": -455.76,
+          "title": "TerraGroup Labs residential unit keycard spawn #12"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -114.85,
+          "z": -447.85,
+          "title": "TerraGroup Labs residential unit keycard spawn #2"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -119,
+          "z": -448.04,
+          "title": "TerraGroup Labs residential unit keycard spawn #3"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -110.25,
+          "z": -438.31,
+          "title": "TerraGroup Labs residential unit keycard spawn #4"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -110.12,
+          "z": -455.46,
+          "title": "TerraGroup Labs residential unit keycard spawn #5"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -109.09,
+          "z": -450.05,
+          "title": "TerraGroup Labs residential unit keycard spawn #6"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -101.93,
+          "z": -438.79,
+          "title": "TerraGroup Labs residential unit keycard spawn #7"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -98.31,
+          "z": -438.84,
+          "title": "TerraGroup Labs residential unit keycard spawn #8"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "the-lab",
+          "floor": "1",
+          "x": -95.07,
+          "z": -442.95,
+          "title": "TerraGroup Labs residential unit keycard spawn #9"
+        }
+      ]
+    },
+    "6761a6ccd9bbb27ad703c48a": {
+      "name": "Old house room key",
+      "locations": [
+        {
+          "mapId": "5704e3c2d2720bac5b8b4567",
+          "map": "Woods",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e3c2d2720bac5b8b4567",
+          "map": "woods",
+          "floor": "1",
+          "x": -613.39,
+          "z": 157.62,
+          "title": "Old house room key"
+        }
+      ]
+    },
+    "6761a6f90575f25e020816a4": {
+      "name": "Company director's room key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "2",
+          "x": 70.44,
+          "z": -87.45,
+          "title": "Company director's room key"
+        }
+      ]
+    },
+    "679b9716597ba2ed120c3d3f": {
+      "name": "Knossos LLC facility key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [
+            "Floor 1",
+            "Floor 2",
+            "Floor 3"
+          ],
+          "count": 5
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "-1",
+          "x": -197.13,
+          "z": -67.16,
+          "title": "Knossos LLC facility key"
+        },
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": -349.93,
+          "z": -86.1,
+          "title": "Knossos LLC facility key spawn #1"
+        },
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -292.43,
+          "z": -83.49,
+          "title": "Knossos LLC facility key spawn #2"
+        },
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "3",
+          "x": -292.43,
+          "z": -83.49,
+          "title": "Knossos LLC facility key spawn #3"
+        },
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "2",
+          "x": -269.43,
+          "z": -123.81,
+          "title": "Knossos LLC facility key spawn #4"
+        },
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "shoreline",
+          "floor": "1",
+          "x": -204.44,
+          "z": -67.69,
+          "title": "Knossos LLC facility key spawn #5"
+        }
+      ]
+    },
+    "679baace4e9ca6b3d80586b2": {
+      "name": "Observation room key",
+      "locations": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "The Labyrinth",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "The Labyrinth",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 6
+        }
+      ],
+      "points": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": 8.71,
+          "z": 11.5,
+          "title": "Observation room key"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": -0.73,
+          "z": 3.75,
+          "title": "Observation room key spawn #1"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": -3.38,
+          "z": 14.34,
+          "title": "Observation room key spawn #2"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": 10.57,
+          "z": 32.88,
+          "title": "Observation room key spawn #3"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": -5.36,
+          "z": 31.86,
+          "title": "Observation room key spawn #4"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": -16.64,
+          "z": 27.44,
+          "title": "Observation room key spawn #5"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": -11.65,
+          "z": 48.63,
+          "title": "Observation room key spawn #6"
+        }
+      ]
+    },
+    "679bab714e9ca6b3d80586b4": {
+      "name": "Corpse room key",
+      "locations": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "The Labyrinth",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "The Labyrinth",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 6
+        }
+      ],
+      "points": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": 8.44,
+          "z": -4.57,
+          "title": "Corpse room key"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": -1.49,
+          "z": 9.18,
+          "title": "Corpse room key spawn #1"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": -5.32,
+          "z": 18.01,
+          "title": "Corpse room key spawn #2"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": 3.5,
+          "z": 30.77,
+          "title": "Corpse room key spawn #3"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": 5.41,
+          "z": 40.62,
+          "title": "Corpse room key spawn #4"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": 2.47,
+          "z": 52.09,
+          "title": "Corpse room key spawn #5"
+        },
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "the-labyrinth",
+          "floor": "1",
+          "x": -14.27,
+          "z": 46.46,
+          "title": "Corpse room key spawn #6"
+        }
+      ]
+    },
+    "67ee7680562d5057e60ccc3a": {
+      "name": "TerraGroup corporate apartment key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 133.44,
+          "z": -18.61,
+          "title": "TerraGroup corporate apartment key"
+        }
+      ]
+    },
+    "6819f8df28294ec0730db6b4": {
+      "name": "SZ-1 explosive charge",
+      "locations": [
+        {
+          "mapId": "65cc8f81a9aac3e77d0cfd3e",
+          "map": "Terminal",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "65cc8f81a9aac3e77d0cfd3e",
+          "map": "Terminal",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 7
+        }
+      ]
+    },
+    "6866ad3853330f9b83064cf9": {
+      "name": "Black Division keycard",
+      "locations": [
+        {
+          "mapId": "65cc8f81a9aac3e77d0cfd3e",
+          "map": "Terminal",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "65cc8f81a9aac3e77d0cfd3e",
+          "map": "Terminal",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ]
+    },
+    "6866adbe09b973bf45094339": {
+      "name": "Pier door key",
+      "locations": [
+        {
+          "mapId": "65cc8f81a9aac3e77d0cfd3e",
+          "map": "Terminal",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "65cc8f81a9aac3e77d0cfd3e",
+          "map": "Terminal",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ]
+    },
+    "68a4b745b63e97cc5a056a07": {
+      "name": "Port area armory key",
+      "locations": [
+        {
+          "mapId": "65cc8f81a9aac3e77d0cfd3e",
+          "map": "Terminal",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "65cc8f81a9aac3e77d0cfd3e",
+          "map": "Terminal",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ]
+    },
+    "68c165f1903341d88b092b2a": {
+      "name": "Cardinal apartment key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 123.82,
+          "z": -30.39,
+          "title": "Cardinal apartment key"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "2",
+          "x": 109.78,
+          "z": -18.68,
+          "title": "Cardinal apartment key"
+        }
+      ]
+    },
+    "68cc09872bdcc15c010c2668": {
+      "name": "Station 14-4 KORD Arshavin K. pass (Restored)",
+      "locations": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "Interchange",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dbc024597771384a510d",
+          "map": "interchange",
+          "floor": "1",
+          "x": -211.85,
+          "z": -321.85,
+          "title": "Station 14-4 KORD Arshavin K. pass (Restored)"
+        }
+      ]
+    },
+    "68e63b56ad8cba49190ea529": {
+      "name": "Rus Post car key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 29.99,
+          "z": 108.88,
+          "title": "Rus Post car key"
+        }
+      ]
+    },
+    "68e95d71a3d110355b03e529": {
+      "name": "Elektronik's key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 224.81,
+          "z": 72.5,
+          "title": "Elektronik's key"
+        }
+      ]
+    },
+    "68e95f4fa4a577e907015787": {
+      "name": "Reshala's bunkhouse key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 61.53,
+          "z": -132.42,
+          "title": "Reshala's bunkhouse key"
+        }
+      ]
+    },
+    "68e960db934bf7b02d005dab": {
+      "name": "Zmeisky 3 apartment key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "1",
+          "x": 103.89,
+          "z": 132.14,
+          "title": "Zmeisky 3 apartment key"
+        }
+      ]
+    },
+    "68e96180901b9b10270f1eed": {
+      "name": "Cult victim's apartment key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "3",
+          "x": -48.09,
+          "z": -135.91,
+          "title": "Cult victim's apartment key"
+        }
+      ]
+    },
+    "68e9654d72488961110dbf69": {
+      "name": "RB-PKPTS key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "reserve",
+          "floor": "-1",
+          "x": -106.2,
+          "z": -23.6,
+          "title": "RB-PKPTS key"
+        }
+      ]
+    },
+    "6939948dc2ceb9acd7082eb2": {
+      "name": "Old house toilet key",
+      "locations": [
+        {
+          "mapId": "5704e3c2d2720bac5b8b4567",
+          "map": "Woods",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e3c2d2720bac5b8b4567",
+          "map": "woods",
+          "floor": "1",
+          "x": -616.02,
+          "z": 159.72,
+          "title": "Old house toilet key"
+        }
+      ]
+    },
+    "69a0174087a75d2cbd0842e8": {
+      "name": "SZ-1 explosive charge",
+      "locations": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "Icebreaker",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 1,
+          "world": {
+            "x": -10.9,
+            "z": 20.2
+          }
+        }
+      ],
+      "points": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "3",
+          "x": -6.9,
+          "z": 13.23,
+          "title": "SZ-1 explosive charge"
+        }
+      ]
+    },
+    "69bb3e54d6c67f6265004ab9": {
+      "name": "Boreas engine room keycard",
+      "locations": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "Icebreaker",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "Icebreaker",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "-1",
+          "x": 17.92,
+          "z": 17.48,
+          "title": "Boreas engine room keycard"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "1",
+          "x": 5.48,
+          "z": 16.86,
+          "title": "Boreas engine room keycard spawn"
+        }
+      ]
+    },
+    "69bb3ec9f609db77390b0e1a": {
+      "name": "Boreas crew quarters keycard",
+      "locations": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "Icebreaker",
+          "floors": [
+            "Floor 3",
+            "Floor 4",
+            "Floor 5"
+          ],
+          "count": 8
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "Icebreaker",
+          "floors": [
+            "Floor 3"
+          ],
+          "count": 5
+        }
+      ],
+      "points": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "3",
+          "x": -3.21,
+          "z": 21.52,
+          "title": "Boreas crew quarters keycard"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "3",
+          "x": 14.73,
+          "z": 21.51,
+          "title": "Boreas crew quarters keycard"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "3",
+          "x": 14.72,
+          "z": 16.48,
+          "title": "Boreas crew quarters keycard"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "4",
+          "x": 14.72,
+          "z": 16.48,
+          "title": "Boreas crew quarters keycard"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "4",
+          "x": -3.22,
+          "z": 21.39,
+          "title": "Boreas crew quarters keycard"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "4",
+          "x": -3.23,
+          "z": 27.3,
+          "title": "Boreas crew quarters keycard"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "5",
+          "x": -3.21,
+          "z": 17.29,
+          "title": "Boreas crew quarters keycard"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "5",
+          "x": 14.73,
+          "z": 24.95,
+          "title": "Boreas crew quarters keycard"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "3",
+          "x": 3.76,
+          "z": 18.6,
+          "title": "Boreas crew quarters keycard spawn #1"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "3",
+          "x": 9.78,
+          "z": 18.69,
+          "title": "Boreas crew quarters keycard spawn #2"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "3",
+          "x": 14.13,
+          "z": 29.79,
+          "title": "Boreas crew quarters keycard spawn #3"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "3",
+          "x": 8.2,
+          "z": 30.6,
+          "title": "Boreas crew quarters keycard spawn #4"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "3",
+          "x": 2.04,
+          "z": 31.04,
+          "title": "Boreas crew quarters keycard spawn #5"
+        }
+      ]
+    },
+    "69bb3f278af9f360ee010a7a": {
+      "name": "Compartment C-1 keycard",
+      "locations": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "Icebreaker",
+          "floors": [
+            "Floor 7"
+          ],
+          "count": 1
+        }
+      ],
+      "spawns": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "Icebreaker",
+          "floors": [
+            "Floor 9"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "7",
+          "x": -0.55,
+          "z": 19.15,
+          "title": "Compartment C-1 keycard"
+        },
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "9",
+          "x": 0.97,
+          "z": 25.34,
+          "title": "Compartment C-1 keycard spawn"
+        }
+      ]
+    },
+    "69bb3f7df94327bc0f0230c9": {
+      "name": "Compartment C-3 keycard",
+      "locations": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "Icebreaker",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "69af492a4819ea4ba10a69c5",
+          "map": "icebreaker",
+          "floor": "1",
+          "x": 18.62,
+          "z": 26.95,
+          "title": "Compartment C-3 keycard"
+        }
+      ]
+    },
+    "6a8d581fe74010bf70069d83": {
+      "name": "Lighthouse island stash key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [
+            "Floor 2"
+          ],
+          "count": 1
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "lighthouse",
+          "floor": "2",
+          "x": 298.56,
+          "z": 560.13,
+          "title": "Lighthouse island stash key"
+        }
+      ]
+    },
+    "6aa2f6565d82e97ee9076820": {
+      "name": "ZB-1013 key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Basement 1"
+          ],
+          "count": 1,
+          "world": {
+            "x": 199.7,
+            "z": -149.1
+          }
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "-1",
+          "x": 162.37,
+          "z": -168.34,
+          "title": "ZB-1013 key"
+        }
+      ]
+    },
+    "6aa2f73005eae7bedb0ad83e": {
+      "name": "Security post key",
+      "locations": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "Customs",
+          "floors": [
+            "Floor 1"
+          ],
+          "count": 1,
+          "world": {
+            "x": 356.7,
+            "z": -16.9
+          }
+        }
+      ],
+      "points": [
+        {
+          "mapId": "56f40101d2720b2a4d8b45d6",
+          "map": "customs",
+          "floor": "1",
+          "x": 303.04,
+          "z": -48.76,
+          "title": "Security post key"
+        }
+      ]
+    },
+    "679baa4f59b8961f370dd683": {
+      "name": "Key 02",
+      "locations": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "The Labyrinth",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        }
+      ]
+    },
+    "6a33c17933cff6b88c08902e": {
+      "name": "Admin's key",
+      "locations": [
+        {
+          "mapId": "halloween-laboratory",
+          "map": "The Lab (Halloween)",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        },
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        }
+      ]
+    },
+    "61a6446f4b5f8b70f451b166": {
+      "name": "Cold storage room key",
+      "locations": [
+        {
+          "mapId": "5704e4dad2720bb55b8b4567",
+          "map": "Lighthouse",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        }
+      ]
+    },
+    "679bac1d61f588ae2b062a26": {
+      "name": "Labyrinth key",
+      "locations": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "The Labyrinth",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        }
+      ]
+    },
+    "679baa5a59b8961f370dd685": {
+      "name": "Key 03",
+      "locations": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "The Labyrinth",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        }
+      ]
+    },
+    "679baa9091966fe40408f149": {
+      "name": "Key 04",
+      "locations": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "The Labyrinth",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        }
+      ]
+    },
+    "63a39f6e64283b5e9c56b289": {
+      "name": "Iron gate key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        }
+      ],
+      "points": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "3",
+          "x": 128.83,
+          "z": 227.15,
+          "title": "Iron gate key"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "3",
+          "x": 133.55,
+          "z": 227.09,
+          "title": "Iron gate key"
+        },
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "streets-of-tarkov",
+          "floor": "3",
+          "x": 133.63,
+          "z": 224.22,
+          "title": "Iron gate key"
+        }
+      ]
+    },
+    "679baae891966fe40408f14c": {
+      "name": "Torture room key",
+      "locations": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "The Labyrinth",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        }
+      ]
+    },
+    "679baa2c61f588ae2b062a24": {
+      "name": "Key 01",
+      "locations": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "The Labyrinth",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        }
+      ]
+    },
+    "68c14b734a7e0bada00f8fd4": {
+      "name": "Reprogrammed keycard for A.P.'s apartment lock (Green)",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        }
+      ]
+    },
+    "658199a0490414548c0fa83b": {
+      "name": "Horse restaurant toilet key",
+      "locations": [
+        {
+          "mapId": "653e6760052c01c1c805532f",
+          "map": "Ground Zero",
+          "floors": [],
+          "count": 1,
+          "src": "lock"
+        }
+      ]
+    },
+    "67e183377c6c2011970f3149": {
+      "name": "Ariadne symbol key",
+      "locations": [
+        {
+          "mapId": "6733700029c367a3d40b02af",
+          "map": "The Labyrinth",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "593858c486f774253a24cb52": {
+      "name": "Pumping station back door key",
+      "locations": [
+        {
+          "mapId": "55f2d3fd4bdc2d5f408b4567",
+          "map": "Factory",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "57a349b2245977762b199ec7": {
+      "name": "Pumping station front door key",
+      "locations": [
+        {
+          "mapId": "55f2d3fd4bdc2d5f408b4567",
+          "map": "Factory",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0f045e86f7745b0f0d0e42": {
+      "name": "Gas station safe key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "63a39f18c2d53c2c6839c1d3": {
+      "name": "Pinewood hotel room 206 key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0ea69f86f7741cd5406619": {
+      "name": "Health Resort east wing office room 108 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0ee62286f774369454a7ac": {
+      "name": "Health Resort east wing room 209 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0ee72c86f77436955d3435": {
+      "name": "Health Resort east wing room 213 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0ee76686f7743698200d5c": {
+      "name": "Health Resort east wing room 216 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0eedb386f77403506300be": {
+      "name": "Health Resort east wing room 322 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0ec70e86f7742c0b518fba": {
+      "name": "Health Resort west wing room 207 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0eeb1a86f774688b70aa5c": {
+      "name": "Health Resort west wing room 303 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0eeb8e86f77461257ed71a": {
+      "name": "Health Resort west wing room 309 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a13ee1986f774794d4c14cd": {
+      "name": "Health Resort west wing room 323 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0eebed86f77461230ddb3d": {
+      "name": "Health Resort west wing room 325 key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0f006986f7741ffd2fe484": {
+      "name": "Weather station safe key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5a0f075686f7745bcc42ee12": {
+      "name": "Store safe key",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "679b9819a2f2dd4da9023512": {
+      "name": "Labrys access keycard",
+      "locations": [
+        {
+          "mapId": "5704e554d2720bac5b8b456e",
+          "map": "Shoreline",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "6391fcf5744e45201147080f": {
+      "name": "Primorsky Ave apartment key",
+      "locations": [
+        {
+          "mapId": "5714dc692459777137212e12",
+          "map": "Streets of Tarkov",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5d80cb8786f774405611c7d9": {
+      "name": "RB-PP key",
+      "locations": [
+        {
+          "mapId": "5704e5fad2720bc05b8b4567",
+          "map": "Reserve",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "5c94bbff86f7747ee735c08f": {
+      "name": "TerraGroup Labs access keycard",
+      "locations": [
+        {
+          "mapId": "5b0fc42d86f7744a585f9105",
+          "map": "The Lab",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    },
+    "591ae8f986f77406f854be45": {
+      "name": "Yotota car key",
+      "locations": [
+        {
+          "mapId": "5704e3c2d2720bac5b8b4567",
+          "map": "Woods",
+          "floors": [],
+          "count": 1,
+          "src": "list",
+          "approx": true
+        }
+      ]
+    }
+  },
+  "_fetchedAt": "2026-11-20T05:19:09.149Z",
+  "_missing": [
+    {
+      "id": "678fa929819ddc4c350c0317",
+      "name": "Valve handwheel"
+    },
+    {
+      "id": "63a39e5b234195315d4020bf",
+      "name": "Housing office second floor safe key"
+    },
+    {
+      "id": "63a39e6acd6db0635c1975fe",
+      "name": "Housing office first floor safe key"
+    },
+    {
+      "id": "63a39ddda3a2b32b5f6e007a",
+      "name": "Apartment locked room safe key"
+    },
+    {
+      "id": "67bdf0e67c1ef7a648043531",
+      "name": "Keycard from Kruglov's safe"
+    },
+    {
+      "id": "67bdea8667098e658f064695",
+      "name": "Kruglov's RFID keycard"
+    },
+    {
+      "id": "67c031b79320f644db06f456",
+      "name": "Blank RFID keycard"
+    },
+    {
+      "id": "67c04dac9320f644db06f45c",
+      "name": "RFID keycard with unknown name"
+    },
+    {
+      "id": "59148f8286f7741b951ea113",
+      "name": "Weapon safe key"
+    },
+    {
+      "id": "67bdf04d66ca1d79a2024637",
+      "name": "Activated Kruglov's RFID keycard"
+    },
+    {
+      "id": "67c033fd0610e91bea056998",
+      "name": "Reprogrammed RFID keycard with Mr. Kerman's hash codes"
+    },
+    {
+      "id": "67c04a6f9152fbdfa306cc66",
+      "name": "Reprogrammed RFID keycard with Prapor's hash codes"
+    },
+    {
+      "id": "590de4a286f77423d9312a32",
+      "name": "Folding car key"
+    },
+    {
+      "id": "59136f6f86f774447a1ed173",
+      "name": "Folding car key"
+    },
+    {
+      "id": "68e7d904aded99fd1a0624f2",
+      "name": "Reprogrammed keycard for A.P.'s apartment lock (Red)"
+    },
+    {
+      "id": "68e7d984308332889e0b5e71",
+      "name": "Reprogrammed keycard for A.P.'s apartment lock (Blue)"
+    },
+    {
+      "id": "67ab3d4b83869afd170fdd3f",
+      "name": "BBQ-S43 gas torch"
+    },
+    {
+      "id": "62a09ec84f842e1bd12da3f2",
+      "name": "Missam forklift key"
+    },
+    {
+      "id": "6582dc63cafcd9485374dbc5",
+      "name": "Unity Credit Bank archive room key"
+    },
+    {
+      "id": "5913651986f774432f15d132",
+      "name": "VAZ car key"
+    }
+  ],
+  "_worldNote": "locations[].world are game coordinates converted from wiki markers (tools/build-coords.js); keys that have upstream lock points don't need it.",
+  "_pointsSource": "eftarkov.com (fetched 2026-11-29; coordinates converted to game coordinates with the local transform)",
+  "_pointsFetchedAt": "2026-11-29T07:18:07.643Z"
+}

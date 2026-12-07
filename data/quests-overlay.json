@@ -1,0 +1,4402 @@
+{
+  "fetchedAt": "2026-11-07T08:23:59.639Z",
+  "source": "https://www.eftarkov.com/task",
+  "attribution": "Quest text and coordinates from the Chinese Tarkov wiki (https://www.eftarkov.com), translated; content © its authors.",
+  "tasks": [
+    {
+      "id": "6abfb582eac8c75de80bd930",
+      "name": "Halloween: Last Stand",
+      "nameEn": null,
+      "trader": "54cb57776803fa99248b456e",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [],
+      "_eftarkov": {
+        "trader": "Therapist",
+        "mapText": "Any map",
+        "items": [
+          {
+            "id": "6a9854955358fa10380b8509",
+            "name": "Model 8230 CS gas grenade (RDA-78)",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6abfafda95e39cdaad0bda27",
+      "name": "Halloween: The Bigger Picture - Agreement",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abfafda95e39cdaad0bda27-0",
+          "type": "visit",
+          "text": "Hand over the infection data",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Any map",
+        "items": []
+      }
+    },
+    {
+      "id": "6abfae3485f9ebf648025acc",
+      "name": "Halloween: The Bigger Picture",
+      "nameEn": null,
+      "trader": "54cb57776803fa99248b456e",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abfae3485f9ebf648025acc-0",
+          "type": "visit",
+          "text": "Hand over the infection data to Skier",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Therapist",
+        "mapText": "Any map",
+        "items": []
+      }
+    },
+    {
+      "id": "6abf93f0e6a93c846b0fe382",
+      "name": "Halloween: First Results",
+      "nameEn": null,
+      "trader": "54cb57776803fa99248b456e",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [],
+      "_eftarkov": {
+        "trader": "Therapist",
+        "mapText": "Any map",
+        "items": [
+          {
+            "id": "6a9854e0788619fe8502a6b7",
+            "name": "Model 8230 CS gas grenade (RDA-68)",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6abf92bee6a93c846b0fe37d",
+      "name": "Halloween: Know Your Enemy",
+      "nameEn": null,
+      "trader": "54cb57776803fa99248b456e",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abf92bee6a93c846b0fe37d-0",
+          "type": "visit",
+          "text": "Hand over 2 infected tissue samples",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Therapist",
+        "mapText": "Any map",
+        "items": []
+      }
+    },
+    {
+      "id": "6abf70a8e4732bc101051bf2",
+      "name": "Halloween: High Risk, High Reward",
+      "nameEn": null,
+      "trader": "54cb57776803fa99248b456e",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [],
+      "_eftarkov": {
+        "trader": "Therapist",
+        "mapText": "Factory (Halloween), The Lab (Halloween)",
+        "items": []
+      }
+    },
+    {
+      "id": "6abb92e1505493a036006ee0",
+      "name": "Halloween: Tightening Control",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abb92e1505493a036006ee0-0",
+          "type": "visit",
+          "text": "Hand over 7 found in raid medkits that can treat heavy bleeding",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abb92e1505493a036006ee0-1",
+          "type": "visit",
+          "text": "Hand over 3 found in raid medical ointments (any)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abb92e1505493a036006ee0-2",
+          "type": "visit",
+          "text": "Hand over 3 found in raid surgical kits (any)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Any map",
+        "items": [
+          {
+            "id": "590c678286f77426c9660122",
+            "name": "Any: medkit",
+            "count": 7
+          },
+          {
+            "id": "5751a89d24597722aa0e8db0",
+            "name": "Any: medical ointment",
+            "count": 3
+          },
+          {
+            "id": "5d02778e86f774203e7dedbe",
+            "name": "Any: surgical kit",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "6abd18fed383d797d602d6c9",
+      "name": "Halloween: New Vaccine",
+      "nameEn": null,
+      "trader": "54cb57776803fa99248b456e",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abd18fed383d797d602d6c9-0",
+          "type": "visit",
+          "text": "Survive and extract from Factory or The Lab (Halloween)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Therapist",
+        "mapText": "Factory (Halloween), The Lab (Halloween)",
+        "items": []
+      }
+    },
+    {
+      "id": "6abbc2bb71588b5b110f34a5",
+      "name": "Halloween: Deceiving the Enemy",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abbc2bb71588b5b110f34a5-0",
+          "type": "visit",
+          "text": "Hand over the RDA-78 vaccine",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abbc2bb71588b5b110f34a5-1",
+          "type": "visit",
+          "text": "Destroy 2 cameras at the Woods train depot",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abbc2bb71588b5b110f34a5-2",
+          "type": "visit",
+          "text": "Destroy 3 cameras at the Customs dorms",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abbc2bb71588b5b110f34a5-3",
+          "type": "visit",
+          "text": "Destroy 3 cameras inside the Lighthouse water treatment plant",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abbc2bb71588b5b110f34a5-4",
+          "type": "visit",
+          "text": "Destroy 3 cameras at the Reserve train station",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abbc2bb71588b5b110f34a5-5",
+          "type": "visit",
+          "text": "Destroy 3 cameras at the Shoreline Health Resort",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Customs, Woods, Lighthouse, Shoreline, Reserve",
+        "items": []
+      }
+    },
+    {
+      "id": "6abbae9ee591db528505e3e9",
+      "name": "Halloween: Prototype Research",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abbae9ee591db528505e3e9-0",
+          "type": "visit",
+          "text": "Obtain 2 new TS-Vi-24 prototype vaccines",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abbae9ee591db528505e3e9-1",
+          "type": "visit",
+          "text": "Hand over the items",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Any map",
+        "items": []
+      }
+    },
+    {
+      "id": "6abbbde75f084d06ce014688",
+      "name": "Halloween: Enemies to Allies - Agreement",
+      "nameEn": null,
+      "trader": "54cb57776803fa99248b456e",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abbbde75f084d06ce014688-0",
+          "type": "visit",
+          "text": "Hand over the clue",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Therapist",
+        "mapText": "Any map",
+        "items": []
+      }
+    },
+    {
+      "id": "6abbbc647aea5f936906e29d",
+      "name": "Halloween: Enemies to Allies",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abbbc647aea5f936906e29d-0",
+          "type": "visit",
+          "text": "Hand over the clue to Therapist",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Any map",
+        "items": []
+      }
+    },
+    {
+      "id": "6abbb8845baa9031ac068833",
+      "name": "Halloween: Coincidence?",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6abbb8845baa9031ac068833-0",
+          "type": "visit",
+          "text": "Find the signal source on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abbb8845baa9031ac068833-1",
+          "type": "visit",
+          "text": "Find a clue in the signal source area",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -114.53,
+              "y": 0,
+              "z": -780.54,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -126.53,
+                  -792.54
+                ],
+                [
+                  -126.53,
+                  -768.54
+                ],
+                [
+                  -102.53,
+                  -768.54
+                ],
+                [
+                  -102.53,
+                  -792.54
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6abbb8845baa9031ac068833-2",
+          "type": "visit",
+          "text": "Hand over the clue you found",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Lighthouse",
+        "items": []
+      }
+    },
+    {
+      "id": "6abb99516cdfa16e93028439",
+      "name": "Halloween: Danger Zone",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Ground Zero, Customs, Woods, Lighthouse, Shoreline, Interchange, Reserve, Streets of Tarkov",
+        "items": []
+      }
+    },
+    {
+      "id": "6abd0ff5d383d797d602d6c4",
+      "name": "Halloween: New Vaccine",
+      "nameEn": null,
+      "trader": "54cb57776803fa99248b456e",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abd0ff5d383d797d602d6c4-0",
+          "type": "visit",
+          "text": "Survive and extract from Factory (Halloween)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abd0ff5d383d797d602d6c4-1",
+          "type": "visit",
+          "text": "Survive and extract from The Lab (Halloween)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abd0ff5d383d797d602d6c4-2",
+          "type": "visit",
+          "text": "Hand over 2,000 dollars",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abd0ff5d383d797d602d6c4-3",
+          "type": "visit",
+          "text": "Obtain the special item needed to use the extract",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Therapist",
+        "mapText": "Factory (Halloween), The Lab (Halloween)",
+        "items": []
+      }
+    },
+    {
+      "id": "6abb86cddcebb0efbc0fda8f",
+      "name": "Halloween: Tighter Control",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abb86cddcebb0efbc0fda8f-0",
+          "type": "visit",
+          "text": "Hand over 5 found in raid medkits that can treat heavy bleeding",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abb86cddcebb0efbc0fda8f-1",
+          "type": "visit",
+          "text": "Hand over 2 found in raid medical ointments (any)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6abb86cddcebb0efbc0fda8f-2",
+          "type": "visit",
+          "text": "Hand over 2 found in raid surgical kits (any)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Any map",
+        "items": [
+          {
+            "id": "590c678286f77426c9660122",
+            "name": "Any: medkit",
+            "count": 5
+          },
+          {
+            "id": "5751a89d24597722aa0e8db0",
+            "name": "Any: medical ointment",
+            "count": 2
+          },
+          {
+            "id": "5d02778e86f774203e7dedbe",
+            "name": "Any: surgical kit",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "6abb7e434f0ef29f16066d77",
+      "name": "Halloween: Initial Inspection",
+      "nameEn": null,
+      "trader": "54cb57776803fa99248b456e",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6abb7e434f0ef29f16066d77-0",
+          "type": "visit",
+          "text": "Hand over the vaccine shipment",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Therapist",
+        "mapText": "Lighthouse",
+        "items": []
+      }
+    },
+    {
+      "id": "6abb7e59dcebb0efbc0fda7b",
+      "name": "Halloween: Unexpected Help",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567",
+        "56f40101d2720b2a4d8b45d6"
+      ],
+      "objectives": [
+        {
+          "id": "6abb7e59dcebb0efbc0fda7b-0",
+          "type": "visit",
+          "text": "Find and obtain the vaccine at the Lighthouse water treatment plant",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -174.25,
+              "y": 0,
+              "z": -666.38,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -186.25,
+                  -678.38
+                ],
+                [
+                  -186.25,
+                  -654.38
+                ],
+                [
+                  -162.25,
+                  -654.38
+                ],
+                [
+                  -162.25,
+                  -678.38
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6abb7e59dcebb0efbc0fda7b-1",
+          "type": "visit",
+          "text": "Stash the vaccine in room 105 of the two-story dorms on Customs",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Customs, Lighthouse",
+        "items": [
+          {
+            "id": "591382d986f774465a6413a7",
+            "name": "Dorm room 105 key",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6aba7f65443c3da4df01bb3e",
+      "name": "Halloween: Follow-up Inspection",
+      "nameEn": null,
+      "trader": "54cb57776803fa99248b456e",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6aba7f65443c3da4df01bb3e-0",
+          "type": "visit",
+          "text": "Find the body of a scientist in a hazmat suit in The Lab or Factory (Halloween)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6aba7f65443c3da4df01bb3e-1",
+          "type": "plantItem",
+          "text": "Dissect the scientist's body with medical tools",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "619cc01e0a7c3a1a2731940c"
+          ],
+          "itemTotal": 1,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6aba7f65443c3da4df01bb3e-2",
+          "type": "plantItem",
+          "text": "Obtain a blood sample in The Lab or Factory (Halloween)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "6acc4988059559342f0830d8"
+          ],
+          "itemTotal": 1,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6aba7f65443c3da4df01bb3e-3",
+          "type": "plantItem",
+          "text": "Hand over the blood sample",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "6acc4988059559342f0830d8"
+          ],
+          "itemTotal": 1,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Therapist",
+        "mapText": "Factory (Halloween), The Lab (Halloween)",
+        "items": [
+          {
+            "id": "619cc01e0a7c3a1a2731940c",
+            "name": "Medical tools",
+            "count": 1
+          },
+          {
+            "id": "6acc4988059559342f0830d8",
+            "name": "Blood sample",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6aba7df2bb9829de330494c7",
+      "name": "Halloween: The Best Defense",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6aba7df2bb9829de330494c7-0",
+          "type": "visit",
+          "text": "Go to The Lab (Halloween)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "The Lab (Halloween)",
+        "items": []
+      }
+    },
+    {
+      "id": "6aba40a15ef26da1360746b8",
+      "name": "Halloween: Deadly Rumors",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6aba40a15ef26da1360746b8-0",
+          "type": "visit",
+          "text": "Go to Factory (Halloween)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Factory (Halloween)",
+        "items": []
+      }
+    },
+    {
+      "id": "6a885ad91006f9d30a0ed61b",
+      "name": "One Move Ahead",
+      "nameEn": null,
+      "trader": "638f541a29ffd1183d187f57",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6a885ad91006f9d30a0ed61b-0",
+          "type": "visit",
+          "text": "Eliminate 7 PMC operatives on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Lightkeeper",
+        "mapText": "Lighthouse",
+        "items": []
+      }
+    },
+    {
+      "id": "6a76466e752258ce02073d07",
+      "name": "Root and Branch",
+      "nameEn": null,
+      "trader": "5c0647fdd443bc2504c2d371",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6a76466e752258ce02073d07-0",
+          "type": "visit",
+          "text": "Eliminate 15 Rogues on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Jaeger",
+        "mapText": "Lighthouse",
+        "items": []
+      }
+    },
+    {
+      "id": "6a764462e432ba0a190a7fe9",
+      "name": "Ease the Move",
+      "nameEn": null,
+      "trader": "5935c25fb3acc3127c3d8cd9",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6a764462e432ba0a190a7fe9-0",
+          "type": "plantItem",
+          "text": "Find the first Rogue supply stash in the abandoned village on Lighthouse and mark it with an MS2000 marker",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5991b51486f77447b112d44f"
+          ],
+          "itemTotal": 3,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -158.27,
+              "y": 0,
+              "z": -379.53,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -170.27,
+                  -391.53
+                ],
+                [
+                  -170.27,
+                  -367.53
+                ],
+                [
+                  -146.27,
+                  -367.53
+                ],
+                [
+                  -146.27,
+                  -391.53
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a764462e432ba0a190a7fe9-1",
+          "type": "plantItem",
+          "text": "Find the second Rogue supply stash in the abandoned village on Lighthouse and mark it with an MS2000 marker",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5991b51486f77447b112d44f"
+          ],
+          "itemTotal": 3,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -438.04,
+              "y": 0,
+              "z": -320.33,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -450.04,
+                  -332.33
+                ],
+                [
+                  -450.04,
+                  -308.33
+                ],
+                [
+                  -426.04,
+                  -308.33
+                ],
+                [
+                  -426.04,
+                  -332.33
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a764462e432ba0a190a7fe9-2",
+          "type": "plantItem",
+          "text": "Find the Rogue supply stash in the seaside cave on Lighthouse and mark it with an MS2000 marker",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5991b51486f77447b112d44f"
+          ],
+          "itemTotal": 3,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 185.81,
+              "y": 0,
+              "z": -493.6,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  173.81,
+                  -505.6
+                ],
+                [
+                  173.81,
+                  -481.6
+                ],
+                [
+                  197.81,
+                  -481.6
+                ],
+                [
+                  197.81,
+                  -505.6
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Peacekeeper",
+        "mapText": "Lighthouse",
+        "items": [
+          {
+            "id": "5991b51486f77447b112d44f",
+            "name": "MS2000 Marker",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a764367850f975dc00bc5bd",
+      "name": "Callsign \"Malachite\"",
+      "nameEn": null,
+      "trader": "54cb50c76803fa8b248b4571",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6a764367850f975dc00bc5bd-0",
+          "type": "visit",
+          "text": "Find and obtain the file of a specific BEAR operative on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -377.01,
+              "y": 0,
+              "z": -650.31,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -389.01,
+                  -662.31
+                ],
+                [
+                  -389.01,
+                  -638.31
+                ],
+                [
+                  -365.01,
+                  -638.31
+                ],
+                [
+                  -365.01,
+                  -662.31
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a764367850f975dc00bc5bd-1",
+          "type": "visit",
+          "text": "Hand over the found intel",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6a764367850f975dc00bc5bd-2",
+          "type": "visit",
+          "text": "Read S.I. Tretyakov's personal file",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Prapor",
+        "mapText": "Lighthouse",
+        "items": []
+      }
+    },
+    {
+      "id": "6a76422ae432ba0a190a7fe4",
+      "name": "Cutting the Tail",
+      "nameEn": null,
+      "trader": "54cb50c76803fa8b248b4571",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6a76422ae432ba0a190a7fe4-0",
+          "type": "visit",
+          "text": "Eliminate 5 of Glukhar's guards on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6a76422ae432ba0a190a7fe4-1",
+          "type": "visit",
+          "text": "Locate and eliminate Glukhar on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Prapor",
+        "mapText": "Lighthouse",
+        "items": []
+      }
+    },
+    {
+      "id": "6a763f35ce9a947b4d0918b6",
+      "name": "Scope the Clearing",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6a763f35ce9a947b4d0918b6-0",
+          "type": "plantItem",
+          "text": "Install the first Wi-Fi camera at the train station platform held by the smugglers on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "itemTotal": 3,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 11.54,
+              "y": 0,
+              "z": -921.91,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -0.46,
+                  -933.91
+                ],
+                [
+                  -0.46,
+                  -909.91
+                ],
+                [
+                  23.54,
+                  -909.91
+                ],
+                [
+                  23.54,
+                  -933.91
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a763f35ce9a947b4d0918b6-1",
+          "type": "plantItem",
+          "text": "Install the second Wi-Fi camera at the train station platform held by the smugglers on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "itemTotal": 3,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 10.06,
+              "y": 0,
+              "z": -876.03,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -1.94,
+                  -888.03
+                ],
+                [
+                  -1.94,
+                  -864.03
+                ],
+                [
+                  22.06,
+                  -864.03
+                ],
+                [
+                  22.06,
+                  -888.03
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a763f35ce9a947b4d0918b6-2",
+          "type": "plantItem",
+          "text": "Install the third Wi-Fi camera at the Woods transit on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "itemTotal": 3,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 112.18,
+              "y": 0,
+              "z": -989.81,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  100.18,
+                  -1001.81
+                ],
+                [
+                  100.18,
+                  -977.81
+                ],
+                [
+                  124.18,
+                  -977.81
+                ],
+                [
+                  124.18,
+                  -1001.81
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Lighthouse",
+        "items": [
+          {
+            "id": "5b4391a586f7745321235ab2",
+            "name": "WI-FI Camera",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a763df2161e4b45b1015663",
+      "name": "A Familiar Face...",
+      "nameEn": null,
+      "trader": "58330581ace78e27b8b10cee",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6a763df2161e4b45b1015663-0",
+          "type": "visit",
+          "text": "Extract from Lighthouse via the Armored Train while wearing a Kirasa-N or NFM THOR CRV body armor",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 6.39,
+              "y": 0,
+              "z": -909.16,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -5.61,
+                  -921.16
+                ],
+                [
+                  -5.61,
+                  -897.16
+                ],
+                [
+                  18.39,
+                  -897.16
+                ],
+                [
+                  18.39,
+                  -921.16
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Skier",
+        "mapText": "Lighthouse",
+        "items": [
+          {
+            "id": "5b44d22286f774172b0c9de8",
+            "name": "BNTI Kirasa-N body armor",
+            "count": 1
+          },
+          {
+            "id": "609e8540d5c319764c2bc2e9",
+            "name": "NFM THOR Concealable Reinforced Vest body armor",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a763c7bd31fb1191903fc15",
+      "name": "Full Support",
+      "nameEn": null,
+      "trader": "54cb50c76803fa8b248b4571",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6a763c7bd31fb1191903fc15-0",
+          "type": "visit",
+          "text": "Eliminate 15 hostiles of any kind on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6a763c7bd31fb1191903fc15-1",
+          "type": "visit",
+          "text": "Fire a red flare at the abandoned lakeside cabin in the Lighthouse hills",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -380.84,
+              "y": 0,
+              "z": -653.98,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -392.84,
+                  -665.98
+                ],
+                [
+                  -392.84,
+                  -641.98
+                ],
+                [
+                  -368.84,
+                  -641.98
+                ],
+                [
+                  -368.84,
+                  -665.98
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a763c7bd31fb1191903fc15-2",
+          "type": "visit",
+          "text": "Transit from Lighthouse to Reserve",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -298.96,
+              "y": 0,
+              "z": -811.76,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -310.96,
+                  -823.76
+                ],
+                [
+                  -310.96,
+                  -799.76
+                ],
+                [
+                  -286.96,
+                  -799.76
+                ],
+                [
+                  -286.96,
+                  -823.76
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Prapor",
+        "mapText": "Lighthouse",
+        "items": [
+          {
+            "id": "62178c4d4ecf221597654e3d",
+            "name": "RSP-30 reactive signal cartridge (Red)",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a763a2fce9a947b4d0918a6",
+      "name": "Number Unavailable",
+      "nameEn": null,
+      "trader": "54cb50c76803fa8b248b4571",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6a763a2fce9a947b4d0918a6-0",
+          "type": "plantItem",
+          "text": "Stash 3 electronic components in Prapor's men's new camp on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "6389c70ca33d8c4cdf4932c6"
+          ],
+          "itemTotal": 3,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -55.75,
+              "y": 0,
+              "z": 524.45,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -67.75,
+                  512.45
+                ],
+                [
+                  -67.75,
+                  536.45
+                ],
+                [
+                  -43.75,
+                  536.45
+                ],
+                [
+                  -43.75,
+                  512.45
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a763a2fce9a947b4d0918a6-1",
+          "type": "plantItem",
+          "text": "Stash 1 military cable in Prapor's men's new camp on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5d0375ff86f774186372f685"
+          ],
+          "itemTotal": 1,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6a763a2fce9a947b4d0918a6-2",
+          "type": "plantItem",
+          "text": "Stash 3 capacitors in Prapor's men's new camp on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5c06782b86f77426df5407d2"
+          ],
+          "itemTotal": 3,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Prapor",
+        "mapText": "Lighthouse",
+        "items": [
+          {
+            "id": "6389c70ca33d8c4cdf4932c6",
+            "name": "Electronic components",
+            "count": 3
+          },
+          {
+            "id": "5d0375ff86f774186372f685",
+            "name": "Military cable",
+            "count": 1
+          },
+          {
+            "id": "5c06782b86f77426df5407d2",
+            "name": "Capacitors",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a7637fed31fb1191903fc07",
+      "name": "Fog of War",
+      "nameEn": null,
+      "trader": "54cb50c76803fa8b248b4571",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6a7637fed31fb1191903fc07-0",
+          "type": "visit",
+          "text": "Scout the Rogue position around the BRDM north of the Lighthouse water treatment plant",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -66.69,
+              "y": 0,
+              "z": -718.71,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -78.69,
+                  -730.71
+                ],
+                [
+                  -78.69,
+                  -706.71
+                ],
+                [
+                  -54.69,
+                  -706.71
+                ],
+                [
+                  -54.69,
+                  -730.71
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a7637fed31fb1191903fc07-1",
+          "type": "visit",
+          "text": "Scout the Rogue watchtower position in the southwest of the Lighthouse water treatment plant",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 19.32,
+              "y": 0,
+              "z": -456.03,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  7.32,
+                  -468.03
+                ],
+                [
+                  7.32,
+                  -444.03
+                ],
+                [
+                  31.32,
+                  -444.03
+                ],
+                [
+                  31.32,
+                  -468.03
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a7637fed31fb1191903fc07-2",
+          "type": "visit",
+          "text": "Scout the roof of any building at the Lighthouse water treatment plant",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -106.78,
+              "y": 0,
+              "z": -759.1,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -118.78,
+                  -771.1
+                ],
+                [
+                  -118.78,
+                  -747.1
+                ],
+                [
+                  -94.78,
+                  -747.1
+                ],
+                [
+                  -94.78,
+                  -771.1
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Prapor",
+        "mapText": "Lighthouse",
+        "items": []
+      }
+    },
+    {
+      "id": "67e993b1ac26bf29380a320b",
+      "name": "Gift from Above (PVP)",
+      "nameEn": null,
+      "trader": "638f541a29ffd1183d187f57",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "56f40101d2720b2a4d8b45d6"
+      ],
+      "objectives": [
+        {
+          "id": "67e993b1ac26bf29380a320b-0",
+          "type": "plantItem",
+          "text": "Locate and obtain the compromising information on Ref",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "664fce7a90294949fe2d81cb"
+          ],
+          "itemTotal": 1,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "67e993b1ac26bf29380a320b-1",
+          "type": "visit",
+          "text": "Hand over the found information",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Lightkeeper",
+        "mapText": "Customs, Lighthouse",
+        "items": [
+          {
+            "id": "664d4b0103ef2c61246afb56",
+            "name": "Dorm overseer key",
+            "count": 1
+          },
+          {
+            "id": "664fce7a90294949fe2d81cb",
+            "name": "The Ref's Dirt",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a764077161e4b45b101566e",
+      "name": "Honest Review",
+      "nameEn": null,
+      "trader": null,
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6a764077161e4b45b101566e-0",
+          "type": "visit",
+          "text": "Check the crossroads near the village on Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -196.76,
+              "y": 0,
+              "z": -235.19,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -208.76,
+                  -247.19
+                ],
+                [
+                  -208.76,
+                  -223.19
+                ],
+                [
+                  -184.76,
+                  -223.19
+                ],
+                [
+                  -184.76,
+                  -247.19
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a764077161e4b45b101566e-1",
+          "type": "visit",
+          "text": "Check the area around the UN checkpoint on the Lighthouse main road",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 14.56,
+              "y": 0,
+              "z": 176.43,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  2.56,
+                  164.43
+                ],
+                [
+                  2.56,
+                  188.43
+                ],
+                [
+                  26.56,
+                  188.43
+                ],
+                [
+                  26.56,
+                  164.43
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a764077161e4b45b101566e-2",
+          "type": "visit",
+          "text": "Check the parking area between the two main buildings of the Lighthouse water treatment plant",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -163.08,
+              "y": 0,
+              "z": -776.17,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -175.08,
+                  -788.17
+                ],
+                [
+                  -175.08,
+                  -764.17
+                ],
+                [
+                  -151.08,
+                  -764.17
+                ],
+                [
+                  -151.08,
+                  -788.17
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a764077161e4b45b101566e-3",
+          "type": "visit",
+          "text": "Share your thoughts with the BTR Driver",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "BTR Driver",
+        "mapText": "Lighthouse",
+        "items": []
+      }
+    },
+    {
+      "id": "6a76457a80a94c0cbf0b07ae",
+      "name": "I Am the BTR",
+      "nameEn": null,
+      "trader": null,
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6a76457a80a94c0cbf0b07ae-0",
+          "type": "visit",
+          "text": "Eliminate 15 Scavs on Lighthouse with any 7.62x54R weapon",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6a76457a80a94c0cbf0b07ae-1",
+          "type": "visit",
+          "text": "Report back to the BTR Driver",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "BTR Driver",
+        "mapText": "Lighthouse",
+        "items": []
+      }
+    },
+    {
+      "id": "5d25e44f86f77443e625e385",
+      "name": "The Huntsman Path - Evaporation Order",
+      "nameEn": null,
+      "trader": "5c0647fdd443bc2504c2d371",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "5d25e44f86f77443e625e385-0",
+          "type": "visit",
+          "text": "Hand over 2 found in raid helmets of Glukhar's guards",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Jaeger",
+        "mapText": "Lighthouse, Reserve",
+        "items": [
+          {
+            "id": "5c06c6a80db834001b735491",
+            "name": "Any: helmet of Glukhar's guards",
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a8b8266f47489e5720a63b7",
+      "name": "Ticket to Ride!",
+      "nameEn": null,
+      "trader": "5ac3b934156ae10c4430e83c",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6a8b8266f47489e5720a63b7-0",
+          "type": "plantItem",
+          "text": "Hand over 1 found in raid pipe wrench",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "619cbfccbedcde2f5b3f7bdd"
+          ],
+          "itemTotal": 1,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6a8b8266f47489e5720a63b7-1",
+          "type": "plantItem",
+          "text": "Hand over 1 found in raid ratchet wrench",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "60391afc25aff57af81f7085"
+          ],
+          "itemTotal": 1,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6a8b8266f47489e5720a63b7-2",
+          "type": "plantItem",
+          "text": "Hand over 1 found in raid electric drill",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "59e35de086f7741778269d84"
+          ],
+          "itemTotal": 1,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Ragman",
+        "mapText": "Any map",
+        "items": [
+          {
+            "id": "619cbfccbedcde2f5b3f7bdd",
+            "name": "Pipe grip wrench",
+            "count": 1
+          },
+          {
+            "id": "60391afc25aff57af81f7085",
+            "name": "Ratchet wrench",
+            "count": 1
+          },
+          {
+            "id": "59e35de086f7741778269d84",
+            "name": "Electric drill",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "5d25e29d86f7740a22516326",
+      "name": "The Survivalist Path - Eagle-Owl",
+      "nameEn": null,
+      "trader": "5c0647fdd443bc2504c2d371",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "5d25e29d86f7740a22516326-0",
+          "type": "visit",
+          "text": "Eliminate 6 Scavs between 21:00 and 04:00 without using night vision or thermal sights (excluding Factory)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Jaeger",
+        "mapText": "Ground Zero, Customs, Woods, Lighthouse, Shoreline, Interchange, Reserve, Streets of Tarkov, The Lab",
+        "items": []
+      }
+    },
+    {
+      "id": "6a880acc9216d0f5aa078305",
+      "name": "Following the Light - Cautious Trust",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5b0fc42d86f7744a585f9105"
+      ],
+      "objectives": [
+        {
+          "id": "6a880acc9216d0f5aa078305-0",
+          "type": "plantItem",
+          "text": "Stash the hard drive with fake data in the server room near the weapon testing area in The Lab (in one raid)",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "6a8993cab2713c27d90e9bb7"
+          ],
+          "itemTotal": 1,
+          "zones": [
+            {
+              "map": "5b0fc42d86f7744a585f9105",
+              "x": -183.86,
+              "y": 0,
+              "z": -326.04,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -195.86,
+                  -338.04
+                ],
+                [
+                  -195.86,
+                  -314.04
+                ],
+                [
+                  -171.86,
+                  -314.04
+                ],
+                [
+                  -171.86,
+                  -338.04
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a880acc9216d0f5aa078305-1",
+          "type": "visit",
+          "text": "Leave The Lab through the Ventilation Shaft extract (in one raid)",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "The Lab",
+        "items": [
+          {
+            "id": "5c94bbff86f7747ee735c08f",
+            "name": "TerraGroup Labs access keycard",
+            "count": 1
+          },
+          {
+            "id": "6a8993cab2713c27d90e9bb7",
+            "name": "Hard drive with fake data",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a880f5d9438980c42076efe",
+      "name": "Following the Light - False Call",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "56f40101d2720b2a4d8b45d6"
+      ],
+      "objectives": [
+        {
+          "id": "6a880f5d9438980c42076efe-0",
+          "type": "plantItem",
+          "text": "Hide a Wi-Fi camera at the AC unit of the convenience store near the Customs bridge (in one raid)",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "itemTotal": 1,
+          "zones": [
+            {
+              "map": "56f40101d2720b2a4d8b45d6",
+              "x": 55.41,
+              "y": 0,
+              "z": 150.21,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  43.41,
+                  138.21
+                ],
+                [
+                  43.41,
+                  162.21
+                ],
+                [
+                  67.41,
+                  162.21
+                ],
+                [
+                  67.41,
+                  138.21
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a880f5d9438980c42076efe-1",
+          "type": "visit",
+          "text": "Fire a yellow flare at the Customs transit to Shoreline (in one raid)",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Customs",
+        "items": [
+          {
+            "id": "5b4391a586f7745321235ab2",
+            "name": "WI-FI Camera",
+            "count": 1
+          },
+          {
+            "id": "624c0b3340357b5f566e8766",
+            "name": "RSP-30 reactive signal cartridge (Yellow)",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a8814d20d25ca7b2908e13e",
+      "name": "Following the Light - Clipped Wings",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e3c2d2720bac5b8b4567",
+        "56f40101d2720b2a4d8b45d6",
+        "5704e554d2720bac5b8b456e"
+      ],
+      "objectives": [
+        {
+          "id": "6a8814d20d25ca7b2908e13e-0",
+          "type": "plantItem",
+          "text": "Install a signal jammer at the hilltop weather station on Woods (in one raid)",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e3c2d2720bac5b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5ac78a9b86f7741cca0bbd8d"
+          ],
+          "itemTotal": 4,
+          "zones": [
+            {
+              "map": "5704e3c2d2720bac5b8b4567",
+              "x": -248.88,
+              "y": 0,
+              "z": -297.37,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -260.88,
+                  -309.37
+                ],
+                [
+                  -260.88,
+                  -285.37
+                ],
+                [
+                  -236.88,
+                  -285.37
+                ],
+                [
+                  -236.88,
+                  -309.37
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a8814d20d25ca7b2908e13e-1",
+          "type": "plantItem",
+          "text": "Install a signal jammer in the guard room at the Woods sawmill (in one raid)",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e3c2d2720bac5b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5ac78a9b86f7741cca0bbd8d"
+          ],
+          "itemTotal": 4,
+          "zones": [
+            {
+              "map": "5704e3c2d2720bac5b8b4567",
+              "x": -9.04,
+              "y": 0,
+              "z": 86.42,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -21.04,
+                  74.42
+                ],
+                [
+                  -21.04,
+                  98.42
+                ],
+                [
+                  2.96,
+                  98.42
+                ],
+                [
+                  2.96,
+                  74.42
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a8814d20d25ca7b2908e13e-2",
+          "type": "visit",
+          "text": "Transit from Woods to Customs (in one raid)",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e3c2d2720bac5b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6a8814d20d25ca7b2908e13e-3",
+          "type": "plantItem",
+          "text": "Install a signal jammer on the second floor of the construction site by the Customs main road (in one raid)",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5ac78a9b86f7741cca0bbd8d"
+          ],
+          "itemTotal": 4,
+          "zones": [
+            {
+              "map": "56f40101d2720b2a4d8b45d6",
+              "x": 220.67,
+              "y": 4.6,
+              "z": -19.91,
+              "top": 6.5,
+              "bottom": 2.7,
+              "outline": [
+                [
+                  208.67,
+                  -31.91
+                ],
+                [
+                  208.67,
+                  -7.91
+                ],
+                [
+                  232.67,
+                  -7.91
+                ],
+                [
+                  232.67,
+                  -31.91
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a8814d20d25ca7b2908e13e-4",
+          "type": "visit",
+          "text": "Transit from Customs to Shoreline (in one raid)",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6a8814d20d25ca7b2908e13e-5",
+          "type": "plantItem",
+          "text": "Install a signal jammer in the archive room on the second floor of the Shoreline Health Resort admin building (in one raid)",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e554d2720bac5b8b456e"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5ac78a9b86f7741cca0bbd8d"
+          ],
+          "itemTotal": 4,
+          "zones": [
+            {
+              "map": "5704e554d2720bac5b8b456e",
+              "x": -240.3,
+              "y": 501,
+              "z": -148.96,
+              "top": 1000,
+              "bottom": 2,
+              "outline": [
+                [
+                  -252.3,
+                  -160.96
+                ],
+                [
+                  -252.3,
+                  -136.96
+                ],
+                [
+                  -228.3,
+                  -136.96
+                ],
+                [
+                  -228.3,
+                  -160.96
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Customs, Woods, Shoreline",
+        "items": [
+          {
+            "id": "5ac78a9b86f7741cca0bbd8d",
+            "name": "Signal Jammer",
+            "count": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a88270efbd24b6243010e6d",
+      "name": "Following the Light - Who Called?",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6a88270efbd24b6243010e6d-0",
+          "type": "visit",
+          "text": "Return to the hideout",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Any map",
+        "items": []
+      }
+    },
+    {
+      "id": "6a884d69d35a46046d0e808a",
+      "name": "Following the Light - The Bird Falls",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6a884d69d35a46046d0e808a-0",
+          "type": "visit",
+          "text": "Return to the hideout",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Any map",
+        "items": []
+      }
+    },
+    {
+      "id": "6a881bcf20dba6e9d70597a3",
+      "name": "Following the Light - Utter Defeat",
+      "nameEn": null,
+      "trader": "5935c25fb3acc3127c3d8cd9",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6a881bcf20dba6e9d70597a3-0",
+          "type": "visit",
+          "text": "Hand over evidence that proves who is behind the disruption",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Peacekeeper",
+        "mapText": "Any map",
+        "items": [
+          {
+            "id": "6a89a01424707bdeef0c54d7",
+            "name": "Lightkeeper's amulet",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a8819620d25ca7b2908e14d",
+      "name": "Following the Light - Wolfish Ambitions",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6a8819620d25ca7b2908e14d-0",
+          "type": "plantItem",
+          "text": "Hand over Lightkeeper's amulet to Peacekeeper",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "6a89a01424707bdeef0c54d7"
+          ],
+          "itemTotal": 1,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Any map",
+        "items": [
+          {
+            "id": "6a89a01424707bdeef0c54d7",
+            "name": "Lightkeeper's amulet",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a8820cb1f2b560baf0408a1",
+      "name": "Following the Light - A Time to Cast Away Stones",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "The Lab",
+        "items": []
+      }
+    },
+    {
+      "id": "6a8852bc184783d23e047902",
+      "name": "Following the Light - A Time to Gather Stones",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6a8852bc184783d23e047902-0",
+          "type": "visit",
+          "text": "Hand over 3 found in raid PMC dogtags (level 30 or higher)",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Any map",
+        "items": [
+          {
+            "id": "59f32bb586f774757e1e8442",
+            "name": "Any: dogtag (level 30 or higher)",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "6a88255e8636c03a2d09ba37",
+      "name": "Following the Light - The Dark Side of the Light",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e5fad2720bc05b8b4567",
+        "5714dc692459777137212e12",
+        "56f40101d2720b2a4d8b45d6"
+      ],
+      "objectives": [
+        {
+          "id": "6a88255e8636c03a2d09ba37-0",
+          "type": "visit",
+          "text": "On Reserve, stash the TerraGroup \"Blue Folders\" materials in any room with the mysterious symbol",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e5fad2720bc05b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e5fad2720bc05b8b4567",
+              "x": -171.06,
+              "y": -5003.635,
+              "z": 60.32,
+              "top": -7.270000000000437,
+              "bottom": -10000,
+              "outline": [
+                [
+                  -183.06,
+                  48.32
+                ],
+                [
+                  -183.06,
+                  72.32
+                ],
+                [
+                  -159.06,
+                  72.32
+                ],
+                [
+                  -159.06,
+                  48.32
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a88255e8636c03a2d09ba37-1",
+          "type": "visit",
+          "text": "On Streets of Tarkov, stash the TerraGroup \"Blue Folders\" materials in any room with the mysterious symbol",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5714dc692459777137212e12"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5714dc692459777137212e12",
+              "x": -139.67,
+              "y": 10.5,
+              "z": 272.56,
+              "top": 12,
+              "bottom": 9,
+              "outline": [
+                [
+                  -151.67,
+                  260.56
+                ],
+                [
+                  -151.67,
+                  284.56
+                ],
+                [
+                  -127.67,
+                  284.56
+                ],
+                [
+                  -127.67,
+                  260.56
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6a88255e8636c03a2d09ba37-2",
+          "type": "visit",
+          "text": "On Customs, stash the TerraGroup \"Blue Folders\" materials in dorm room 314 with the mysterious symbol",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "56f40101d2720b2a4d8b45d6"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Customs, Reserve, Streets of Tarkov",
+        "items": [
+          {
+            "id": "5d80c60f86f77440373c4ece",
+            "name": "RB-BK marked key",
+            "count": 1
+          },
+          {
+            "id": "5d80c62a86f7744036212b3f",
+            "name": "RB-VO marked key",
+            "count": 1
+          },
+          {
+            "id": "5ede7a8229445733cb4c18e2",
+            "name": "RB-PKPM marked key",
+            "count": 1
+          },
+          {
+            "id": "63a3a93f8a56922e82001f5d",
+            "name": "Abandoned factory marked key",
+            "count": 1
+          },
+          {
+            "id": "64ccc25f95763a1ae376e447",
+            "name": "Mysterious room marked key",
+            "count": 1
+          },
+          {
+            "id": "5780cf7f2459777de4559322",
+            "name": "Dorm room 314 marked key",
+            "count": 1
+          },
+          {
+            "id": "6389c8c5dbfd5e4b95197e6b",
+            "name": "TerraGroup \"Blue Folders\" materials",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "625d700cc48e6c62a440fab5",
+      "name": "Following the Light - The Encounter",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "625d700cc48e6c62a440fab5-0",
+          "type": "visit",
+          "text": "Obtain the V3 flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -66.87,
+              "y": 0,
+              "z": 155.58,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -78.87,
+                  143.58
+                ],
+                [
+                  -78.87,
+                  167.58
+                ],
+                [
+                  -54.87,
+                  167.58
+                ],
+                [
+                  -54.87,
+                  143.58
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "625d700cc48e6c62a440fab5-1",
+          "type": "visit",
+          "text": "Reflash the radio transmitter with the V3 flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "625d700cc48e6c62a440fab5-2",
+          "type": "visit",
+          "text": "Hand over the flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "625d700cc48e6c62a440fab5-3",
+          "type": "visit",
+          "text": "Transit to Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 360.61,
+              "y": 0,
+              "z": 564.54,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  348.61,
+                  552.54
+                ],
+                [
+                  348.61,
+                  576.54
+                ],
+                [
+                  372.61,
+                  576.54
+                ],
+                [
+                  372.61,
+                  552.54
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Lighthouse",
+        "items": [
+          {
+            "id": "62e910aaf957f2915e0a5e36",
+            "name": "Digital secure DSP radio transmitter",
+            "count": 1
+          },
+          {
+            "id": "6331bb0d1aa9f42b804997a6",
+            "name": "V3 secure flash drive",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "626148251ed3bb5bcc5bd9ed",
+      "name": "Mending Bridges - Winning Hearts [1st wand repair]",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "626148251ed3bb5bcc5bd9ed-0",
+          "type": "plantItem",
+          "text": "Hand over 1,000,000 roubles",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5449016a4bdc2d6f028b456f"
+          ],
+          "itemTotal": 1000000,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Any map",
+        "items": [
+          {
+            "id": "5449016a4bdc2d6f028b456f",
+            "name": "Roubles",
+            "count": 1000000
+          }
+        ]
+      }
+    },
+    {
+      "id": "6261482fa4eb80027c4f2e11",
+      "name": "Mending Bridges - Equipment [1st wand repair]",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6261482fa4eb80027c4f2e11-0",
+          "type": "visit",
+          "text": "Hand over 4 found in raid Dragunov SVDS 7.62x54 sniper rifles",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Any map",
+        "items": [
+          {
+            "id": "5c98be1e86f7741cc96ffd79",
+            "name": "SVDS 7.62x54R sniper rifle",
+            "count": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "6391d90f4ed9512be67647df",
+      "name": "Mending Bridges [1st wand repair]",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6391d90f4ed9512be67647df-0",
+          "type": "visit",
+          "text": "Obtain the V3 flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -66.87,
+              "y": 0,
+              "z": 155.58,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -78.87,
+                  143.58
+                ],
+                [
+                  -78.87,
+                  167.58
+                ],
+                [
+                  -54.87,
+                  167.58
+                ],
+                [
+                  -54.87,
+                  143.58
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6391d90f4ed9512be67647df-1",
+          "type": "visit",
+          "text": "Reflash the radio transmitter with the V3 flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6391d90f4ed9512be67647df-2",
+          "type": "visit",
+          "text": "Hand over the flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6391d90f4ed9512be67647df-3",
+          "type": "visit",
+          "text": "Transit to Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 360.61,
+              "y": 0,
+              "z": 564.54,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  348.61,
+                  552.54
+                ],
+                [
+                  348.61,
+                  576.54
+                ],
+                [
+                  372.61,
+                  576.54
+                ],
+                [
+                  372.61,
+                  552.54
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Lighthouse",
+        "items": [
+          {
+            "id": "62e910aaf957f2915e0a5e36",
+            "name": "Digital secure DSP radio transmitter",
+            "count": 1
+          },
+          {
+            "id": "6331bb0d1aa9f42b804997a6",
+            "name": "V3 secure flash drive",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "626148334149f1149b5b12ca",
+      "name": "Mending Bridges - Security [2nd wand repair]",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "626148334149f1149b5b12ca-0",
+          "type": "plantItem",
+          "text": "Place a Wi-Fi camera at the police car west of the water treatment plant",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "itemTotal": 4,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 85.47,
+              "y": 0,
+              "z": -566.4,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  73.47,
+                  -578.4
+                ],
+                [
+                  73.47,
+                  -554.4
+                ],
+                [
+                  97.47,
+                  -554.4
+                ],
+                [
+                  97.47,
+                  -578.4
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "626148334149f1149b5b12ca-1",
+          "type": "plantItem",
+          "text": "Place a Wi-Fi camera at the yellow bulldozer in the southeast corner of the water treatment plant",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "itemTotal": 4,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -198.11,
+              "y": 0,
+              "z": -433.46,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -210.11,
+                  -445.46
+                ],
+                [
+                  -210.11,
+                  -421.46
+                ],
+                [
+                  -186.11,
+                  -421.46
+                ],
+                [
+                  -186.11,
+                  -445.46
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "626148334149f1149b5b12ca-2",
+          "type": "plantItem",
+          "text": "Place a Wi-Fi camera at the military vehicle near the industrial area north of the water treatment plant",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "itemTotal": 4,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -75.63,
+              "y": 0,
+              "z": -817,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -87.63,
+                  -829
+                ],
+                [
+                  -87.63,
+                  -805
+                ],
+                [
+                  -63.63,
+                  -805
+                ],
+                [
+                  -63.63,
+                  -829
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "626148334149f1149b5b12ca-3",
+          "type": "plantItem",
+          "text": "Place a Wi-Fi camera at the yellow bus on the southern bridge near the water treatment plant",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "itemTotal": 4,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -9.35,
+              "y": 0,
+              "z": -298.86,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -21.35,
+                  -310.86
+                ],
+                [
+                  -21.35,
+                  -286.86
+                ],
+                [
+                  2.65,
+                  -286.86
+                ],
+                [
+                  2.65,
+                  -310.86
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Lighthouse",
+        "items": [
+          {
+            "id": "5b4391a586f7745321235ab2",
+            "name": "WI-FI Camera",
+            "count": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "62614836f7308432be1d44cc",
+      "name": "Mending Bridges - Clean-up [2nd wand repair]",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "62614836f7308432be1d44cc-0",
+          "type": "visit",
+          "text": "Eliminate 25 Raiders on Reserve",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Reserve",
+        "items": []
+      }
+    },
+    {
+      "id": "6391d912f8e5dd32bf4e3ab2",
+      "name": "Mending Bridges [2nd wand repair]",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6391d912f8e5dd32bf4e3ab2-0",
+          "type": "visit",
+          "text": "Obtain the V3 flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -66.87,
+              "y": 0,
+              "z": 155.58,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -78.87,
+                  143.58
+                ],
+                [
+                  -78.87,
+                  167.58
+                ],
+                [
+                  -54.87,
+                  167.58
+                ],
+                [
+                  -54.87,
+                  143.58
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6391d912f8e5dd32bf4e3ab2-1",
+          "type": "visit",
+          "text": "Reflash the radio transmitter with the V3 flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6391d912f8e5dd32bf4e3ab2-2",
+          "type": "visit",
+          "text": "Hand over the flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6391d912f8e5dd32bf4e3ab2-3",
+          "type": "visit",
+          "text": "Transit to Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 360.61,
+              "y": 0,
+              "z": 564.54,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  348.61,
+                  552.54
+                ],
+                [
+                  348.61,
+                  576.54
+                ],
+                [
+                  372.61,
+                  576.54
+                ],
+                [
+                  372.61,
+                  552.54
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Lighthouse",
+        "items": [
+          {
+            "id": "62e910aaf957f2915e0a5e36",
+            "name": "Digital secure DSP radio transmitter",
+            "count": 1
+          },
+          {
+            "id": "6331bb0d1aa9f42b804997a6",
+            "name": "V3 secure flash drive",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6261483dc4874104f230c0cd",
+      "name": "Mending Bridges - Quarantine [3rd wand repair]",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5b0fc42d86f7744a585f9105"
+      ],
+      "objectives": [
+        {
+          "id": "6261483dc4874104f230c0cd-0",
+          "type": "plantItem",
+          "text": "Place a Wi-Fi camera in The Lab's quarantine zone",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5b0fc42d86f7744a585f9105"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "5b4391a586f7745321235ab2"
+          ],
+          "itemTotal": 1,
+          "zones": [
+            {
+              "map": "5b0fc42d86f7744a585f9105",
+              "x": -172.87,
+              "y": 0,
+              "z": -427.95,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -184.87,
+                  -439.95
+                ],
+                [
+                  -184.87,
+                  -415.95
+                ],
+                [
+                  -160.87,
+                  -415.95
+                ],
+                [
+                  -160.87,
+                  -439.95
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "The Lab",
+        "items": [
+          {
+            "id": "5c94bbff86f7747ee735c08f",
+            "name": "TerraGroup Labs access keycard",
+            "count": 1
+          },
+          {
+            "id": "5c1d0f4986f7744bb01837fa",
+            "name": "TerraGroup Labs keycard (Black)",
+            "count": 1
+          },
+          {
+            "id": "5b4391a586f7745321235ab2",
+            "name": "WI-FI Camera",
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "6261483ac48e6c62a440fab7",
+      "name": "Mending Bridges - Software [3rd wand repair]",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [],
+      "objectives": [
+        {
+          "id": "6261483ac48e6c62a440fab7-0",
+          "type": "plantItem",
+          "text": "Hand over 15 found in raid secure flash drives",
+          "count": 1,
+          "optional": false,
+          "maps": [],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [
+            "590c621186f774138d11ea29"
+          ],
+          "itemTotal": 15,
+          "zones": [],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Any map",
+        "items": [
+          {
+            "id": "590c621186f774138d11ea29",
+            "name": "Secure Flash drive",
+            "count": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "6391d9144b15ca31f76bc323",
+      "name": "Mending Bridges [3rd wand repair]",
+      "nameEn": null,
+      "trader": "5a7c2eca46aef81a7ca2145d",
+      "level": 1,
+      "stage": 0,
+      "kappa": false,
+      "lightkeeper": false,
+      "wiki": null,
+      "requires": [],
+      "maps": [
+        "5704e4dad2720bb55b8b4567"
+      ],
+      "objectives": [
+        {
+          "id": "6391d9144b15ca31f76bc323-0",
+          "type": "visit",
+          "text": "Obtain the V3 flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": -66.87,
+              "y": 0,
+              "z": 155.58,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  -78.87,
+                  143.58
+                ],
+                [
+                  -78.87,
+                  167.58
+                ],
+                [
+                  -54.87,
+                  167.58
+                ],
+                [
+                  -54.87,
+                  143.58
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        },
+        {
+          "id": "6391d9144b15ca31f76bc323-1",
+          "type": "visit",
+          "text": "Reflash the radio transmitter with the V3 flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6391d9144b15ca31f76bc323-2",
+          "type": "visit",
+          "text": "Hand over the flash drive",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [],
+          "spots": []
+        },
+        {
+          "id": "6391d9144b15ca31f76bc323-3",
+          "type": "visit",
+          "text": "Transit to Lighthouse",
+          "count": 1,
+          "optional": false,
+          "maps": [
+            "5704e4dad2720bb55b8b4567"
+          ],
+          "item": null,
+          "requiredKeys": [],
+          "itemIds": [],
+          "itemTotal": 0,
+          "zones": [
+            {
+              "map": "5704e4dad2720bb55b8b4567",
+              "x": 360.61,
+              "y": 0,
+              "z": 564.54,
+              "top": 3,
+              "bottom": -3,
+              "outline": [
+                [
+                  348.61,
+                  552.54
+                ],
+                [
+                  348.61,
+                  576.54
+                ],
+                [
+                  372.61,
+                  576.54
+                ],
+                [
+                  372.61,
+                  552.54
+                ]
+              ]
+            }
+          ],
+          "spots": []
+        }
+      ],
+      "_eftarkov": {
+        "trader": "Mechanic",
+        "mapText": "Lighthouse",
+        "items": [
+          {
+            "id": "62e910aaf957f2915e0a5e36",
+            "name": "Digital secure DSP radio transmitter",
+            "count": 1
+          },
+          {
+            "id": "6331bb0d1aa9f42b804997a6",
+            "name": "V3 secure flash drive",
+            "count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "patches": {
+    "5ac3467986f7741d6224abc2": {
+      "_note": "Two mark objectives need a signal jammer to mark the signal source; upstream objectives[].items is empty, the wiki says \"Signal Jammer × 2\" (reported 2026-11-21 as a missing item requirement)",
+      "objectives": {
+        "6a61fc7472fae1c698d421eb": {
+          "itemIds": [
+            "5ac78a9b86f7741cca0bbd8d"
+          ],
+          "itemTotal": 1
+        },
+        "6a61fc76ed2d982d9dea238d": {
+          "itemIds": [
+            "5ac78a9b86f7741cca0bbd8d"
+          ],
+          "itemTotal": 1
+        }
+      }
+    },
+    "5b4795fb86f7745876267770": {
+      "_note": "Each objective plants 3 golden chains, 6 in total. The fetch script now counts items.length × count; this patch also fixes older dumps",
+      "objectives": {
+        "5b4796c086f7745877352c2c": {
+          "itemTotal": 3
+        },
+        "5b47971086f774587877ad34": {
+          "itemTotal": 3
+        }
+      }
+    }
+  }
+}
