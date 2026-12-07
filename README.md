@@ -12,6 +12,19 @@ It is a single-player web conversion of the open-source desktop app
 - **Progress**: overall and per-trader progress, plus the quests you can take now.
 - **Library**: items, ammo, armor, keys, hideout, crafts, barters and bosses, with flea and trader prices.
 - **Drawings**: pen, route, line, arrow and shapes, saved per map.
+- **Keyboard shortcuts**: press `?` (or the keyboard button in the top bar) for the full list with what each key does.
+  Click a key there to change it.
+
+| Key | Does | Key | Does |
+| --- | --- | --- | --- |
+| `Q` | Quest panel | `M` / `Shift+M` | Next / previous map |
+| `Ctrl+F` or `/` | Search quests | `]` / `[` | Next / previous floor |
+| `L` | Map legend | `=` / `-` | Zoom in / out |
+| `J` | Quest lines | `C` | Center on your position |
+| `P` | Progress | `V` | Satellite / Vector |
+| `I` | Item library | `R` | Ruler |
+| `,` | Settings | `D` | Drawing tools (`Ctrl+Z` undoes while drawing) |
+| `?` | Keyboard shortcuts | `O` | Load screenshot |
 
 Everything you change is stored in your own browser. Use **Settings → Your data → Export** to back it up or move it to another PC.
 
@@ -50,6 +63,6 @@ The site asks search engines not to index it. Anyone who has the link can still 
 
 - Map data, quests and prices: [tarkov.dev](https://tarkov.dev) and the data sources credited in the original app.
 - Original desktop app: Aqua Map by Watermiao1 / NepPure, MIT licensed (see `LICENSE`).
-- Fonts: IBM Plex, SIL Open Font License (see `fonts/OFL-IBM-Plex.txt`).
+- Fonts: IBM Plex and Barlow Condensed, SIL Open Font License (see `fonts/OFL-IBM-Plex.txt` and `fonts/OFL-Barlow.txt`).
 
 Escape from Tarkov is a trademark of Battlestate Games. This project is not affiliated with Battlestate Games.

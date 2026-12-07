@@ -335,6 +335,7 @@ function createApi() {
     // library (opens as a panel over the map instead of a second window)
     openLibrary: async (opts) => { libraryPanel.open(opts || {}); emit('library:goto', opts || {}, { keepIfUnheard: true }); return true; },
     closeLibrary: () => libraryPanel.close(),
+    onLibraryKey: (fn) => libraryPanel.onFrameKey(fn),
     onLibraryGoto: (cb) => on('library:goto', cb),
     keyInfo: (id, mode) => keyInfo(id, mode, { settings, mode: resolvedGameMode().mode }),
     keyMapIndex: () => keyMapIndex(),

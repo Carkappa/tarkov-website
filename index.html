@@ -20,8 +20,8 @@
     <div class="topbar-center">
       <span id="floor-hint" class="floor-hint hidden"></span>
       <span id="render-mode-switch" class="render-mode hidden">
-        <button type="button" id="rm-sat" title="Satellite: tiled map imagery">Satellite</button>
-        <button type="button" id="rm-svg" title="Vector: drawn map (default)">Vector</button>
+        <button type="button" id="rm-sat" data-shortcut="renderMode" title="Satellite: tiled map imagery">Satellite</button>
+        <button type="button" id="rm-svg" data-shortcut="renderMode" title="Vector: drawn map (default)">Vector</button>
       </span>
       <label>Map
         <select id="map-select"></select>
@@ -31,17 +31,18 @@
       </label>
     </div>
     <nav class="nav-group" aria-label="Panels">
-      <button id="btn-quests" class="toggle active" title="Quest panel: search and check quests; checked quest locations are drawn on the map">Quests</button>
-      <button id="btn-legend" class="toggle active" title="Legend: choose which markers are shown">Legend</button>
-      <button id="btn-progress" title="Your quest progress: how far you are and what you can do next">Progress</button>
-      <button id="btn-library" title="Item library: prices, ammo, keys, hideout, crafts, barters, bosses">Library</button>
+      <button id="btn-quests" data-shortcut="quests" class="toggle active" title="Quest panel: search and check quests; checked quest locations are drawn on the map">Quests</button>
+      <button id="btn-legend" data-shortcut="legend" class="toggle active" title="Legend: choose which markers are shown">Legend</button>
+      <button id="btn-progress" data-shortcut="progress" title="Your quest progress: how far you are and what you can do next">Progress</button>
+      <button id="btn-library" data-shortcut="library" title="Item library: prices, ammo, keys, hideout, crafts, barters, bosses">Library</button>
     </nav>
     <div class="controls">
-      <button id="btn-measure" class="toggle" title="Ruler: click two points on the map to measure (Esc to cancel)"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21Z"/><path d="m7.5 12.5 2 2M10.5 9.5l2 2M13.5 6.5l2 2"/></svg>Ruler</button>
-      <button id="btn-draw" class="toggle" aria-expanded="false" aria-controls="anno-bar" title="Drawing tools: pen, route, shapes, saved per map"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Draw</button>
-      <button id="btn-import" title="Show your position from a game screenshot file (the position is in its file name)"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Load screenshot</button>
+      <button id="btn-measure" data-shortcut="ruler" class="toggle" title="Ruler: click two points on the map to measure. Esc cancels"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21Z"/><path d="m7.5 12.5 2 2M10.5 9.5l2 2M13.5 6.5l2 2"/></svg>Ruler</button>
+      <button id="btn-draw" data-shortcut="draw" class="toggle" aria-expanded="false" aria-controls="anno-bar" title="Drawing tools: pen, route, shapes, saved per map"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Draw</button>
+      <button id="btn-import" data-shortcut="loadScreenshot" title="Show your position from a game screenshot file (the position is in its file name)"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Load screenshot</button>
       <button id="btn-connect" class="primary" title="Connect your game's Screenshots and Logs folders (Chrome / Edge)">Connect game</button>
-      <button id="btn-settings" class="icon-btn" title="Settings (and About)" aria-label="Settings"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" class="ico-fill"/><circle cx="15" cy="12" r="2" class="ico-fill"/><circle cx="8" cy="18" r="2" class="ico-fill"/></svg></button>
+      <button id="btn-shortcuts" data-shortcut="help" class="icon-btn" title="Keyboard shortcuts: see what each key does and change them" aria-label="Keyboard shortcuts"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button>
+      <button id="btn-settings" data-shortcut="settings" class="icon-btn" title="Settings (and About)" aria-label="Settings"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" class="ico-fill"/><circle cx="15" cy="12" r="2" class="ico-fill"/><circle cx="8" cy="18" r="2" class="ico-fill"/></svg></button>
     </div>
     <div id="anno-bar" class="anno-bar hidden">
       <div class="anno-row">
@@ -58,7 +59,7 @@
           <button data-width="4" class="active" title="Medium">Medium</button>
           <button data-width="8" title="Thick">Thick</button>
         </span>
-        <button id="anno-undo" title="Undo the last drawing (Ctrl+Z)">Undo</button>
+        <button id="anno-undo" data-shortcut="undoDrawing" title="Undo the last drawing">Undo</button>
         <button id="anno-clear" title="Delete all drawings on this map">Clear</button>
         <button id="anno-cancel" title="Leave drawing mode (Esc): the map can be dragged again" disabled>Done</button>
       </div>
@@ -85,39 +86,17 @@
 
     <aside id="quest-panel" class="quest-panel">
       <div class="quest-head">
-        <span class="quest-title">Quests</span>
-        <div class="quest-head-actions">
-          <button id="questline-open" title="Quest lines: quests grouped into chains (by prerequisites), with progress you can tick off step by step">Quest lines</button>
-          <button id="quest-reset" title="Uncheck all quests">Clear</button>
-          <button id="quest-close" title="Hide the quest panel">×</button>
-        </div>
+        <h2 class="quest-title">Quests</h2>
+        <button type="button" id="questline-open" data-shortcut="questLines" title="Quest lines: quests grouped into chains, with the next step of each">Quest lines</button>
+        <button type="button" id="quest-close" class="icon-btn" aria-label="Hide the quest panel" title="Hide the quest panel">×</button>
       </div>
       <div class="quest-tools">
-        <input id="quest-q" type="search" placeholder="Search quests / objectives / traders" autocomplete="off" />
-        <div class="quest-chips">
-          <button class="chip active" id="qc-map" title="Only quests with something on the current map">This map</button>
-          <button class="chip active" id="qc-loc" title="Only quests that can be drawn on the map">Has location</button>
-          <button class="chip" id="qc-kill" title="Kill objectives cover large spawn areas and are not drawn by default">Kill zones</button>
-          <button class="chip" id="qc-checked" title="Only quests you checked">Checked</button>
-          <span class="chip-pair">
-            <button class="chip" id="qc-done" title="Show only completed quests (hidden from the list by default)">Completed</button>
-            <button class="chip" id="qc-ignored" title="Show only quests marked skipped / failed (hidden by default; this is where you undo it)">Skipped / failed</button>
-          </span>
-        </div>
-        <div class="quest-selects">
-          <select id="quest-group" title="How to group the quest list. By map: a quest on several maps is listed under each of them">
-            <option value="trader">By trader</option>
-            <option value="map">By map</option>
-            <option value="none">No groups</option>
-          </select>
-          <select id="quest-trader" title="Filter by trader"></select>
-          <select id="quest-level" title="Filter by maximum level">
-            <option value="0">Any level</option>
-            <option value="10">≤ Lv10</option>
-            <option value="20">≤ Lv20</option>
-            <option value="35">≤ Lv35</option>
-            <option value="50">≤ Lv50</option>
-          </select>
+        <input id="quest-q" type="search" placeholder="Search quests, items, maps" aria-label="Search quests" autocomplete="off" />
+        <div class="quest-chips" role="group" aria-label="Show">
+          <button type="button" class="chip" id="qc-map" aria-pressed="false" title="Only quests with a step on the map you are looking at">This map</button>
+          <button type="button" class="chip" id="qc-checked" aria-pressed="false" title="Only quests you track (tracked quests are drawn on the map)">Tracked</button>
+          <button type="button" class="chip" id="qc-key" aria-pressed="false" title="Only quests that need a key">Has a key</button>
+          <button type="button" class="chip" id="qc-done" aria-pressed="false" title="Quests you finished or skipped. They are hidden from the other lists">Done</button>
         </div>
       </div>
       <div id="quest-list" class="quest-list"></div>
@@ -163,6 +142,7 @@
   <dialog id="settings-dialog">
     <form method="dialog" class="settings-form">
       <h2>Settings<span class="settings-top-actions">
+        <button type="button" id="settings-shortcuts">Keyboard shortcuts</button>
         <button type="button" id="settings-about">About</button>
         <button value="close" id="settings-close">Close</button>
       </span></h2>
@@ -237,6 +217,22 @@
           <label class="row">Marker name size <input type="range" id="set-marker-label-scale" min="0.4" max="3" step="0.1" /></label>
         </section>
 
+        <section class="settings-card" id="set-quest-list">
+          <h3>Quest list</h3>
+          <label class="row">Group quests
+            <select id="quest-group" title="How the quest panel groups quests. By map: a quest on several maps is listed under each of them">
+              <option value="trader">By trader</option>
+              <option value="map">By map</option>
+              <option value="none">No groups</option>
+            </select>
+          </label>
+          <label class="row row-check"><input type="checkbox" id="set-quest-kill" /> Draw kill objectives on the map (they cover large spawn areas, so they are off by default)</label>
+          <div class="dir-row">
+            <button type="button" id="quest-reset" class="danger">Clear all quests…</button>
+          </div>
+          <div class="hint">Stops tracking every quest and clears the Done and skipped marks for the current game mode.</div>
+        </section>
+
         <section class="settings-card">
           <h3>Hideout levels</h3>
           <div class="hint">Set the level <b>you have built</b>. Key and item cards then only list hideout needs for levels you <b>haven't built yet</b>. <b>Not built</b> = that level is still listed.</div>
@@ -308,32 +304,26 @@
     </form>
   </dialog>
 
-  <dialog id="questline-dialog">
-    <div class="ql-wrap">
-      <div class="ql-head">
-        <h2>Quest lines</h2>
-        <span id="ql-count" class="ql-count"></span>
-        <input id="ql-q" type="search" placeholder="Search quests (shows their prerequisites and follow-ups)" autocomplete="off" />
-        <div class="ql-views" role="group" aria-label="View">
-          <button type="button" id="ql-view-list" class="ql-seg" title="List: one chain at a time, easiest for ticking off steps (default)">List</button>
-          <button type="button" id="ql-view-graph" class="ql-seg" title="Graph: left to right in prerequisite order; arrows point to quests unlocked next">Graph</button>
-        </div>
-        <div class="ql-filters" role="group" aria-label="Quest line options">
-          <button type="button" id="ql-hidedone" class="ql-chip" title="Hide completed steps (finished chains collapse); turn off to see everything">Hide completed</button>
-          <button type="button" id="ql-single" class="ql-chip" title="Also show single-step quests that have no chain">Single quests</button>
-          <button type="button" id="ql-reset" class="ql-chip" title="Clear every completed and skipped / failed mark">Reset</button>
-        </div>
-        <button type="button" id="ql-close" title="Close">×</button>
+  <dialog id="questline-dialog" aria-labelledby="ql-title">
+    <div class="qn-wrap">
+      <div class="qn-head">
+        <h2 id="ql-title">Quest lines</h2>
+        <span id="ql-count" class="qn-summary"></span>
+        <button type="button" id="ql-close" class="icon-btn" aria-label="Close" title="Close (Esc)">×</button>
       </div>
-      <div id="ql-graph" class="ql-graph hidden">
-        <div class="qg-viewport" id="qg-viewport">
-          <div class="qg-space" id="qg-space">
-            <div class="qg-canvas" id="qg-canvas"></div>
-          </div>
+      <div class="qn-tools">
+        <input id="ql-q" type="search" placeholder="Search quests" autocomplete="off" aria-label="Search quests" />
+        <div class="qn-filter" role="group" aria-label="Show">
+          <button type="button" data-ql-filter="todo" title="Every line you haven't finished">To do</button>
+          <button type="button" data-ql-filter="active" title="Lines you've started or are tracking">In progress</button>
+          <button type="button" data-ql-filter="done" title="Lines you've finished">Finished</button>
         </div>
-        <div class="qg-bar" id="qg-bar"></div>
       </div>
-      <div id="ql-list" class="ql-list"></div>
+      <div id="ql-list" class="qn-list"></div>
+      <div class="qn-foot">
+        <span><b>Track</b> shows a quest on the map. <b>Done</b> moves the line on to its next step.</span>
+        <button type="button" id="ql-reset" class="qn-link" title="Clear every Done and Skipped mark">Reset progress</button>
+      </div>
     </div>
   </dialog>
   <dialog id="progress-dialog" aria-labelledby="pg-title">
@@ -370,7 +360,20 @@
     </div>
   </dialog>
 
-  <div id="story-toast" class="story-toast hidden"></div>
+  <dialog id="shortcuts-dialog" aria-labelledby="sc-title">
+    <div class="sc-wrap">
+      <div class="sc-head">
+        <h2 id="sc-title">Keyboard shortcuts</h2>
+        <button type="button" id="sc-reset-all" title="Put every shortcut back on its default key">Reset all</button>
+        <button type="button" id="sc-close" class="icon-btn" aria-label="Close" title="Close (Esc)" autofocus>×</button>
+      </div>
+      <p id="sc-intro" class="sc-intro"></p>
+      <div id="sc-msg" class="sc-msg" role="status" aria-live="polite"></div>
+      <div id="sc-body" class="sc-body"></div>
+    </div>
+  </dialog>
+
+  <div id="story-toast" class="story-toast hidden" role="status"></div>
 
   <script type="module" src="renderer/map.js"></script>
 </body>

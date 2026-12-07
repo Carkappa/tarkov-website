@@ -53,14 +53,12 @@ export default async function smoke(page, { shot, log }) {
   });
 
   await step('quest card', async () => {
-    await page.evaluate(() => document.querySelector('.quest-row .quest-detail-btn, .quest-row button')?.click());
+    // open the first quest, then its Guide card
+    await page.evaluate(() => document.querySelector('#quest-list .quest-row .qr-name')?.click());
     await page.waitForTimeout(800);
-    const btn = await page.$('#quest-list button');
-    if (!btn) throw new Error('no quest row button');
-    await page.evaluate(() => {
-      const b = [...document.querySelectorAll('#quest-list button')].find((x) => x.textContent.trim() === 'Details');
-      if (b) b.click();
-    });
+    const btn = await page.$('#quest-list .quest-row.open .quest-detail-btn');
+    if (!btn) throw new Error('opening a quest shows no Guide button');
+    await btn.click();
     await page.waitForTimeout(800);
     await shot('quest-card');
   });

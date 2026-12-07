@@ -1,18 +1,19 @@
 'use strict';
 
 import { MapView, MARKER_GROUPS, makeProjection, isNewLocation, rightPinSignature } from './common/map-view.js';
-import { filterTasks, groupTasks, groupTasksByMap, taskLocation, taskSummary, typeLabel, otherMapsWithLocation, questBringList, formatBringKeys, mapBringList, questsFingerprint, checkedCountByMap as questCountsByMap } from './common/quest-filter.js';
+import { filterTasks, groupTasks, groupTasksByMap, taskLocation, typeLabel, typeGroup, questBringList, formatBringKeys, mapBringList, questsFingerprint, checkedCountByMap as questCountsByMap } from './common/quest-filter.js';
 import { LIVE_FIELDS, liveEventFor, readLiveValue, patchFor, setPath, fieldOf } from './common/settings-live.js';
 import { chanceSpotsText } from './common/key-chance.js';
 import { floorLabel } from './common/floor-names.js';
 import { createScaleStore } from './common/map-scale-store.js';
 import { traderOrderIndex } from './common/trader-order.js';
 import { buildQuestLines, lineProgress, inferDoneFromActive, lineMatchesQuery, stepsAfter, nextStepOf, activeShiftOnDone } from './common/quest-lines.js';
-import { buildQuestGraph, graphIdsFor, layoutQuestGraph, edgePath, inferDoneFromGraph, successorClosure, prereqClosure, isolatedIds, NODE_W, NODE_H, TITLE_W } from './common/quest-graph.js';
+import { buildQuestGraph, inferDoneFromGraph, successorClosure, prereqClosure } from './common/quest-graph.js';
 import { burstFireworks, centerOf } from './common/fireworks.js';
 import { QUEST_MODES, normMode, loadProgressByMode, serializeByMode } from './common/quest-progress.js';
 import { storyCascadeTargets, storyPointGroups } from './common/story-progress.js';
 import { computeProgress } from './common/progress-model.js';
+import { initShortcuts, openModal } from './shortcuts.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -203,6 +204,7 @@ async function init() {
   initStories();
   initProgress();
   initAnnos();
+  initKeyboardShortcuts();
 
   // 应用初始配置到视图
   view.setMarkerToggles(state.cfg.markerToggles);
@@ -533,6 +535,8 @@ function openSettings() {
   $('#set-offfloor').value = offFloorOf(c);
   $('#set-auto-floor').checked = c.autoFloor !== false;
   $('#set-task-colors').checked = quest.ui.taskColors === true;
+  $('#set-quest-kill').checked = Boolean(quest.ui.showKill);
+  $('#quest-group').value = quest.ui.groupBy || 'trader';
   $('#set-game-mode').value = ['auto', 'regular', 'pve', 'pvps'].includes(c.gameMode) ? c.gameMode : 'auto';
   renderGameModeNow();
   syncModeButtons();
@@ -1971,18 +1975,113 @@ async function initAnnos() {
     }
   };
 
-  // Ctrl+Z 撤销、回车结束路径（只在标注模式下）
+  // Enter finishes a route (drawing mode only). Undo (Ctrl+Z) is a keyboard shortcut: initKeyboardShortcuts.
   window.addEventListener('keydown', (e) => {
-    if (!anno.active) return;
+    if (!anno.active || e.key !== 'Enter') return;
     const tag = (e.target && e.target.tagName) || '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if ((e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 'z') {
-      e.preventDefault();
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'SELECT') return;
+    view.finishPath();
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Keyboard shortcuts: what each one does. The keys, the "Keyboard shortcuts" window and the
+// key handling are in shortcuts.js / common/shortcut-keys.js. Return false = nothing happened
+// (the key then goes on to the browser as usual).
+// ---------------------------------------------------------------------------
+let shortcuts = null;
+
+function initKeyboardShortcuts() {
+  // A window shortcut (Progress, Library, Settings, this list) closes whatever window is open
+  // first; pressed again it closes its own window.
+  const closeOtherWindows = (keep) => {
+    const m = openModal();
+    if (!m || m === keep) return;
+    if (m.id === 'library-panel') api.closeLibrary();
+    else m.close();
+  };
+  const toggleWindow = (dlg, open) => {
+    if (dlg && dlg.open) { dlg.close(); return; }
+    closeOtherWindows(dlg);
+    open();
+  };
+  const stepSelect = (sel, dir, wrap) => {
+    const opts = [...sel.options].filter((o) => o.value && !o.disabled);
+    if (opts.length < 2) return null;
+    const i = opts.findIndex((o) => o.value === sel.value);
+    let j = i < 0 ? 0 : i + dir;
+    if (wrap) j = (j + opts.length) % opts.length;
+    else j = Math.max(0, Math.min(opts.length - 1, j));
+    return j === i ? null : opts[j].value;
+  };
+  const stepMap = (dir) => {
+    const next = stepSelect($('#map-select'), dir, true);
+    if (next) api.selectMap({ id: next });
+  };
+  const stepFloor = (dir) => {
+    const sel = $('#floor-select');
+    if (!sel || sel.disabled) { storyToast('This map has only one floor'); return; }
+    const next = stepSelect(sel, dir, false);
+    if (!next) return;
+    sel.value = next;
+    pickFloor(next);
+  };
+  const actions = {
+    quests: () => $('#btn-quests').click(),
+    searchQuests: () => {
+      setQuestPanelOpen(true);
+      saveQuestCfg();
+      $('#quest-q').focus();
+      $('#quest-q').select();
+    },
+    legend: () => $('#btn-legend').click(),
+    questLines: () => $('#questline-open').click(),
+    progress: () => toggleWindow($('#progress-dialog'), () => $('#btn-progress').click()),
+    library: () => {
+      const d = $('#library-panel');
+      if (d && d.open) { api.closeLibrary(); return; }
+      closeOtherWindows(null);
+      api.openLibrary({});
+    },
+    settings: () => toggleWindow($('#settings-dialog'), openSettings),
+    help: () => toggleWindow($('#shortcuts-dialog'), () => shortcuts.open()),
+    nextMap: () => stepMap(1),
+    prevMap: () => stepMap(-1),
+    nextFloor: () => stepFloor(1),
+    prevFloor: () => stepFloor(-1),
+    zoomIn: () => { view.wheelZoom(-1); },
+    zoomOut: () => { view.wheelZoom(1); },
+    centerMe: () => {
+      if (!view.player) { storyToast('No position yet: load a screenshot or connect the game'); return; }
+      view.setViewMode({ follow: true });
+    },
+    renderMode: () => {
+      const sw = $('#render-mode-switch');
+      if (!sw || sw.classList.contains('hidden')) { storyToast('This map has no satellite view'); return; }
+      setRenderMode(state.cfg && state.cfg.mapRenderMode === 'tiles' ? 'svg' : 'tiles');
+    },
+    ruler: () => $('#btn-measure').click(),
+    draw: () => $('#btn-draw').click(),
+    undoDrawing: () => {
+      if (!anno.active) return false;   // not drawing: leave Ctrl+Z to the browser
       view.undoAnno();
       renderLegend();
-    } else if (e.key === 'Enter') {
-      view.finishPath();
-    }
+    },
+    loadScreenshot: () => $('#btn-import').click(),
+  };
+  shortcuts = initShortcuts({
+    overrides: state.cfg && state.cfg.shortcuts,
+    save: (overrides) => {
+      if (state.cfg) state.cfg.shortcuts = overrides;
+      api.setConfig({ shortcuts: overrides }).catch(() => {});
+    },
+    run: (id, e) => (actions[id] ? actions[id](e) : false),
+  });
+  if (api.onLibraryKey) api.onLibraryKey(shortcuts.onKey);
+  $('#btn-shortcuts').addEventListener('click', (e) => { e.currentTarget.blur(); shortcuts.open(); });
+  $('#settings-shortcuts').addEventListener('click', () => {
+    $('#settings-dialog').close();
+    shortcuts.open();
   });
 }
 
@@ -2003,7 +2102,7 @@ function scheduleAnnoSave() {
 const QUEST_UI_DEFAULT = {
   // 三个筛选出厂都不选（用户 2026-11-11："软件默认任务过滤应该是一个不选"）：
   // 新装打开就能看到完整任务库，而不是"还没有勾选任何任务"的空列表。
-  open: true, mapOnly: false, locationOnly: false, showKill: false, checkedOnly: false,
+  open: true, mapOnly: false, locationOnly: false, showKill: false, checkedOnly: false, keyOnly: false,
   taskColors: false,      // 同一张图多个已勾选、有地点的任务用不同颜色（默认关）
   logSync: true,          // 日志识别任务：自动同步任务栏/任务线（默认开）
   pendingCutoff: null,   // 转生弹窗里用户点「删除」时要写的切点 {mode, at}
@@ -2441,8 +2540,9 @@ function initQuests() {
   questLine.expanded = new Set(Array.isArray(cfg.lineExpanded) ? cfg.lineExpanded : []);
   questLine.autoHide = cfg.lineAutoHide !== false;
   questLine.showSingle = Boolean(cfg.lineSingle);
-  // 视图：默认列表（一条线一条线地打勾最顺手），连线图当"看前置关系"的备选
-  questLine.view = cfg.lineView === 'graph' ? 'graph' : 'list';
+  // The graph view was removed: the window is always the "next up" list.
+  questLine.view = 'list';
+  questLine.filter = ['todo', 'active', 'done'].includes(cfg.lineFilter) ? cfg.lineFilter : 'todo';
   qlInit();
 
   const panel = $('#quest-panel');
@@ -2546,23 +2646,27 @@ function initQuests() {
     quest.searchTimer = setTimeout(() => refreshQuests({ listOnly: true }), 120);
   });
 
-  // 筛选 chips
-  const chip = (sel, key) => {
-    const btn = $(sel);
-    btn.classList.toggle('active', Boolean(quest.ui[key]));
-    btn.addEventListener('click', () => {
+  // The panel has four filters (This map / Tracked / Has a key / Done). The old trader, level
+  // and "has location" filters are gone, so a value saved by an older version must not keep
+  // filtering the list with no control left to turn it off.
+  quest.ui.trader = '';
+  quest.ui.levelMax = 0;
+  quest.ui.locationOnly = false;
+  // "Done" lists finished and skipped quests together (they used to be two separate filters).
+  quest.ui.showDone = quest.ui.showIgnored = Boolean(quest.ui.showDone || quest.ui.showIgnored);
+  syncQuestChips();
+  for (const [sel, key] of QUEST_CHIPS) {
+    $(sel).addEventListener('click', () => {
       quest.ui[key] = !quest.ui[key];
-      btn.classList.toggle('active', quest.ui[key]);
+      if (key === 'showDone') quest.ui.showIgnored = quest.ui.showDone;
+      syncQuestChips();
       refreshQuests();
       saveQuestCfg();
     });
-  };
-  chip('#qc-map', 'mapOnly');
-  chip('#qc-loc', 'locationOnly');
-  chip('#qc-checked', 'checkedOnly');
-  chip('#qc-done', 'showDone');
-  chip('#qc-ignored', 'showIgnored');
-  chip('#qc-kill', 'showKill');
+  }
+  qrWireList();
+
+  // Settings → Quest list: grouping, kill objectives, clear all
   const groupSel = $('#quest-group');
   groupSel.value = quest.ui.groupBy;
   groupSel.addEventListener('change', () => {
@@ -2571,14 +2675,10 @@ function initQuests() {
     refreshQuests({ listOnly: true });   // grouping only changes the list, not the map
     saveQuestCfg();
   });
-
-  $('#quest-trader').addEventListener('change', (e) => {
-    quest.ui.trader = e.target.value;
-    refreshQuests();
-    saveQuestCfg();
-  });
-  $('#quest-level').addEventListener('change', (e) => {
-    quest.ui.levelMax = Number(e.target.value) || 0;
+  const killBox = $('#set-quest-kill');
+  killBox.checked = Boolean(quest.ui.showKill);
+  killBox.addEventListener('change', () => {
+    quest.ui.showKill = killBox.checked;
     refreshQuests();
     saveQuestCfg();
   });
@@ -2593,7 +2693,7 @@ function initQuests() {
     };
     const total = counts.checked + counts.done + counts.skip + counts.ignored;
     if (!total) return;
-    const detail = `checked ${counts.checked} · completed ${counts.done} · skipped / failed ${counts.skip + counts.ignored}`;
+    const detail = `${counts.checked} tracked · ${counts.done} done · ${counts.skip + counts.ignored} skipped`;
     if (!confirm(`Clear all quests (${detail})?\nThe quest markers disappear from the map too.`)) return;
     quest.checked.clear();
     if (questLine.done) questLine.done.clear();
@@ -2608,16 +2708,7 @@ function initQuests() {
     qlRepaintSoon();
   });
 
-  // 快捷键：Ctrl+F 聚焦搜索框（别和游戏冲突，只在窗口已聚焦时生效）
-  window.addEventListener('keydown', (e) => {
-    const key = String(e.key || '').toLowerCase();
-    if ((e.ctrlKey || e.metaKey) && key === 'f') {
-      e.preventDefault();
-      setQuestPanelOpen(true);
-      $('#quest-q').focus();
-      $('#quest-q').select();
-    }
-  });
+  // Ctrl+F (search quests) is a keyboard shortcut now: see initKeyboardShortcuts.
 
   // 后台预取（不阻塞首屏）
   ensureQuestData().then(() => {
@@ -2673,18 +2764,7 @@ function ensureQuestData() {
     quest.tradersById = new Map((dump.traders || []).map((t) => [
       t.id, t.slug === 'fence' ? { ...t, name: 'Fence' } : t,
     ]));
-    // 商人下拉：只列真的有任务的商人
-    const used = new Map();
-    for (const t of dump.tasks || []) used.set(t.trader, (used.get(t.trader) || 0) + 1);
-    const sel = $('#quest-trader');
-    const opts = [...quest.tradersById.values()]
-      .filter((t) => used.has(t.id))
-      .sort((a, b) => traderOrderIndex(a) - traderOrderIndex(b))
-      .map((t) => `<option value="${t.id}">${t.name} (${used.get(t.id)})</option>`)
-      .join('');
-    sel.innerHTML = `<option value="">All traders</option>${opts}`;
-    sel.value = quest.ui.trader || '';
-    $('#quest-level').value = String(quest.ui.levelMax || 0);
+    quest.taskById = new Map((dump.tasks || []).map((t) => [String(t.id), t]));
     return dump;
   })();
   quest.loading.catch((e) => {
@@ -2751,7 +2831,8 @@ const questLine = {
   autoHide: true,       // 自动隐藏已完成（默认开：做完的环节/整条线都收起来）
   showSingle: false,    // 是否显示"只有一步"的孤立任务线
   query: '',
-  view: 'list',         // 'list' 列表（默认，逐条打勾最顺手）/ 'graph' 连线图
+  view: 'list',         // always 'list' now (the graph view was removed)
+  filter: 'todo',       // Quest lines window: 'todo' (not finished) / 'active' (started) / 'done' (finished)
   focus: null,          // 连线图里选中的任务 id
   zoom: 1,              // 连线图缩放（1 = 100%，用户要求的默认值；不再按视口自动适应）
   scopeAll: false,      // false = 只画任务栏里还在的（+前置/后继）；true = 全部前置关系
@@ -2967,7 +3048,7 @@ function qgHoldFresh(ids) {
   qgFreshTimer = setTimeout(() => {
     questLine.justDone = null;
     const dlg = $('#questline-dialog');
-    if (dlg && dlg.open && questLine.view === 'graph') renderQuestGraph();
+    if (dlg && dlg.open) qlRender();   // a line finished 2 s ago can now leave the "To do" list
   }, 2000);
 }
 
@@ -3085,7 +3166,8 @@ function qlStepEl(step) {
   if (!id) return null;
   const box = $('#ql-list');
   if (!box) return null;
-  return box.querySelector(`.ql-step[data-task="${id}"]`);
+  const sel = CSS.escape(id);
+  return box.querySelector(`.qn-next[data-next="${sel}"]`) || box.querySelector(`.qn-step[data-step="${sel}"]`);
 }
 
 /**
@@ -3184,228 +3266,214 @@ function qlUnmarkDownstream(taskId) {
   return n;
 }
 
+// ---- Quest lines window: a "next up" list grouped by trader ----
+// Each line shows step dots and its next quest with Track / Done, so nothing needs opening.
+// Opening a line lists every step (tick = done, plus Track / Skip on hover).
+
+const qnIds = (t) => (t.ids && t.ids.length ? t.ids : [String(t.id)]).map(String);
+
+function qnStepState(t) {
+  const ids = qnIds(t);
+  return {
+    done: ids.some((id) => questLine.done.has(id)),
+    skipped: ids.some((id) => questLine.ignored.has(id)),
+    tracked: ids.some((id) => quest.checked.has(id)),
+  };
+}
+
+/** "Postman Pat - Part" -> "Postman Pat" (series lines are named after the shared part of their steps). */
+function qnLineName(line) {
+  const n = String(line.name || '').replace(/\s*[-–—:]?\s*Part\s*$/i, '').replace(/\s*[-–—:]\s*$/, '').trim();
+  return n || String(line.name || 'Quest line');
+}
+
+function qnLineInfo(line) {
+  const steps = line.tasks.map((t) => ({ t, ...qnStepState(t) }));
+  const done = steps.filter((s) => s.done).length;
+  const left = steps.filter((s) => !s.done && !s.skipped).length;
+  return {
+    steps,
+    done,
+    total: steps.length,
+    left,
+    finished: steps.length > 0 && left === 0,
+    started: steps.some((s) => s.done || s.tracked || s.skipped),
+    next: nextStepOf(line, questLine.done, questLine.ignored),
+  };
+}
+
+function qnStepHtml(line, s, i, info) {
+  const t = s.t;
+  const id = escapeHtml(t.id);
+  const isNext = info.next === t;
+  const cls = ['qn-step', s.done && 'done', s.skipped && 'skip', isNext && 'next', s.tracked && 'track'].filter(Boolean).join(' ');
+  return `<li class="${cls}" data-step="${id}">
+    <button type="button" class="qn-tick" data-done="${id}" aria-pressed="${s.done}" aria-label="${s.done ? 'Mark not done' : 'Mark done'}" title="${s.done ? 'Mark not done' : 'Mark done'}"></button>
+    <span class="qn-step-n">${line.sequential !== false ? i + 1 : '·'}</span>
+    <button type="button" class="qn-task" data-focus="${id}" title="Show it in the quest panel">${escapeHtml(t.name)}${t.stepHint ? ` <i>${escapeHtml(t.stepHint)}</i>` : ''}</button>
+    ${s.tracked ? '<span class="qn-pill">Tracking</span>' : ''}${s.skipped ? '<span class="qn-pill skip">Skipped</span>' : ''}
+    <span class="qn-step-acts">
+      ${s.done || s.skipped ? '' : `<button type="button" class="qn-mini" data-track="${id}">${s.tracked ? 'Untrack' : 'Track'}</button>`}
+      ${s.done ? '' : `<button type="button" class="qn-mini" data-skip="${id}" title="${s.skipped ? 'Put this step back in the line' : 'Skipped or failed: drop this step and stop tracking it'}">${s.skipped ? 'Unskip' : 'Skip'}</button>`}
+    </span>
+  </li>`;
+}
+
+function qnLineHtml(line, info, open) {
+  const lid = escapeHtml(line.id);
+  const ordered = line.sequential !== false;
+  const dots = info.steps.map((s) => {
+    const cls = s.done ? 'done' : s.skipped ? 'skip' : info.next === s.t ? 'next' : s.tracked ? 'track' : '';
+    return `<i${cls ? ` class="${cls}"` : ''}></i>`;
+  }).join('');
+  let nextRow = '';
+  // An open line lists every step (next one highlighted), so the "Next" row would only repeat it.
+  const showNext = !open && !info.finished;
+  if (showNext && ordered && info.next) {
+    const t = info.next;
+    const id = escapeHtml(t.id);
+    const st = qnStepState(t);
+    nextRow = `<div class="qn-next" data-next="${id}">
+      <span class="qn-next-label">Next</span>
+      <button type="button" class="qn-task" data-focus="${id}" title="Show it in the quest panel">${escapeHtml(t.name)}</button>
+      ${t.level ? `<span class="qn-lv">Lv ${t.level}</span>` : ''}
+      <span class="qn-acts">
+        <button type="button" class="qn-btn qn-track${st.tracked ? ' on' : ''}" data-track="${id}" aria-pressed="${st.tracked}" title="${st.tracked ? 'Stop showing it on the map' : 'Show its objectives on the map and in the quest panel'}">${st.tracked ? 'Tracking' : 'Track'}</button>
+        <button type="button" class="qn-btn qn-done" data-done="${id}" title="Finished it: mark it done and move on to the next step">Done</button>
+      </span>
+    </div>`;
+  } else if (showNext) {
+    nextRow = `<div class="qn-next qn-any"><span class="qn-next-label">Any order</span><span class="qn-left">${info.left} left · open the line to tick them off</span></div>`;
+  }
+  const body = open
+    ? `<ol class="qn-steps">${info.steps.map((s, i) => qnStepHtml(line, s, i, info)).join('')}</ol>
+      <div class="qn-line-foot"><button type="button" class="qn-link" data-line-done="${lid}">${info.finished ? 'Undo the whole line' : 'Mark the whole line done'}</button></div>`
+    : '';
+  const state = info.finished ? ' finished' : info.started ? ' started' : '';
+  return `<div class="qn-line${state}${open ? ' open' : ''}" data-line="${lid}">
+    <button type="button" class="qn-line-head" data-toggle-line="${lid}" aria-expanded="${open}" title="${open ? 'Hide the steps' : 'Show every step'}">
+      <span class="qn-name">${escapeHtml(qnLineName(line))}</span>
+      <span class="qn-dots" aria-hidden="true">${dots}</span>
+      <span class="qn-count">${info.done}/${info.total}</span>
+      <svg class="qn-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    ${nextRow}${body}
+  </div>`;
+}
+
+const QN_EMPTY = {
+  todo: 'Every quest line is finished.',
+  active: 'Nothing in progress yet. Press <b>Track</b> or <b>Done</b> on a line to start it.',
+  done: 'No finished lines yet.',
+};
+
 function renderQuestLines() {
   const box = $('#ql-list');
   if (!box) return;
   const lines = qlEnsureLines();
   const countEl = $('#ql-count');
-  const keepScroll = box.scrollTop;
   if (!lines.length) {
-    box.innerHTML = '<div class="ql-empty">Quest data hasn\'t loaded yet; wait a moment or reload the page.</div>';
+    box.innerHTML = '<div class="qn-empty">Quest data hasn\'t loaded yet; wait a moment or reload the page.</div>';
     if (countEl) countEl.textContent = '';
     return;
   }
-
-  const activeIds = quest.checked;
-  // 列表内容没变就别重建：切到「列表 / 连线图」时以前每次都把 75 条线、500+ 行 DOM
-  // 全部重新生成（实测 19ms），其实只是切显隐。签名带上所有会影响行内容的集合，
-  // 集合内容变了（不只数量）也会重画；「截图添任务」走的是 refreshQuests() 全量路径，
-  // 不经过这里，不受影响。
-  const sig = [
-    questLine.query, questLine.showSingle ? 1 : 0, questLine.autoHide ? 1 : 0,
-    [...questLine.done].sort().join(','), [...activeIds].sort().join(','),
-    [...questLine.expanded].sort().join(','), [...questLine.ignored].sort().join(','),
-  ].join('#');
-  if (questLine.listSig === sig && box.childElementCount) return;
-  questLine.listSig = sig;
-  let shownLines = 0;
-  let doneLines = 0;    // 整条线做完、被自动收起来的
-  let html = '';
+  const query = String(questLine.query || '').trim();
+  const filter = ['todo', 'active', 'done'].includes(questLine.filter) ? questLine.filter : 'todo';
+  const fresh = questLine.justDone;
+  let inProgress = 0;
+  let finished = 0;
+  const groups = [];
   for (const line of lines) {
-    if (!questLine.showSingle && line.tasks.length < 2) continue;
-    if (!lineMatchesQuery(line, questLine.query)) continue;
-    const prog = lineProgress(line, questLine.done);
-    const allDone = prog.total > 0 && prog.done === prog.total;
-    if (allDone && questLine.autoHide) {
-      // 自动隐藏已完成：整条线都做完了就不再占着列表（底部有一行汇总，点一下能看回来）
-      doneLines++;
-      continue;
+    const multi = line.tasks.length > 1;
+    if (!multi && !query) continue;   // single quests only show up when searched for
+    const info = qnLineInfo(line);
+    if (multi) {
+      if (info.finished) finished++;
+      else if (info.started) inProgress++;
     }
-    shownLines++;
-    const pct = prog.total ? Math.round((prog.done / prog.total) * 100) : 0;
-    const expanded = questLine.expanded.has(line.id) || allDone;
-    // 顺序链才标序号：按前缀归堆的组（猎人之路 ×15）彼此没有先后关系，标 1/2/3 会误导
-    const numbered = line.sequential !== false;
-
-    const rows = [];
-    // 这条线"下一个该做"的环节：点完一环之后要自动标出来的就是它（用户要求）。
-    // 归堆组返回 null（彼此没有先后关系，标"下一个"是凭空造顺序）。
-    const nextStep = nextStepOf(line, questLine.done, questLine.ignored);
-    line.tasks.forEach((t, i) => {
-      const ids = t.ids && t.ids.length ? t.ids : [String(t.id)];
-      const done = ids.some((id) => questLine.done.has(id));
-      const active = ids.some((id) => activeIds.has(id));
-      const checked = ids.some((id) => quest.checked.has(id));
-      // 「不想做/失败」：这一环已经放弃了（`qlSetTaskIgnored` 写的那个集合）。
-      // 和 done 完全独立 —— 放弃不等于做完，做完也不等于放弃，两个标记可以同时不存在，
-      // 但不会同时存在（标放弃时会顺手取消勾选，标完成时不动 ignored）。
-      const ignored = ids.some((id) => questLine.ignored.has(id));
-      const isNext = nextStep === t;
-      if (done && questLine.autoHide && !(questLine.justDone && ids.some((id) => questLine.justDone.has(id)))) return;
-      const tags = [
-        isNext ? '<span class="ql-tag next">Next</span>' : '',
-        active ? '<span class="ql-tag now">In progress</span>' : '',
-        done ? '<span class="ql-tag done">Completed</span>' : '',
-        ignored ? '<span class="ql-tag ignored">Skipped / failed</span>' : '',
-        t.level ? `<span class="ql-tag lv">Lv${t.level}</span>` : '',
-      ].filter(Boolean).join('');
-      rows.push(`<div class="ql-step${done ? ' done' : ''}${active ? ' active' : ''}${isNext ? ' next' : ''}${ignored ? ' ignored' : ''}" data-task="${escapeHtml(t.id)}"${isNext ? ' data-next="1"' : ''} title="Click the row to find it in the quest panel">
-        <label class="ql-check" title="Check = add this quest to the quest panel (its locations are drawn on the map). Completing it is the button on the right — a different thing">
-          <input type="checkbox" data-check="${escapeHtml(t.id)}"${checked ? ' checked' : ''} />
-          <span>${numbered ? i + 1 : '·'}</span>
-        </label>
-        <span class="ql-step-body">
-          <span class="ql-step-name" title="${escapeHtml(t.name)}">${escapeHtml(t.name)}${t.stepHint ? `<i class="ql-step-hint">${escapeHtml(t.stepHint)}</i>` : ''}</span>
-          <span class="ql-step-tags">${tags}</span>
-        </span>
-        <span class="ql-step-actions">
-          <button type="button" class="quest-ignore-btn${ignored ? ' on' : ''}" data-toggle-ignore="${escapeHtml(t.id)}" title="${ignored ? 'Undo "skipped / failed": this step returns to the list (it won\'t be re-checked automatically)' : 'Skipped / failed: drop this step, uncheck it and hide it from the quest list (the "Skipped / failed" filter shows it again)'}">${ignored ? 'Undo' : 'Skip / failed'}</button>
-          <button type="button" class="ql-done-btn${done ? ' on' : ''}" data-toggle-done="${escapeHtml(t.id)}" title="${done ? 'Undo "completed" (this step becomes not done)' : 'Mark this step completed'}">${done ? 'Undo' : 'Done'}</button>
-        </span>
-      </div>`);
-    });
-
-    const emptyRow = rows.length
-      ? ''
-      : `<div class="ql-step-empty">${prog.total && prog.done === prog.total
-        ? 'This line is all done (turn off "Hide completed" above to see every step)'
-        : 'Nothing to show in this line yet'}</div>`;
-
-    const pending = line.tasks.length - prog.done;
-    html += `<div class="ql-line${expanded ? '' : ' collapsed'}${allDone ? ' done' : ''}" data-line="${escapeHtml(line.id)}">
-      <div class="ql-line-head"${numbered ? '' : ' title="These quests aren\'t prerequisites of each other, just grouped by name (completion isn\'t inferred from order)"'}>
-        <span class="ql-caret">${expanded ? '▼' : '▶'}</span>
-        <span class="ql-name">${escapeHtml(line.name)}${line.series ? `<span class="ql-x">×${line.tasks.length}</span>` : ''}${numbered ? '' : '<span class="ql-x">group</span>'}</span>
-        <span class="ql-trader">${escapeHtml(line.traderName || 'Other')}</span>
-        <span class="ql-bar"><i style="width:${pct}%"></i></span>
-        <span class="ql-num"><b>${prog.done}</b>/${prog.total}</span>
-        <button type="button" class="ql-done-btn ql-line-done${allDone ? ' on' : ''}" data-toggle-line="${escapeHtml(line.id)}" title="${allDone ? 'Undo "completed" for the whole line' : `Mark the remaining ${pending} steps of this line completed`}">${allDone ? 'Undo' : 'All done'}</button>
-      </div>
-      <div class="ql-steps">${rows.join('')}${emptyRow}</div>
-    </div>`;
+    if (query) {
+      if (!lineMatchesQuery(line, query)) continue;
+    } else {
+      // A line finished a moment ago stays put for 2 s so the click visibly lands.
+      const justFinished = info.finished && fresh && line.tasks.some((t) => qnIds(t).some((id) => fresh.has(id)));
+      const finishedNow = info.finished && !justFinished;
+      if (filter === 'todo' && finishedNow) continue;
+      if (filter === 'active' && (!info.started || finishedNow)) continue;
+      if (filter === 'done' && !info.finished) continue;
+    }
+    const open = Boolean(query) || questLine.expanded.has(line.id);
+    const trader = line.traderName || 'Other';
+    let g = groups[groups.length - 1];
+    if (!g || g.trader !== trader) { g = { trader, items: [] }; groups.push(g); }
+    g.items.push(qnLineHtml(line, info, open));
   }
 
-  // 底部汇总：被自动收起来的线，给一句话说清楚它们去哪了
-  if (doneLines) {
-    html += `<div class="ql-hidden-note"><b>${doneLines}</b> completed lines are hidden.
-      <button type="button" class="ql-chip" id="ql-showdone">Show completed</button></div>`;
-  }
-
-  box.innerHTML = html || '<div class="ql-empty">No matching quest lines: try another search, or turn on "Single quests".</div>';
+  if (countEl) countEl.innerHTML = `<b>${inProgress}</b> in progress · ${finished} finished`;
+  // A search looks through every line, so the To do / In progress / Finished filter is on hold.
+  const tools = document.querySelector('#questline-dialog .qn-tools');
+  if (tools) tools.classList.toggle('searching', Boolean(query));
+  const keepScroll = box.scrollTop;
+  box.innerHTML = groups.length
+    ? groups.map((g) => `<section class="qn-trader"><h3>${escapeHtml(g.trader)} <span>${g.items.length}</span></h3>${g.items.join('')}</section>`).join('')
+    : `<div class="qn-empty">${query ? `No quest lines match "${escapeHtml(query)}".` : QN_EMPTY[filter]}</div>`;
   box.scrollTop = keepScroll;
-  if (countEl) countEl.textContent = `${shownLines} lines · completed ${questLine.done.size}`;
+}
 
-  // 展开/收起：只改 class，不重画（重画会把滚动位置和刚点的动画一起丢掉）
-  for (const head of box.querySelectorAll('.ql-line-head')) {
-    head.addEventListener('click', (e) => {
-      if (e.target.closest('.ql-done-btn')) return;
-      const el = head.closest('.ql-line');
-      const id = el.getAttribute('data-line');
-      const collapsed = el.classList.toggle('collapsed');
-      if (collapsed) questLine.expanded.delete(id);
-      else questLine.expanded.add(id);
-      head.querySelector('.ql-caret').textContent = collapsed ? '▶' : '▼';
+function qlSyncFilterBtns() {
+  const filter = questLine.filter || 'todo';
+  for (const b of document.querySelectorAll('[data-ql-filter]')) {
+    const on = b.dataset.qlFilter === filter;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  }
+}
+
+/** One click handler for the whole list (rows are rebuilt on every render). */
+function qnWireList() {
+  const box = $('#ql-list');
+  if (!box) return;
+  box.addEventListener('click', (e) => {
+    const el = e.target.closest('button');
+    if (!el || !box.contains(el)) return;
+    const d = el.dataset;
+    if (d.toggleLine) {
+      if (questLine.expanded.has(d.toggleLine)) questLine.expanded.delete(d.toggleLine);
+      else questLine.expanded.add(d.toggleLine);
       saveQuestCfg();
-    });
-  }
-  // 勾选框 = 把这个任务加进左边任务栏（quest.checked）；「完成」是右下角那颗按钮，两套状态
-  for (const cb of box.querySelectorAll('input[data-check]')) {
-    cb.addEventListener('change', () => {
-      const id = cb.getAttribute('data-check');
-      if (!qlSetTaskChecked(id, cb.checked)) return;
       qlRender();
-    });
-  }
-  // 每环右下角那颗小的「不想做/失败 / 撤销」（用户要求："任务线'完成'左侧加一个小的'不想做/失败'"）。
-  // 走的是和任务行明细左下角那颗**同一个入口** `qlSetTaskIgnored`：
-  // 顺手取消勾选（地图上不再画它的地点）+ 把这条线后面的环节一起标成放弃（那才是"放弃"的意思）。
-  // 撤销只是把 ignored 摘掉，**不会**把勾选加回来 —— 当初是用户自己勾的，得他自己再勾一次。
-  for (const btn of box.querySelectorAll('.ql-step .quest-ignore-btn')) {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation(); // 别让整行的"定位到任务栏"跟着触发
-      const id = btn.getAttribute('data-toggle-ignore');
-      const want = !qlIsIgnored(id);
-      if (!qlSetTaskIgnored(id, want)) return;
-      // qlSetTaskIgnored 内部只刷了左边任务栏；这边这一环的「不想做/失败」标签/按钮文案也得跟着变
+    } else if (d.focus) {
+      focusQuest(d.focus, { fromLine: true });
+    } else if (d.track) {
+      const hit = qlStepOf(d.track);
+      const ids = hit ? hit.ids : [d.track];
+      const on = !ids.some((id) => quest.checked.has(id));
+      if (on) qlSetTaskChecked(d.track, true);
+      else for (const id of ids) qlSetTaskChecked(id, false);
       qlRender();
-      if (want) flashQuestStat('Marked "skipped / failed" · unchecked and no longer drawn (the "Skipped / failed" filter shows it again)');
-    });
-  }
-  // 每环右侧的「完成 / 撤销」按钮（比勾选框好点，手不用瞄准那个小方块）
-  for (const btn of box.querySelectorAll('.ql-step .ql-done-btn')) {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const id = btn.getAttribute('data-toggle-done');
-      const want = !qlIsDone(id);
-      const at = centerOf(btn); // 重画之前取，不然这颗按钮已经被换掉了
-      // 点「完成」= 这一环过去了，下一环得让人看得见：先把这条线展开。
-      // 收起状态下"标下一个"等于标了个看不见的东西。
-      if (want) {
-        const hit = qlStepOf(id);
-        if (hit && hit.line && !questLine.expanded.has(hit.line.id)) {
-          questLine.expanded.add(hit.line.id);
-          saveQuestCfg();
-        }
-      }
-      // 前置连带在 qlSetTaskDone 里统一做，这里不用再手动调
-      // advance：做完这一环，任务栏勾选自动挪到下一环（用户要求的那一下）
-      if (qlSetTaskDone(id, want, { at, advance: true }) && want) qlRevealNext(id);
-    });
-  }
-  // 点某一环 = 在左边任务栏里定位它（窗口不关，右边留着看进度，左边跳过去看任务详情）。
-  // 勾选框和「完成」按钮自己拦了冒泡/单独处理，这里再兜一层，别让勾进度顺带把列表滚走。
-  for (const step of box.querySelectorAll('.ql-step')) {
-    step.addEventListener('click', (e) => {
-      if (e.target.closest('.ql-check, .ql-done-btn')) return;
-      const id = step.getAttribute('data-task');
-      if (id) focusQuest(id, { fromLine: true });
-    });
-  }
-  // 整条线的「全部完成 / 撤销」：一次改十几环，最后在按钮那儿放一朵大的
-  for (const btn of box.querySelectorAll('.ql-line-done')) {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const line = lines.find((l) => String(l.id) === btn.getAttribute('data-toggle-line'));
+    } else if (d.done) {
+      const want = !qlIsDone(d.done);
+      const at = centerOf(el);   // before the re-render replaces the button
+      if (qlSetTaskDone(d.done, want, { at, advance: true }) && want) qlRevealNext(d.done);
+    } else if (d.skip) {
+      const want = !qlIsIgnored(d.skip);
+      if (!qlSetTaskIgnored(d.skip, want)) return;
+      qlRender();
+      if (want) flashQuestStat('Marked "skipped / failed": no longer tracked or drawn (the "Skipped / failed" filter shows it again)');
+    } else if (d.lineDone) {
+      const line = qlEnsureLines().find((l) => String(l.id) === d.lineDone);
       if (!line) return;
-      // 坐标必须在 qlRender 之前取：重画会把这颗按钮换掉，之后再量就是一堆 0
-      const at = centerOf(btn);
+      const at = centerOf(el);
       const allDone = lineProgress(line, questLine.done).done === line.tasks.length;
       for (const t of line.tasks) qlSetTaskDone(t.id, !allDone, { silent: true });
-      // 整条线做完 = 任务栏里不该再留着它的任何一环（和单环「完成」同一个道理：
-      // 做完的任务还勾着，地图会一直画着它已经做完的地点）。撤销不往回勾。
-      if (!allDone) {
-        for (const t of line.tasks) {
-          for (const id of (t.ids && t.ids.length ? t.ids : [t.id])) setQuestChecked(id, false);
-        }
-      }
+      // A finished line has nothing left to track on the map.
+      if (!allDone) for (const t of line.tasks) for (const id of qnIds(t)) setQuestChecked(id, false);
+      qgHoldFresh(line.tasks.flatMap(qnIds));
       saveQuestCfg();
       refreshQuests();
       qlRender();
       if (!allDone && at) burstFireworks(at.x, at.y, { count: 64, power: 8.4 });
-    });
-  }
-  // 底部汇总里的「看已完成的」
-  const showDone = box.querySelector('#ql-showdone');
-  if (showDone) showDone.addEventListener('click', () => {
-    questLine.autoHide = false;
-    qlSyncHideDoneBtn();
-    saveQuestCfg();
-    qlRender();
+    }
   });
-}
-
-/** 「隐藏已完成」按钮的亮灭：亮 = 正在隐藏（默认开，和以前勾选框的默认值一致）。
- *  标签保持「隐藏已完成」不变，跟旁边那几个 chip 一个套路（亮着 = 这个筛选在生效）。 */
-function qlSyncHideDoneBtn() {
-  const on = questLine.autoHide !== false;
-  const qgBtn = $('#qg-hidedone');
-  if (qgBtn) qgBtn.classList.toggle('active', on);
-  const btn = $('#ql-hidedone');
-  if (!btn) return;
-  btn.classList.toggle('active', on);
-  btn.title = on
-    ? 'Hiding completed steps from the list and the graph. Click to show everything'
-    : 'Showing everything, completed steps too. Click to hide completed ones';
 }
 
 /** 建一次关系图（任务库加载后；失败就当没有，不影响列表模式） */
@@ -3437,843 +3505,61 @@ function qlRepaintSoon() {
 
 function qlRender() {
   if (QUEST_LINE_DETACHED) return; // 剥离态：窗口打不开，也就没有可重绘的东西
-  if (questLine.view === 'list') renderQuestLines();
-  else renderQuestGraph();
+  renderQuestLines();
 }
 
-const QG_MIN_ZOOM = 0.3;
-const QG_MAX_ZOOM = 2;
-
-/** 连线图：边用 SVG 铺在底层，节点是绝对定位的 div（省略号交给 CSS） */
-function renderQuestGraph() {
-  const space = $('#qg-space');
-  const canvas = $('#qg-canvas');
-  const bar = $('#qg-bar');
-  const countEl = $('#ql-count');
-  if (!space || !canvas || !bar) return;
-  // 作废上一版布局：下面任何一个提前 return（空态）都不能让 qgApplyZoom / qgApplyFocus
-  // 拿着过期布局去改 DOM
-  questLine.qg = null;
-  const g = qlEnsureGraph();
-  if (!g) {
-    canvas.innerHTML = '<div class="ql-empty">Quest data hasn\'t loaded yet; wait a moment or reload the page.</div>';
-    return;
-  }
-  // 默认只画"任务栏里还在的任务 + 它们的前置/后继"：全部 257 个有连线的任务一次铺开是个毛线球
-  const seeds = questLine.scopeAll ? [] : [...quest.checked];
-  const picked = graphIdsFor(g, questLine.query, seeds);
-  // 「隐藏已完成」在连线图里也要管用（以前只对列表生效，勾选框怎么点图都不变，看着像坏了）。
-  // 摘掉已完成的节点，剩下的节点和它们之间的箭头重新布局。
-  const hideDone = questLine.autoHide !== false;
-  const freshDone = questLine.justDone;
-  const ids = hideDone
-    ? new Set([...picked.ids].filter((id) => !questLine.done.has(id) || (freshDone && freshDone.has(id))))
-    : picked.ids;
-  const hit = picked.focus;
-  // 用户 2026-11-13："逐光而行这种，是aaa-xxx，没勾选看全部，也没选中还是会出现" ——
-  // 没勾任务、没搜索、也没点「看全部」时，不该把 257 个有连线的任务全铺出来（那本来是个毛线球）。
-  // 空态里保留工具条并写明「看全部」在哪，否则用户会以为连线图坏了。
-  if (!questLine.scopeAll && !questLine.query && quest.checked.size === 0) {
-    canvas.innerHTML = '<div class="ql-empty">No quests checked in the quest panel yet.<br />'
-      + 'Check a quest and its prerequisites are drawn here, or click "Show all" below to browse every linked quest.</div>';
-    space.style.width = '';
-    space.style.height = '';
-    // 上一版布局可能把 canvas 写成 0px 宽（空图 width=0），不清掉的话提示文字会一字一排
-    canvas.style.width = '100%';
-    canvas.style.height = '';
-    canvas.style.transform = '';
-    questLine.qg = { L: { nodes: [], edges: [], width: 0, height: 0, cols: 0 }, ids: new Set(), hit: new Set(), iso: new Set(), z: 1 };
-    qgRenderBar();
-    if (countEl) countEl.textContent = '0 quests';
-    return;
-  }
-  if (picked.ids.size && !ids.size) {
-    // 全被隐藏了：说清楚是被「隐藏已完成」收走的，别让人以为任务库空了
-    canvas.innerHTML = '<div class="ql-empty">These quests are all marked completed, so "Hide completed" hides them.<br />'
-      + 'Turn off "Hide completed" at the top to see them again.</div>';
-    space.style.width = '';
-    space.style.height = '';
-    canvas.style.width = '100%';
-    canvas.style.height = '';
-    canvas.style.transform = '';
-    bar.innerHTML = '';
-    if (countEl) countEl.textContent = '';
-    return;
-  }
-  // 「单步任务」：图上一条边都没有的孤立任务（没前置也没后继）。用户报过
-  // "单步任务，在连线图下不起效果" —— 这颗开关以前只接了列表视图，连线图里点了完全没反应。
-  // 2026-11-12 起连线图里**总是**画（排在主图下方），这颗开关只在列表视图用；
-  // 搜索时**不补**：搜索是精确定位，把 246 个散点挤进来只会把搜索结果推远。
-  // 另外：属于**多环节任务线**的孤立节点不进单步区（用户："为什么猎人之路 - 流浪汉没有任务线？"），
-  // 「猎人之路 - 流浪汉」在数据里没有 requires，图上是孤立点，但它明明是「猎人之路」这条 16 环线的一环。
-  const lineMember = new Set();
-  const lineIdOf = new Map();          // 任务 -> 所属线 id（判断"这条线在不在图上"）
-  for (const ln of qlEnsureLines()) {
-    const steps = ln.tasks || [];
-    if (steps.length < 2) continue;      // 只有一环的"线"不算，那种就是单步任务
-    for (const t of steps) {
-      for (const id of (t.ids && t.ids.length ? t.ids : [t.id]).map(String)) {
-        lineMember.add(id);
-        if (!lineIdOf.has(id)) lineIdOf.set(id, ln.id);
-      }
-    }
-  }
-  const isoAll = isolatedIds(g, new Set(g.byId.keys()));
-  const isoExtra = questLine.query ? new Set()
-    : new Set([...isoAll]
-      .filter((id) => !lineMember.has(id))
-      .filter((id) => (questLine.showSingle || questLine.scopeAll || quest.checked.has(id))
-        && !(hideDone && questLine.done.has(id))));
-  // 那些"在线上但图上孤立"的节点要留在主图里，不能漏画 —— 但**只限这条线本身已经在图上**。
-  // 用户 2026-11-13："逐光而行这种，是aaa-xxx，没勾选看全部，也没选中还是会出现"：
-  // 以前只要节点属于某条线就无条件塞进来，于是整条线一条边都没有的系列（苏共之辉 / 新起点 /
-  // 神秘货物 / 挖矿…）也一直挂在默认视图里，明明没勾、没搜、也没选中。
-  const lineOnCanvas = new Set();
-  for (const ln of qlEnsureLines()) {
-    for (const t of ln.tasks || []) {
-      const idsOfStep = (t.ids && t.ids.length ? t.ids : [t.id]).map(String);
-      if (idsOfStep.some((id) => ids.has(id))) { lineOnCanvas.add(ln.id); break; }
-    }
-  }
-  const lineOnly = questLine.query ? new Set()
-    : new Set([...isoAll].filter((id) => lineMember.has(id) && lineOnCanvas.has(lineIdOf.get(id))));
-  const qlines = qlEnsureLines();
-  const drawIds = new Set([...ids, ...isoExtra, ...lineOnly]);
-  // 同一任务在 dump 里可能有多份记录（「纺织业 - 1」有两条 id，各自带一条 -2），
-  // 图上是**两条平行链**，于是画面上出现两个「纺织业 - 1」。buildQuestLines 早就把它们
-  // 并成一个环节（`t.ids`），但 drawIds 用的是原始 id。
-  // 这里每个环节只留一个代表，其余 id 作为**别名**交给布局：边重定向到代表节点、重复边去重。
-  // （用户 2026-11-13："咋有俩纺织业"）
-  const alias = new Map();
-  for (const ln of qlines) {
-    for (const t of ln.tasks || []) {
-      const stepIds = (t.ids && t.ids.length ? t.ids : [t.id]).map(String);
-      if (stepIds.length < 2) continue;
-      const keep = stepIds.find((id) => drawIds.has(id));
-      if (!keep) continue;
-      for (const id of stepIds) if (id !== keep && drawIds.has(id)) alias.set(id, keep);
-    }
-  }
-  if (alias.size) {
-    for (const id of alias.keys()) { drawIds.delete(id); isoExtra.delete(id); }
-  }
-  if (!drawIds.size) {
-    canvas.innerHTML = '<div class="ql-empty">No matching quests.<br />Search for a quest name — its prerequisites and follow-ups come along.</div>';
-    space.style.width = '';
-    space.style.height = '';
-    bar.innerHTML = '';
-    if (countEl) countEl.textContent = '';
-    return;
-  }
-
-  const lineIdList = qlEnsureLines().map((ln) => (ln.tasks || []).flatMap(
-    (st) => (st.ids && st.ids.length ? st.ids : [st.id]).map(String),
-  )).filter((a) => a.length);
-  const L = layoutQuestGraph(g, drawIds, { isolated: isoExtra, lines: lineIdList, pinned: quest.checked, alias, orphan: lineOnly });
-  // 记下这一版布局：之后缩放 / 点节点高亮都只改 style 和 class，不再整张重画。
-  // 用户报过"展开和缩小任务会导致卡顿"—— 以前滚轮每滚一格、每点一下节点都会
-  // canvas.innerHTML 重建 300~800 个节点 + 200 多条 SVG 路径、再重新绑一堆监听，
-  // 实测（单步任务打开时）一次 16~17ms，连续滚轮直接掉帧。
-  questLine.qg = { L, ids: drawIds, hit, iso: isoExtra, z: 1 };
-  qgPaint();
-  qgApplyZoom();
-  qgRenderBar();
-}
-
-/** 单步任务那一块延迟插入的令牌：每次重画 +1，上一批的 rAF 自动作废（防止塞进新画布） */
-let qgIsoToken = 0;
-/** 已经真正插进 DOM 的那一批（rAF 和兜底定时器都会来抢，谁先到谁插，另一个空转） */
-let qgIsoDone = 0;
-
-/** 整张重画（节点 + 箭头 + 计数）。只在"要画的节点集合真的变了"时调用 */
-/** 整张重画（节点 + 箭头 + 计数）。只在"要画的节点集合真的变了"时调用 */
-function qgPaint() {
-  const canvas = $('#qg-canvas');
-  const countEl = $('#ql-count');
-  const q = questLine.qg;
-  if (!canvas || !q) return;
-  // 这个函数里没有 `g`（图只在 qlRender 里建）—— 互斥任务要显示对方名字，
-  // 得自己拿一次。之前这里直接写 `g.byId` 抛 ReferenceError，
-  // 整个绘制中断，**一个节点都画不出来**（用户 2026-11-13："任务线里面一个任务都没了"）。
-  const g = qlEnsureGraph();
-  const L = q.L;
-  const paths = [];
-  for (const e of L.edges) {
-    const bothDone = questLine.done.has(e.from) && questLine.done.has(e.to);
-    // data-from / data-to：高亮要能就地改 class。以前是靠重画整张图来体现高亮，
-    // 点一下节点就 16ms，连续操作直接卡。
-    paths.push(`<path class="qg-edge${bothDone ? ' done' : ''}" data-from="${escapeHtml(e.from)}" data-to="${escapeHtml(e.to)}" d="${edgePath(e, L.nodes)}" />`);
-  }
-  const nodes = [];
-  const isoNodes = [];   // 单步任务那一块，下一帧再插（见函数末尾的 rAF）
-  const focusId = questLine.focus;
-
-  // ---------------------------------------------------------------- 线的公共前缀
-  // 用户 2026-11-12："如果是 aaa-bbb，把 aaa 放在整个线前面吧"，随后澄清
-  // **"大字放在任务线前面，不是任务线第一个"** —— 不是塞进第一个框，而是在整条线
-  // 左外侧立一块标题（惩罚者 1/2/3/4 左边一个「惩罚者」），所有框里只写后缀。
-  // 布局那边给左边留了 TITLE_W 一列（见 quest-graph.js），这里把标题画进去。
-  // 一次遍历把「任务 -> 所在线」建出来，避免每颗节点都去 qlStepOf 里线性扫。
-  const lineOfTask = new Map();   // 任务 id -> 线
-  for (const ln of qlEnsureLines()) {
-    for (const t of ln.tasks || []) {
-      const ids = (t.ids && t.ids.length ? t.ids : [t.id]).map(String);
-      for (const id of ids) if (!lineOfTask.has(id)) lineOfTask.set(id, ln);
-    }
-  }
-  /** 这条线所有环节共有的前缀（「湿活 - 1」「湿活 - 2」→「湿活」）；不统一就返回空串 */
-  const linePrefix = (ln) => {
-    // 缓存键用 `__prefix2`：旧版本算过 `__prefix = ''` 的线还留在内存里，
-    // 换个键名让新加的"用线名兜底"逻辑一定生效（不然得重启两次才看得出差别）。
-    if (ln.__prefix2 !== undefined) return ln.__prefix2;
-    let p = null;
-    for (const t of ln.tasks || []) {
-      const m = /^(.*?)\s*[-－—:：]\s*(.+)$/.exec(t.name || '');
-      const h = m ? m[1].trim() : '';
-      if (!h) { p = ''; break; }          // 有一环没前缀 -> 整条线都不省
-      if (p === null) p = h;
-      else if (p !== h) { p = ''; break; }
-    }
-    // 环节标题不统一（典型：「猎人之路 - 支配者」+「生存者之路 - 冷血 / 雕鸮」），
-    // 退而求其次用**线的名字**的前半段当标题 —— 总比整行光秃秃没标题强。
-    // 但线名本身没有横杠的（「暗中破坏」这种独立任务）就别硬造标题了，
-    // 否则标题和框里的名字一模一样，纯属占地方。
-    if (!p && ln.name) {
-      const m = /^(.*?)\s*[-－—:：]\s*(.+)$/.exec(ln.name);
-      if (m) p = m[1].trim();
-    }
-    ln.__prefix2 = p || '';
-    return ln.__prefix2;
-  };
-  /** 横排块（rest:前缀）里的节点：它们不属于"线上那条链"，标题要单独给整块立 */
-  const isRestNode = (n) => typeof n.group === 'string' && n.group.startsWith('rest:');
-  // 每条线最左边那颗（同列取最上面那颗）：标题就贴在它左边
-  const lineLeftMost = new Map();   // 线 -> 节点
-  for (const n of L.nodes) {
-    if (n.single) continue;          // 单步任务不接线，没有"线标题"可言
-    if (isRestNode(n)) continue;     // 横排块有自己的标题，别把线的标题锚到它身上
-    const ln = lineOfTask.get(n.id);
-    if (!ln) continue;
-    const cur = lineLeftMost.get(ln);
-    if (!cur || n.x < cur.x || (n.x === cur.x && n.y < cur.y)) lineLeftMost.set(ln, n);
-  }
-
-  // 标题能不能真的放下去？只有左边**真空着**才行。
-  // 反例（用户 2026-11-13："生存者之路-战地军医有bug"）：那条线只有 2 个环节
-  // （战地军医 / 瘾君子），但它俩排在第 8 列 —— 左边紧挨着的是**别的线的任务**（雕鸮）。
-  // 标题硬贴上去就盖住别人的框。实测 28 条带标题的线里 **11 条**会压到别的节点。
-  // 放不下就不立标题，这条线退回"框内两行"（系列小字 + 名字大字），绝不重叠。
-  const titleNode = new Map();   // 线 -> 标题锚点（能放下才有）
-  // 图上这条线画出来几颗？只有 1 颗的线（"aaa - bbb" 孤零零一个任务）不立标题 ——
-  // 用户 2026-11-13："虽然存在 aaa-xxx，但是前后只有它单个任务的话，aaa 就不提前"。
-  // 一个任务谈不上"一条线"，抽个标题出去反而让它看起来像有前后环节。
-  // 注意**横排块（rest:xxx）不算进线里**：枪匠 13 个交枪任务内部没有箭头，除了
-  // HK MP5 有外部边留在线上，其余 12 个被排到下方横排。以前把 rest 也算进 drawnPerLine，
-  // 于是"枪匠"标题被贴到 HK MP5 左边，下面整整一块反而没名字（用户 2026-11-13 报的）。
-  const drawnPerLine = new Map();
-  for (const n of L.nodes) {
-    if (n.single || isRestNode(n)) continue;
-    const ln = lineOfTask.get(n.id);
-    if (ln) drawnPerLine.set(ln, (drawnPerLine.get(ln) || 0) + 1);
-  }
-  for (const [ln, node] of lineLeftMost) {
-    if ((drawnPerLine.get(ln) || 0) < 3) continue;
-    if (!linePrefix(ln)) continue;
-    const lx = node.x - TITLE_W;
-    if (lx < 0) continue;
-    // 严格判定：标题占 [lx, lx+TITLE_W)，跟任何节点相交就不立。
-    // 以前这里有个 `-10` 的容忍（因为 TITLE_W 比列距大 10px），结果「货运延误」
-    // 正好卡在那 10px 里被挡住 —— 现在 TITLE_W 已降到 180 < 列距 190，不用容忍了。
-    const clash = L.nodes.some((o) => o.id !== node.id
-      && o.x < lx + TITLE_W && o.x + NODE_W > lx
-      && o.y < node.y + NODE_H && o.y + NODE_H > node.y);
-    if (!clash) titleNode.set(ln, node);
-  }
-
-  for (const n of L.nodes) {
-    const done = questLine.done.has(n.id);
-    const active = quest.checked.has(n.id);
-    // 用户 2026-11-15："如果是不想做/失败，任务线内的任务上画类似于「已完成」的线，但是是红色的"
-    const ignored = questLine.ignored.has(n.id);
-    const cls = ['qg-node'];
-    if (done) cls.push('done');
-    if (ignored) cls.push('ignored');
-    if (active) cls.push('active');
-    if (q.hit.has(n.id)) cls.push('hit');
-    if (n.single) cls.push('single');
-    // 单步那块是下一帧才插的，插完不会再扫一遍高亮 —— 选中态直接烘进 class
-    if (n.single && focusId === n.id) cls.push('focus');
-    const title = [n.name, n.traderName, n.level ? `Lv${n.level}` : '', n.single ? 'single quest (no prerequisites / follow-ups)' : '',
-      done ? 'completed' : '', active ? 'in the quest panel' : '', ignored ? 'Skip / failed' : '']
-      .filter(Boolean).join(' · ');
-    // 名字拆两栏：「湿活-3」「疗养之旅 - 6」「塔科夫神射手 - 5」这类"标题 - 后缀"的。
-    // 2026-11-12："如果是 aaa-bbb，把 aaa 放在整个线前面吧" + "大字放在任务线前面，
-    // 不是任务线第一个" —— 系列名统一抽到**线左侧的标题**上（见下面的 lineTitles），
-    // 框里**一律只写后缀**，包括第一个框。前缀算不出来的线（各环节标题不统一）
-    // 才退回"框内两行"的老样子。
-    const m2 = /^(.*?)\s*[-－—:：]\s*(.+)$/.exec(n.name);
-    const tail = m2 ? m2[2].trim() : '';
-    const head = m2 ? m2[1].trim() : '';
-    const isNum = /^\d+$/.test(tail);
-    const ln = lineOfTask.get(n.id) || null;
-    // 只有**真的立起了标题**的线，框里才只写后缀；标题放不下的线（见 titleNode）
-    // 继续用"框内两行"，不然系列名就彻底丢了。
-    const hasTitle = Boolean(ln) && titleNode.has(ln);
-    // 图上只有一颗的线（"aaa - bbb" 孤零零一个任务）：前缀不提前，**也不拆成小字+大字**，
-    // 整串用正常字号显示、放不下就折行（用户 2026-11-13："aaa 就不提前，并且字体正常"）。
-    const onlyOne = Boolean(ln) && (drawnPerLine.get(ln) || 0) < 3;
-    let nameHtml;
-    if (head && tail && onlyOne) {
-      nameHtml = `<span class="qg-name"><b class="qg-main wrap">${escapeHtml(n.name)}</b></span>`;
-    } else if (head && tail && hasTitle) {
-      // 前缀已经立在线左边了，这里只留后缀；独占一行，字号能再放大一档
-      nameHtml = `<span class="qg-name is-num"><b class="qg-main solo${isNum ? ' num' : ''}">${escapeHtml(tail)}</b></span>`;
-    } else if (head && tail) {
-      nameHtml = `<span class="qg-name${isNum ? ' is-num' : ''}"><i class="qg-series">${escapeHtml(head)}</i><b class="qg-main${isNum ? ' num' : ''}">${escapeHtml(tail)}</b></span>`;
-    } else {
-      nameHtml = `<span class="qg-name"><b class="qg-main wrap">${escapeHtml(n.name)}</b></span>`;
-    }
-    // 勾选框：**只要还没完成就显示**（用户 2026-11-12："还没完成的任务，还是把勾选框开开"）。
-    // 之前还要求"前置都做完了"才给框，实际用起来是"想做哪条都得先点开前置"，
-    // 干脆放开：已完成的不给框，其余全给。
-    const showCheck = !done;
-    const html = `<div class="${cls.join(' ')}" data-id="${escapeHtml(n.id)}"${n.group ? ` data-group="${escapeHtml(n.group)}"` : ''} style="left:${n.x}px;top:${n.y}px" title="${escapeHtml(title)}">
-      ${showCheck ? `<label class="qg-check" title="Check = add this quest to the quest panel (its locations are drawn on the map). Marking it completed is done below after selecting it — a different thing">
-        <input type="checkbox" data-check="${escapeHtml(n.id)}"${active ? ' checked' : ''} />
-      </label>` : ''}
-      ${nameHtml}
-      ${n.level ? `<span class="qg-lv">${n.level}</span>` : ''}
-    </div>`;
-    (n.single ? isoNodes : nodes).push(html);
-  }
-  // 线标题：贴在每条线最左边那颗的**外侧**（左一列 TITLE_W），框里不再写系列名。
-  // 同一个前缀、同一位置只立一块 —— 同系列被切成两条线时不至于叠两层字。
-  // 横排块（枪匠 12 把枪、猎人之路 17 个…）也要有标题：它们内部没有箭头，被排在主图
-  // 下方的一块里，按前缀分组。以前只有"线上那条线"会立标题，于是枪匠标题跑到 HK MP5
-  // 旁边，下面一整块反而没名字（用户 2026-11-13："枪匠标题提前出现在了hk-mp5上面，
-  // 结果下面一堆没出现"）。这里给每个 rest 块补一块标题，贴在该块最左上那颗的外侧。
-  const restBest = new Map();   // 前缀 -> 该块最左上那颗
-  for (const n of L.nodes) {
-    if (n.single || !isRestNode(n)) continue;
-    const key = n.group.slice(5);
-    const cur = restBest.get(key);
-    if (!cur || n.y < cur.y || (n.y === cur.y && n.x < cur.x)) restBest.set(key, n);
-  }
-  const titles = [];
-  const titleSeen = new Set();
-  for (const [ln, node] of titleNode) {
-    const p = linePrefix(ln);
-    if (!p) continue;
-    const key = `${p}@${node.x},${node.y}`;
-    if (titleSeen.has(key)) continue;
-    titleSeen.add(key);
-    titles.push(`<div class="qg-line-title" style="left:${node.x - TITLE_W}px;top:${node.y}px;width:${TITLE_W}px;height:${NODE_H}px;line-height:${NODE_H}px" title="${escapeHtml(p)}">${escapeHtml(p)}</div>`);
-  }
-  for (const [p, node] of restBest) {
-    if (!p) continue;
-    const lx = node.x - TITLE_W;
-    if (lx < 0) continue;
-    const key = `${p}@${node.x},${node.y}`;
-    if (titleSeen.has(key)) continue;
-    titleSeen.add(key);
-    titles.push(`<div class="qg-line-title" style="left:${lx}px;top:${node.y}px;width:${TITLE_W}px;height:${NODE_H}px;line-height:${NODE_H}px" title="${escapeHtml(p)}">${escapeHtml(p)}</div>`);
-  }
-  canvas.innerHTML = `<svg class="qg-svg" width="${L.width}" height="${L.height}" viewBox="0 0 ${L.width} ${L.height}">${paths.join('')}</svg>${titles.join('')}${nodes.join('')}`;
-  // 用户 2026-11-15：主图和最下方"单步任务长方形"之间画一条虚线，线上写「单步任务」
-  if (isoNodes.length) {
-    const isoTopY = Math.min(...L.nodes.filter((n) => n.single).map((n) => n.y));
-    if (Number.isFinite(isoTopY)) {
-      canvas.insertAdjacentHTML('beforeend',
-        `<div class="qg-single-sep" style="top:${Math.round(isoTopY - 20)}px;width:${L.width}px"><span>Single quests</span></div>`);
-    }
-  }
-  qgBindNodes();
-  qgApplyFocus();
-
-  // 单步任务那一块（真数据 246 颗）下一帧再插。一次插 500+ 颗节点会让这一下阻塞 40ms+，
-  // 拆两帧每帧只做一半（用户原话："单步任务点开是卡的"，实测点击阻塞 61ms）。
-  // 主图先出来、单步那块晚一帧，肉眼看不出来；事件是委托在 canvas 上的，晚插的节点照样能点。
-  const token = ++qgIsoToken;
-  if (isoNodes.length) {
-    const insertIso = () => {
-      if (token !== qgIsoToken) return;   // 这期间又重画了，这批已经过期
-      if (qgIsoDone === token) return;    // 另一条路已经插过了，别插两遍
-      qgIsoDone = token;
-      const c = $('#qg-canvas');
-      if (c) {
-        c.insertAdjacentHTML('beforeend', isoNodes.join(''));
-        // 高亮用的节点索引是插入前建的（不含单步任务），作废掉，下次高亮重建
-        const cur = questLine.qg;
-        if (cur) { cur.nodeEls = null; cur.edgeEls = null; }
-      }
-    };
-    requestAnimationFrame(insertIso);
-    // 兜底：窗口被遮住 / 最小化时 rAF 根本不跑（实测 500ms 一次都没触发），
-    // 单步任务就永远不出现 —— 用户看到的是"点了「单步任务」没反应"。定时器照跑。
-    setTimeout(insertIso, 50);
-  }
-
-  const doneCount = L.nodes.filter((n) => questLine.done.has(n.id)).length;
-  const singlePart = q.iso.size ? ` · single ${q.iso.size}` : '';
-  if (countEl) countEl.textContent = `${L.nodes.length} quests · ${L.edges.length} links · completed ${doneCount}${singlePart}`;
-}
-
-/** 节点上的监听（点选中 / 勾选进任务栏）。只绑一次，事件委托到画布上 */
-function qgBindNodes() {
-  const canvas = $('#qg-canvas');
-  if (!canvas || canvas.dataset.qgBound === '1') return;
-  // 事件挂在 canvas 上，不给每颗节点单独绑 —— 单步任务打开时要画 556 颗节点，
-  // 以前是 556×2 个监听（点选 + 勾选），光绑监听就要十几毫秒，而且**每次重画都得重绑一遍**。
-  // 用户报过"单步任务点开是卡的"（实测一次点击阻塞 61ms），这是其中最大的一块。
-  // canvas 本身不会被 innerHTML 换掉（换的是它的内容），所以绑定一次就够。
-  canvas.dataset.qgBound = '1';
-
-  canvas.addEventListener('click', (e) => {
-    // 勾选框自己处理（改完成状态），别把它当成"选中这个节点"
-    if (e.target.closest('.qg-check')) return;
-    const el = e.target.closest('.qg-node');
-    if (!el) return;
-    e.stopPropagation();
-    const id = el.getAttribute('data-id');
-    const same = questLine.focus === id;
-    questLine.focus = same ? null : id;
-    // 只改 class + 刷工具条，不重画整张图（这是"点一下就卡"的元凶）
-    qgApplyFocus();
-    qgRenderBar();
-    // 选中即定位：左边任务栏立刻滚到它（取消选中时不跳，免得来回晃）
-    if (!same) focusQuest(id, { fromLine: true });
-  });
-
-  // 节点左侧的勾选框 = 加进任务栏（quest.checked），不是「已完成」
-  canvas.addEventListener('change', (e) => {
-    const box = e.target.closest('.qg-check input');
-    if (!box) return;
-    const id = box.getAttribute('data-check');
-    if (!qlSetTaskChecked(id, box.checked)) return;
-    renderQuestGraph(); // 勾选会改变"画哪些节点"（进行中 + 前后继），这个必须整张重画
-  });
-}
-
-/**
- * 点中某一环 = 高亮**它这一整段关系**（用户要求："点击某个任务之后，不能只是前置后置高亮，
- * 要整条线高亮"；后来又补了一句："如果任务线有多个前置，会导致无法全部高亮"）。
- * 所以亮的是两块：
- *   ① **整条线**：buildQuestLines 切出来的那串（惩罚者 1→6、枪匠大师 1→13…），玩家心里"这条线"；
- *   ② **requires 图的上下游传递闭包**：一条线有多个前置时，切链会在分叉/汇合点断开，
- *      光按"线"亮不全 —— 那几个前置自己就是别的线的尾巴，得顺着 requires 爬过去一起亮。
- * 闭包有多大：实测 503 个任务里中位 1 个、90% 在 12 个以内、最大 28 个，不会点亮半张图。
- * 节点可能没全画出来（搜索 / 只看进行中会筛掉一部分），所以只标画出来的那些，缺的不补。
- */
-function qgFocusIds(focusId) {
-  const out = new Set();
-  if (!focusId) return out;
-  const lineHit = qlStepOf(focusId);
-  const seedIds = lineHit ? lineHit.ids : [String(focusId)];
-  for (const id of seedIds) out.add(String(id));
-  if (lineHit && lineHit.line) {
-    for (const t of lineHit.line.tasks) {
-      for (const id of (t.ids && t.ids.length ? t.ids : [t.id])) out.add(String(id));
-    }
-  }
-  const graph = qlEnsureGraph();
-  if (graph) {
-    for (const id of prereqClosure(qlEnsureLines(), graph, seedIds)) out.add(String(id));
-    for (const id of successorClosure(graph, focusId)) out.add(String(id));
-  }
-  return out;
-}
-
-/** 只改 class：选中哪颗、哪条线亮。不重建 DOM —— 滚轮/点击都走这条快路径 */
-function qgApplyFocus() {
-  const canvas = $('#qg-canvas');
-  const q = questLine.qg;
-  if (!canvas || !q) return;
-  const focusId = questLine.focus && q.ids.has(questLine.focus) ? questLine.focus : null;
-  // 没有选中、上一次也没选中 —— 这一遍扫描什么都不会改，直接跳过。
-  if (!focusId && !q.lastFocus) return;
-  q.lastFocus = focusId;
-  const lit = qgFocusIds(focusId);
-
-  if (!q.nodeEls) {
-    q.nodeEls = new Map([...canvas.querySelectorAll('.qg-node')]
-      .map((el) => [el.getAttribute('data-id'), el]));
-  }
-  if (!q.edgeEls) {
-    q.edgeEls = [...canvas.querySelectorAll('.qg-edge')].map((el) => ({
-      el, from: el.getAttribute('data-from'), to: el.getAttribute('data-to'),
-    }));
-  }
-  // 只碰"状态真的变了"的元素（556 颗节点逐个 toggle 一次点击 79ms，用户报过卡）
-  const prevLit = q.litPrev || new Set();
-  const prevFocus = q.focusPrev || null;
-  for (const id of prevLit) if (!lit.has(id)) { const el = q.nodeEls.get(id); if (el) el.classList.remove('line'); }
-  for (const id of lit) if (!prevLit.has(id)) { const el = q.nodeEls.get(id); if (el) el.classList.add('line'); }
-  if (prevFocus && prevFocus !== focusId) { const el = q.nodeEls.get(prevFocus); if (el) el.classList.remove('focus'); }
-  if (focusId && prevFocus !== focusId) { const el = q.nodeEls.get(focusId); if (el) el.classList.add('focus'); }
-  q.litPrev = lit;
-  q.focusPrev = focusId;
-
-  const onEdges = new Set();
-  const lineEdges = new Set();
-  for (const e of q.edgeEls) {
-    if (focusId && (e.from === focusId || e.to === focusId)) onEdges.add(e);
-    if (lit.has(e.from) && lit.has(e.to)) lineEdges.add(e);
-  }
-  const prevOn = q.onPrev || new Set();
-  const prevLine = q.linePrev || new Set();
-  for (const e of prevOn) if (!onEdges.has(e)) e.el.classList.remove('on');
-  for (const e of onEdges) if (!prevOn.has(e)) e.el.classList.add('on');
-  for (const e of prevLine) if (!lineEdges.has(e)) e.el.classList.remove('line');
-  for (const e of lineEdges) if (!prevLine.has(e)) e.el.classList.add('line');
-  // 红线的层级：SVG 里 **z-index 无效**，只能靠 DOM 顺序 —— 把高亮的路径挪到末尾，
-  // 它才会画在普通线之上（用户 2026-11-13："亮红应该在最前，现在不是会被线挡住"）。
-  // 先挪 .line，再挪更粗的 .on；否则后追加的暗红整线会盖住亮红直连边。
-  const svg = canvas.querySelector('.qg-svg');
-  if (svg) {
-    for (const e of lineEdges) if (!onEdges.has(e) && e.el.parentNode === svg) svg.appendChild(e.el);
-    for (const e of onEdges) if (e.el.parentNode === svg && svg.lastElementChild !== e.el) svg.appendChild(e.el);
-  }
-  q.onPrev = onEdges;
-  q.linePrev = lineEdges;
-}
-
-/**
- * 只改缩放：transform + 滚动区尺寸 + 百分比标签。**不重画节点**。
- * 滚轮每滚一格都整张重画过一次（实测 16~17ms/次），这是"缩小卡顿"的直接原因。
- */
-/**
- * 只改缩放：transform + 滚动区尺寸 + 百分比标签。**不重画节点**。
- * 滚轮每滚一格都整张重画过一次（实测 16~17ms/次），这是"缩小卡顿"的直接原因。
- */
-function qgApplyZoom() {
-  const space = $('#qg-space');
-  const canvas = $('#qg-canvas');
-  const q = questLine.qg;
-  if (!space || !canvas || !q) return;
-  const z = Math.min(QG_MAX_ZOOM, Math.max(QG_MIN_ZOOM, Number(questLine.zoom) || 1));
-  q.z = z;
-  const L = q.L;
-  // space 负责撑出滚动条（transform 不改布局尺寸，所以得手动算）
-  // +36 = .qg-space 左右/上下各 18px 的 padding（全局是 border-box，得自己加回来，
-  // 否则缩放后的画布右下角有 36px 永远滚不到）
-  //
-  // 2026-11-12 用户："连线图可以移动的范围应该调大，让最右侧的任务也能显示在左侧"。
-  // 只按内容尺寸撑的话，最右边那一列最多滚到"贴右边缘"；再补上一屏的余量，
-  // 就能把它拖到左边来（看图时想把某条链拉到眼前，不用反复缩放了）。
-  const vp = $('#qg-viewport');
-  const padX = vp ? Math.max(0, vp.clientWidth - NODE_W * z - 36) : 0;
-  const padY = vp ? Math.max(0, vp.clientHeight - NODE_H * z - 36) : 0;
-  // 左右各留**半屏**余量（用户 2026-11-13："左边太宽了，右边不够宽"）。
-  // 上一版把一整屏余量全堆在左边，最左那条线确实能拖到中间，但右边就贴死了。
-  // 现在对半分：任意一侧都能拖出半屏空白，中间的线也能拖到正中。
-  const halfX = Math.round(padX / 2);
-  space.style.width = `${Math.round(L.width * z) + 36 + halfX * 2}px`;
-  space.style.height = `${Math.round(L.height * z) + 36 + Math.round(padY)}px`;
-  space.style.paddingLeft = `${18 + halfX}px`;
-  space.style.paddingRight = `${18 + halfX}px`;
-  canvas.style.width = `${L.width}px`;
-  canvas.style.height = `${L.height}px`;
-  canvas.style.transform = `scale(${z})`;
-  const label = $('#qg-zoom');
-  if (label) label.textContent = `${Math.round(z * 100)}%`;
-}
-
-/**
- * 以屏幕坐标 (clientX, clientY) 为锚点缩放：鼠标指着哪颗，放大/缩小后它还在指针底下。
- * `.qg-canvas` 的 transform-origin 是 0 0，所以内容坐标 = (scroll + 指针 - padding) / zoom。
- */
-function qgZoomAt(nextZoom, clientX, clientY) {
-  const vp = $('#qg-viewport');
-  const space = $('#qg-space');
-  const q = questLine.qg;
-  const z0 = Number(questLine.zoom) || 1;
-  const z1 = Math.min(QG_MAX_ZOOM, Math.max(QG_MIN_ZOOM, Math.round(nextZoom * 100) / 100));
-  if (!vp || !space || !q || !q.L || z1 === z0) return;
-  const padL = parseFloat(getComputedStyle(space).paddingLeft) || 18;
-  const padT = parseFloat(getComputedStyle(space).paddingTop) || 18;
-  const r = vp.getBoundingClientRect();
-  const mx = clientX - r.left, my = clientY - r.top;
-  const cx = (vp.scrollLeft + mx - padL) / z0;
-  const cy = (vp.scrollTop + my - padT) / z0;
-  questLine.zoom = z1;
-  qgApplyZoom();
-  // 左右半屏余量会随缩放重算，padding 变了 —— 重新取一次再回填滚动位置
-  const padL2 = parseFloat(getComputedStyle(space).paddingLeft) || 18;
-  const padT2 = parseFloat(getComputedStyle(space).paddingTop) || 18;
-  vp.scrollLeft = cx * z1 + padL2 - mx;
-  vp.scrollTop = cy * z1 + padT2 - my;
-}
-
-/** 底部工具条：缩放 + 选中节点的详情（完成按钮钉在右下角，和列表里那颗一样） */
-function qgRenderBar() {
-  const bar = $('#qg-bar');
-  const q = questLine.qg;
-  if (!bar || !q) return;
-  const g = qlEnsureGraph();
-  if (!g) return;
-  const focusId = questLine.focus && q.ids.has(questLine.focus) ? questLine.focus : null;
-  const sel = focusId ? g.byId.get(focusId) : null;
-  const selDone = !!(sel && questLine.done.has(sel.id));
-  const selIgnored = !!(sel && qlIsIgnored(sel.id));
-  // 用户 2026-11-13："任务线的下面部分UI只要一排就好，不然太大了" ——
-  // 缩放、看全部、任务名、操作按钮全塞进同一行；名字过长就省略，不再多占两行高度。
-  const selHtml = sel
-    ? `<div class="qg-sel">
-        <b class="qg-sel-name" title="${escapeHtml(sel.name)}">${escapeHtml(sel.name)}</b>
-        <span class="qg-meta">${escapeHtml(sel.traderName || 'Other')}${sel.level ? ` · Lv${sel.level}` : ''} · ${(g.reqs.get(sel.id) || []).length} before · ${(g.succ.get(sel.id) || []).length} after</span>
-        <span class="qg-sel-actions">
-          <button type="button" id="qg-locate" title="Find this quest in the quest panel">Find</button>
-          <button type="button" id="qg-clear" title="Deselect">Deselect</button>
-          <button type="button" id="qg-ignore" class="quest-ignore-btn${selIgnored ? ' on' : ''}" title="${selIgnored ? 'Undo "skipped / failed": this quest returns to the list (it won\'t be re-checked automatically)' : 'Skipped / failed: drop this step, uncheck it and hide it from the quest list (the "Skipped / failed" filter shows it again)'}">${selIgnored ? 'Undo' : 'Skip / failed'}</button>
-          <button type="button" id="qg-done" class="ql-done-btn${selDone ? ' on' : ''}" title="${selDone ? 'Undo "completed" (this step becomes not done)' : 'Mark this step completed (progress only; doesn\'t change the quest markers on the map)'}">${selDone ? 'Undo' : 'Done'}</button>
-        </span>
-      </div>`
-    // 没选中节点时这块整个不输出：用户 2026-11-11 要求"任务线窗口的描述都删了"，
-    // 以前这里常驻一句"点一个节点看它的前置/后继，滚轮缩放，按住空白处拖动。"
-    : '';
-  // 「看全部 / 只看进行中」始终给出来：没勾任务时也能主动浏览全部连线任务，
-  // 否则默认空态里没有任何入口（用户 2026-11-13 的默认视图不该自己铺满）。
-  const scopeBtn = questLine.query
-    ? '<button type="button" id="qg-all" title="Clear the search and go back to your checked quests">Show all</button>'
-    : `<button type="button" id="qg-scope" title="${questLine.scopeAll ? 'Only quests in your quest panel (with their prerequisites)' : 'Every linked quest, not just the ones in your quest panel'}">${questLine.scopeAll ? 'In progress only' : 'Show all'}</button>`;
-  // 用户 2026-11-15：把「隐藏已完成」放到「只看进行中」右边（连线图里最常按的两个开关挨着）
-  const hideDoneBtn = `<button type="button" id="qg-hidedone" class="ql-chip${questLine.autoHide !== false ? ' active' : ''}" title="Remove completed steps from the graph (finished lines collapse); click to show everything">Hide completed</button>`;
-  bar.innerHTML = `<div class="qg-sel-row">
-      <div class="qg-zoom-controls"><button type="button" id="qg-out" title="Zoom out">−</button>
-        <span class="qg-zoom" id="qg-zoom">${Math.round(q.z * 100)}%</span>
-        <button type="button" id="qg-in" title="Zoom in">+</button></div>
-      ${scopeBtn}${hideDoneBtn}
-      ${selHtml}
-    </div>`;
-
-  const zoomBy = (k) => {
-    // 按钮缩放锚在视口中心（滚轮锚在鼠标位置），不然连点几下目标就飘走了
-    const vp = $('#qg-viewport');
-    if (vp) {
-      const r = vp.getBoundingClientRect();
-      qgZoomAt(questLine.zoom * k, r.left + r.width / 2, r.top + r.height / 2);
-      return;
-    }
-    questLine.zoom = Math.min(QG_MAX_ZOOM, Math.max(QG_MIN_ZOOM, Math.round(questLine.zoom * k * 100) / 100));
-    qgApplyZoom();   // 只改 transform，不重画（重画一次 16ms，滚轮连点会掉帧）
-  };
-  const out = $('#qg-out'); if (out) out.addEventListener('click', () => zoomBy(1 / 1.2));
-  const inn = $('#qg-in'); if (inn) inn.addEventListener('click', () => zoomBy(1.2));
-  const all = $('#qg-all');
-  if (all) all.addEventListener('click', () => {
-    questLine.query = '';
-    const qEl = $('#ql-q');
-    if (qEl) qEl.value = '';
-    renderQuestGraph();
-  });
-  const scope = $('#qg-scope');
-  if (scope) scope.addEventListener('click', () => {
-    questLine.scopeAll = !questLine.scopeAll;
-    renderQuestGraph();
-  });
-  // 连线图里的「隐藏已完成」复用列表那颗按钮的完整逻辑（含存盘），不另写一份
-  const hd = $('#qg-hidedone');
-  if (hd) hd.addEventListener('click', () => {
-    const listBtn = $('#ql-hidedone');
-    if (listBtn) { listBtn.click(); return; }
-    questLine.autoHide = questLine.autoHide === false;
-    qlRender();
-  });
-  const doneBox = $('#qg-done');
-  if (doneBox) doneBox.addEventListener('click', () => {
-    const id = questLine.focus;
-    if (!id) return;
-    const at = centerOf(doneBox); // 重画之前取，不然这颗按钮已经被换掉了
-    const on = !questLine.done.has(id);
-    // advance：和列表视图的「完成」同一套 —— 这一环离开任务栏、下一环接上
-    if (!qlSetTaskDone(id, on, { at, advance: true })) return;
-    // 勾选挪了 = 地图上画的任务点变了，左边任务栏也换了行，两处都得刷
-    refreshQuests();
-    // 点完立刻重画：这个节点和它上游的前置都要马上变成「已完成」，
-    // 不能等下一次交互 —— 不然看着像"只标了这一个，前置没动"。
-    renderQuestGraph();
-  });
-  const clearBtn = $('#qg-clear');
-  if (clearBtn) clearBtn.addEventListener('click', () => {
-    questLine.focus = null;
-    qgApplyFocus();
-    qgRenderBar();
-  });
-  // 「不想做/失败」（在「完成」左边那颗小的）：和列表视图里那颗走同一个入口
-  const ignoreBox = $('#qg-ignore');
-  if (ignoreBox) ignoreBox.addEventListener('click', () => {
-    const id = questLine.focus;
-    if (!id) return;
-    const want = !qlIsIgnored(id);
-    if (!qlSetTaskIgnored(id, want)) return;
-    // 放弃 = 它不再算"进行中"，图里画哪些节点可能要变（scopeAll 关着时按任务栏里的算），
-    // 所以整张重画一次；工具条也跟着换文案（不想做/失败 ↔ 撤销）
-    renderQuestGraph();
-    if (want) flashQuestStat('Marked "skipped / failed" · unchecked and no longer drawn (the "Skipped / failed" filter shows it again)');
-  });
-  // 选中节点 -> 在左边任务栏里定位它（同样走 focusQuest 的 fromLine 分支，筛选会自动让路）
-  const locateBtn = $('#qg-locate');
-  if (locateBtn) locateBtn.addEventListener('click', () => {
-    const id = questLine.focus;
-    if (id) focusQuest(id, { fromLine: true });
-  });
-}
-
-/**
- * 把任务线窗口贴到 workarea 的右边。
- * top 必须现算：顶栏会随窗口宽度换行，写死的 top 迟早盖住常驻标注工具条。
- */
-/**
- * 把任务线窗口贴到 workarea 的右边。
- * top 必须现算：顶栏会随窗口宽度换行，写死的 top 迟早盖住常驻标注工具条。
- */
 function qlPlaceWindow(dlg) {
+  // Sits on the right under the top bar (the bar can wrap, so measure it). Width comes from CSS.
   const area = $('#workarea');
   const top = area ? area.getBoundingClientRect().top : 0;
   dlg.style.setProperty('--ql-top', `${Math.max(0, Math.round(top)) + 8}px`);
-  // 用户 2026-11-12："任务线窗口再大一点，与任务栏和任务详情隔了多远，任务详情就和任务线窗口
-  // 隔多远"，随后明确"左边缘距离任务的详情窗口一定距离"。
-  // 以前是固定 920px、离任务栏 465px，中间一大片空白；现在左边缘贴到任务栏右边 +24px，
-  // 右边距保持 12px，窗口吃掉那段空白（任务栏收起来时回落到 CSS 里的 920px/64vw）。
-  const panel = $('#quest-panel');
-  const panelOpen = panel && !panel.classList.contains('collapsed');
-  if (panelOpen) {
-    const r = panel.getBoundingClientRect();
-    dlg.style.left = `${Math.round(r.right) + 24}px`;
-    dlg.style.right = '12px';
-    dlg.style.width = 'auto';
-  } else {
-    dlg.style.left = '';
-    dlg.style.right = '';
-    dlg.style.width = '';
-  }
 }
 
 async function qlOpen() {
-  if (QUEST_LINE_DETACHED) return; // 剥离态：任务线窗口不开（按钮本身也已禁用）
+  if (QUEST_LINE_DETACHED) return;
   const dlg = $('#questline-dialog');
   if (!dlg) return;
   if (!dlg.open) {
-    // show() 而不是 showModal()：模态会加一层遮罩、还会把背后的界面变成 inert，
-    // 而这里要的正是"窗口在右边、背后照常能点能拖"。
+    // show(), not showModal(): the map behind stays usable.
     dlg.show();
     qlPlaceWindow(dlg);
-    // 用户 2026-11-13：任务线开着的时候，主界面那颗「任务栏」按钮不给点 ——
-    // 两个窗口并排时误点会把它收起来，任务线右边就突然空出一大块。
-    const qBtn = $('#btn-quests');
-    if (qBtn) qBtn.disabled = true;
   }
   if (!quest.dump) {
-    // 两个容器都写一份：当前显示哪个取决于视图设置，别让"正在载入"落在隐藏的那个里
-    const loading = '<div class="ql-empty">Loading quest data…</div>';
     const l = $('#ql-list');
-    if (l) l.innerHTML = loading;
-    const c = $('#qg-canvas');
-    if (c) c.innerHTML = loading;
-    try { await ensureQuestData(); } catch { /* 数据缺失：render 里会给出说明 */ }
+    if (l) l.innerHTML = '<div class="qn-empty">Loading quest data…</div>';
+    try { await ensureQuestData(); } catch { /* the render explains what's missing */ }
   }
-  // 打开时按当前勾选再推断一次（换过任务栏、截图批量勾选之后都能对上）
+  // Re-infer progress from the tracked quests (they may have changed since last time).
   qlSyncFromActive();
-  // 没展开过任何线：默认把"有进行中环节"的线展开，一进来就看到自己走到哪了
-  if (!questLine.expanded.size) {
-    for (const l of qlEnsureLines()) {
-      if (l.tasks.some((t) => quest.checked.has(t.id))) questLine.expanded.add(l.id);
-    }
-    saveQuestCfg();
-  }
-  // 从截图批量勾选进来的任务：直接聚焦到它，省得自己在一堆节点里翻
-  if (questLine.view === 'graph' && !questLine.focus && questLine.query === '') {
-    const active = [...quest.checked];
-    if (active.length === 1) questLine.focus = active[0];
-  }
-  applyQuestLineView();
+  qlSyncFilterBtns();
   qlRender();
-  // 刚打开时把视图挪到"该看的地方"（用户 2026-11-13："任务线刚打开应该移到合适的位置"）。
-  // 左边留了半屏空白（为了让最左那条线也能拖到中间），不校正的话一打开就是一片空的。
-  if (questLine.view === 'graph') qgRevealFocus();
-}
-
-/**
- * 打开任务线时的初始视野：
- *  - 有选中任务 -> 把它滚到视口正中；
- *  - 没有 -> 回到内容左上角（跳过左边那屏空白）。
- * 只在打开时调，重画/缩放时不动用户的滚动位置。
- */
-function qgRevealFocus() {
-  const vp = $('#qg-viewport');
-  const space = $('#qg-space');
-  const q = questLine.qg;
-  if (!vp || !space || !q || !q.L) return;
-  const padL = parseFloat(getComputedStyle(space).paddingLeft) || 18;
-  const padT = parseFloat(getComputedStyle(space).paddingTop) || 18;
-  const z = Number(questLine.zoom) || 1;
-  const node = questLine.focus ? q.L.nodes.find((n) => n.id === questLine.focus) : null;
-  if (node) {
-    vp.scrollLeft = padL + (node.x + NODE_W / 2) * z - vp.clientWidth / 2;
-    vp.scrollTop = padT + (node.y + NODE_H / 2) * z - vp.clientHeight / 2;
-  } else {
-    // 内容原点是 (padL, padT)；再让出 18px，别贴着边
-    vp.scrollLeft = Math.max(0, padL - 18);
-    vp.scrollTop = Math.max(0, padT - 18);
-  }
 }
 
 function qlClose() {
   const dlg = $('#questline-dialog');
   if (dlg && dlg.open) dlg.close();
-  // 任务线关了，「任务栏」按钮恢复可用（打开时被禁用以防误收起）。
-  const qBtn = $('#btn-quests');
-  if (qBtn) qBtn.disabled = false;
-}
-
-/** 视图切换：只切显隐和按钮态（重画交给 qlRender） */
-function applyQuestLineView() {
-  const graph = $('#ql-graph');
-  const list = $('#ql-list');
-  const isGraph = questLine.view !== 'list';
-  if (graph) graph.classList.toggle('hidden', !isGraph);
-  if (list) list.classList.toggle('hidden', isGraph);
-  const gb = $('#ql-view-graph');
-  const lb = $('#ql-view-list');
-  if (gb) gb.classList.toggle('active', isGraph);
-  if (lb) lb.classList.toggle('active', !isGraph);
-  // 用户 2026-11-12："单步任务按钮 连线图模式下不要显示" —— 连线图里单步任务按规则
-  // 排在主图下方，不需要这个开关；它只在列表视图里有用（把孤立任务也列出来）。
-  const singleChip = $('#ql-single');
-  if (singleChip) singleChip.classList.toggle('hidden', isGraph);
 }
 
 function qlInit() {
   const open = $('#questline-open');
   if (QUEST_LINE_DETACHED) {
-    // 剥离态：按钮留着但按不动，并且写明原因 —— 藏掉的话用户会以为功能丢了、
-    // 或者怀疑自己跑的还是旧版；写着"已临时剥离"就一眼看出是这次改动。
-    if (open) {
-      open.disabled = true;
-      open.textContent = 'Quest lines (disabled)';
-      open.title = 'Quest line code is switched off (QUEST_LINE_DETACHED in renderer/map.js) '
-        + 'for testing. Set it back to false to restore it.';
-      open.style.opacity = '0.55';
-      open.style.cursor = 'not-allowed';
-    }
+    if (open) open.disabled = true;
     return;
   }
-  if (open) open.addEventListener('click', qlOpen);
+  if (open) open.addEventListener('click', () => {
+    const d = $('#questline-dialog');
+    if (d && d.open) qlClose();
+    else qlOpen();
+  });
   const close = $('#ql-close');
   if (close) close.addEventListener('click', qlClose);
   const dlg = $('#questline-dialog');
-  if (dlg) {
-    // 非模态 dialog 不会自己响应 Esc（cancel 事件只对 showModal() 生效），下面手动接
-    dlg.addEventListener('cancel', (e) => { e.preventDefault(); qlClose(); });
-    // 兜底：任何路径关掉 dialog（Esc / 代码 close）都要把「任务栏」按钮放回来，
-    // 否则按钮会一直灰着，看着像整个任务栏坏了。
-    dlg.addEventListener('close', () => { const qBtn = $('#btn-quests'); if (qBtn) qBtn.disabled = false; });
-  }
+  // A non-modal dialog gets no "cancel" on Esc: handle Esc here (first press clears the search).
+  if (dlg) dlg.addEventListener('cancel', (e) => { e.preventDefault(); qlClose(); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     const d = $('#questline-dialog');
     if (!d || !d.open) return;
-    // 搜索框里按 Esc：先清搜索，再按一次才关窗
     const q = $('#ql-q');
     if (q && document.activeElement === q && q.value) {
       q.value = '';
@@ -4283,7 +3569,6 @@ function qlInit() {
     }
     qlClose();
   });
-  // 顶栏换行 / 窗口缩放之后重新贴一次右边
   window.addEventListener('resize', () => {
     const d = $('#questline-dialog');
     if (d && d.open) qlPlaceWindow(d);
@@ -4293,97 +3578,38 @@ function qlInit() {
   if (q) {
     q.value = questLine.query;
     q.addEventListener('input', () => {
-      // 状态立刻更新（别的分支要读 questLine.query），但**重绘防抖**：
-      // 中文输入法打一个字要连发好几个 input，每个都整张重画会一顿一顿的。
-      // 另外 100ms 也顺手把"快速连打"合并成一次重绘。
       questLine.query = q.value;
       clearTimeout(questLine.searchTimer);
       questLine.searchTimer = setTimeout(() => qlRender(), 100);
     });
   }
-  // 视图切换：连线图 / 列表
-  const gb = $('#ql-view-graph');
-  if (gb) gb.addEventListener('click', () => {
-    if (questLine.view === 'graph') return;
-    questLine.view = 'graph';
-    applyQuestLineView();
-    saveQuestCfg();
-    qlRender();
-  });
-  const lb = $('#ql-view-list');
-  if (lb) lb.addEventListener('click', () => {
-    if (questLine.view === 'list') return;
-    questLine.view = 'list';
-    applyQuestLineView();
-    saveQuestCfg();
-    qlRender();
-  });
-  applyQuestLineView();
-
-  // 连线图的滚轮缩放 / 空白处拖动平移（只挂一次；节点是整批重画的，别往节点上挂）
-  const vp = $('#qg-viewport');
-  if (vp) {
-    vp.addEventListener('wheel', (e) => {
-      if (questLine.view === 'list') return;
-      e.preventDefault();
-      const k = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-      // 以鼠标位置为锚点缩放（用户 2026-11-13："任务线缩放，要依据鼠标位置缩放"）：
-      // 以前只改 transform，锚点固定在左上角，想放大看右边那条线，一滚它就跑出视野了。
-      qgZoomAt(questLine.zoom * k, e.clientX, e.clientY);
-    }, { passive: false });
-    let drag = null;
-    vp.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.qg-node')) return;
-      drag = { x: e.clientX, y: e.clientY, l: vp.scrollLeft, t: vp.scrollTop };
-      vp.classList.add('dragging');
-    });
-    window.addEventListener('mousemove', (e) => {
-      if (!drag) return;
-      vp.scrollLeft = drag.l - (e.clientX - drag.x);
-      vp.scrollTop = drag.t - (e.clientY - drag.y);
-    });
-    window.addEventListener('mouseup', () => {
-      if (!drag) return;
-      drag = null;
-      vp.classList.remove('dragging');
-    });
-  }
-
-  // 「隐藏已完成」：开关按钮（以前是勾选框，两个视图里都看不出它到底管没管用）
-  const hideDoneBtn = $('#ql-hidedone');
-  if (hideDoneBtn) {
-    qlSyncHideDoneBtn();
-    hideDoneBtn.addEventListener('click', () => {
-      questLine.autoHide = !questLine.autoHide;
-      qlSyncHideDoneBtn();
+  for (const b of document.querySelectorAll('[data-ql-filter]')) {
+    b.addEventListener('click', () => {
+      if (questLine.filter === b.dataset.qlFilter) return;
+      questLine.filter = b.dataset.qlFilter;
+      qlSyncFilterBtns();
       saveQuestCfg();
+      const list = $('#ql-list');
+      if (list) list.scrollTop = 0;
       qlRender();
     });
   }
-  const single = $('#ql-single');
-  if (single) {
-    single.classList.toggle('active', questLine.showSingle);
-    single.addEventListener('click', () => {
-      questLine.showSingle = !questLine.showSingle;
-      single.classList.toggle('active', questLine.showSingle);
-      saveQuestCfg();
-      qlRender();
-    });
-  }
+  qlSyncFilterBtns();
+  qnWireList();
+
   const reset = $('#ql-reset');
   if (reset) {
     reset.addEventListener('click', () => {
-      // 用户 2026-11-15：重置也要把「不想做/失败」一起清掉 —— 否则清完任务线里还是红的
       if (!questLine.done.size && !questLine.ignored.size) return;
       const bits = [];
-      if (questLine.done.size) bits.push(`${questLine.done.size} completed`);
-      if (questLine.ignored.size) bits.push(`${questLine.ignored.size} skipped / failed`);
-      if (!confirm(`Clear all ${bits.join(' + ')}? (Checked quests in the quest panel stay checked.)`)) return;
+      if (questLine.done.size) bits.push(`${questLine.done.size} done`);
+      if (questLine.ignored.size) bits.push(`${questLine.ignored.size} skipped`);
+      if (!confirm(`Clear every quest line mark (${bits.join(' + ')})? Tracked quests stay tracked.`)) return;
       questLine.done.clear();
       questLine.skip.clear();
-      questLine.ignored.clear();   // 红色删除线也一起清掉
+      questLine.ignored.clear();
       saveQuestCfg();
-      refreshQuests(); // 全部放回任务列表
+      refreshQuests();
       qlRender();
     });
   }
@@ -5175,6 +4401,7 @@ function saveQuestCfg() {
         groupBy: quest.ui.groupBy || 'trader',
         profileByMode: quest.ui.profileByMode || {},
         checkedOnly: Boolean(quest.ui.checkedOnly),
+        keyOnly: Boolean(quest.ui.keyOnly),
         showDone: Boolean(quest.ui.showDone),
         trader: quest.ui.trader || '',
         levelMax: Number(quest.ui.levelMax) || 0,
@@ -5186,7 +4413,7 @@ function saveQuestCfg() {
         lineExpanded: [...questLine.expanded],
         lineAutoHide: questLine.autoHide !== false,
         lineSingle: Boolean(questLine.showSingle),
-        lineView: questLine.view === 'graph' ? 'graph' : 'list',
+        lineFilter: questLine.filter || 'todo',
       },
     }).catch(() => {});
   }, 400);
@@ -5270,44 +4497,160 @@ function syncQuestColorStrips() {
   }
 }
 
-/** 重画侧边栏 + 同步地图图层 */
-/**
- * 重画任务面板。
- *
- * `listOnly: true` = **只更新列表**（搜索框用）。搜索词不影响地图标记、图例、地图下拉里的
- * 勾选数、底栏「本图要带」，所以这四样一律跳过 —— `syncQuestLayer()` 要遍历全部 559 个任务
- * 重算地点（`taskLocation()` 是几何计算），是这一整段里最贵的一步。
- * 用户报"搜索逻辑会导致卡顿"，实测（历史探针）勾选/切筛选一次 refreshQuests 就要 95ms，
- * 而搜索只需要重画那 560 行列表。
- */
-/**
- * 勾选/取消勾选后只更新本组标题的「✓N / total」。
- *
- * 用户 2026-11-15："一点击勾选，任务栏就会跳动一下，不要这样"。
- * 原来勾一下就是 refreshQuests() 整表重建（560 行 innerHTML 全拆全建），
- * 滚动位置、sticky 标题、行高都会抖一下。普通勾选只影响这几个地方，没必要重建。
- */
+// ---------------------------------------------------------------------------
+// Quest panel list (design: B's header + chips, A's cards, B's numbered steps)
+//   row:    round Track button · name (Barlow Condensed) · map pills + "2 steps · 1 key" · Done
+//   opened: numbered steps with the key / items each one needs, then Show on map · Guide · Wiki · Skip
+// Clicks are handled once on #quest-list (qrWireList), not per row.
+// ---------------------------------------------------------------------------
+
+/** The four filter chips: [button, quest.ui key]. "Done" also drives showIgnored (see initQuests). */
+const QUEST_CHIPS = [['#qc-map', 'mapOnly'], ['#qc-checked', 'checkedOnly'], ['#qc-key', 'keyOnly'], ['#qc-done', 'showDone']];
+
+function syncQuestChips() {
+  for (const [sel, key] of QUEST_CHIPS) {
+    const btn = $(sel);
+    if (!btn) continue;
+    const on = Boolean(quest.ui[key]);
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', String(on));
+  }
+}
+
+// Line icons (stroke = currentColor)
+const ICON_KEY = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>';
+const ICON_BOX = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>';
+const ICON_TRACK = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle class="qr-track-dot" cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+const ICON_CHECK = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+const ICON_UNDO = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+const ICON_EYE = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const ICON_EYE_OFF = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17.3 17.3 0 0 0 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+const ICON_CHEVRON = '<svg class="ico qt-chev" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** Keys / items a quest needs (cached per quest object: the panel asks for it on every render). */
+const questBringCache = new WeakMap();
+function questBringOf(task) {
+  let b = questBringCache.get(task);
+  if (!b) {
+    b = questBringList(task, questItemName);
+    questBringCache.set(task, b);
+  }
+  return b;
+}
+
+/** Map names inside objective text are shown in bold ("... near Gate 3 on <b>Factory</b>"). */
+const reEscape = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+let questMapNameRe = null;
+function boldMapNames(text) {
+  if (questMapNameRe === null && quest.dump) {
+    const names = [...new Set(Object.values(quest.dump.maps || {}).map((m) => m && m.name).filter(Boolean))]
+      .sort((a, b) => b.length - a.length);
+    const alt = names.map((n) => reEscape(escapeHtml(n))).join('|');
+    questMapNameRe = names.length ? new RegExp('\\b(' + alt + ')\\b', 'g') : false;
+  }
+  const html = escapeHtml(text);
+  return questMapNameRe ? html.replace(questMapNameRe, '<b>$1</b>') : html;
+}
+
+/** Map pills on a row: the map you are on first (highlighted), at most two, then "+N". */
+function questMapPills(task, mapId) {
+  const maps = quest.dump.maps || {};
+  const ids = [...(task.maps || [])].sort((a, b) => (b === mapId) - (a === mapId));
+  const seen = new Set();
+  const list = [];
+  for (const id of ids) {
+    const n = maps[id] && maps[id].name;
+    if (!n || seen.has(n)) continue;
+    seen.add(n);
+    list.push({ n, here: id === mapId });
+  }
+  if (!list.length) return '<span class="qr-map any">Any map</span>';
+  const shown = list.slice(0, 2).map((m) => `<span class="qr-map${m.here ? ' here' : ''}">${escapeHtml(m.n)}</span>`).join('');
+  const rest = list.slice(2);
+  return shown + (rest.length ? `<span class="qr-map more" title="${escapeHtml(rest.map((m) => m.n).join(', '))}">+${rest.length}</span>` : '');
+}
+
+/** Plain-language facts after the pills: "Lv 12 · 2 steps · 1 key". */
+function questFactsText(task) {
+  const objs = task.objectives || [];
+  const required = objs.filter((o) => !o.optional).length;
+  const optional = objs.length - required;
+  const bring = questBringOf(task);
+  const parts = [];
+  if (task.level > 0) parts.push(`Lv ${task.level}`);
+  if (required) parts.push(plural(required, 'step') + (optional ? ` + ${optional} optional` : ''));
+  else if (optional) parts.push(`${plural(optional, 'optional step')}`);
+  if (bring.keys.length) parts.push(plural(bring.keys.length, 'key'));
+  if (bring.items.length) parts.push(`${plural(bring.items.length, 'item')} to bring`);
+  if (!objs.some((o) => (o.zones && o.zones.length) || (o.spots && o.spots.length))) parts.push('no map marker');
+  return parts.join(' · ');
+}
+
+function questGroupCountHtml(tracked, total) {
+  const all = plural(total, 'quest');
+  return tracked ? `<span class="quest-trader-checked">${tracked} tracked</span> · ${all}` : all;
+}
+
+/** After tracking / untracking: only the group heading's count changes (no full redraw). */
 function updateQuestGroupCount(row) {
   const sec = row && row.closest ? row.closest('.quest-trader-group') : null;
   if (!sec) return;
   const el = sec.querySelector('.quest-trader-count');
   if (!el) return;
   const rows = [...sec.querySelectorAll('.quest-row')];
-  const total = rows.length;
-  const checked = rows.filter((r) => quest.checked.has(String(r.dataset.taskId))).length;
-  el.innerHTML = checked
-    ? `<span class="quest-trader-checked">✓${checked}</span> / ${total}`
-    : String(total);
+  const tracked = rows.filter((r) => quest.checked.has(String(r.dataset.taskId))).length;
+  el.innerHTML = questGroupCountHtml(tracked, rows.length);
 }
 
-/** 轻量刷新状态栏的勾选数（勾选时不重算 filtered，只改数字） */
+/** Footer line: "Customs · 2 tracked here · 31 shown". */
+function questStatText() {
+  if (!quest.dump) return 'Not loaded';
+  const shown = quest.lastListCount || 0;
+  const mapId = currentMapId();
+  const tracked = quest.checked.size;
+  if (!mapId || !state.detail) return `${shown} shown · ${tracked} tracked`;
+  let here = 0;
+  for (const id of quest.checked) {
+    const t = quest.taskById && quest.taskById.get(String(id));
+    if (t && (t.maps || []).includes(mapId)) here++;
+  }
+  return `${state.detail.name} · ${here} tracked here${tracked > here ? ` (${tracked} in all)` : ''} · ${shown} shown`;
+}
+
 function refreshQuestStatLight() {
   const stat = $('#quest-stat');
-  if (stat) stat.textContent = stat.textContent.replace(/已勾选 \d+/, `checked ${quest.checked.size}`);
+  if (!stat) return;
+  // A short message (flashQuestStat) is showing: update the line that comes back after it.
+  if (questStatTimer) stat.dataset.keep = questStatText();
+  else stat.textContent = questStatText();
 }
 
+/** Why the list is empty, and which filter to turn off. */
+function questEmptyHint(o, hiddenDone) {
+  if (hiddenDone) {
+    return hiddenDone === 1
+      ? 'The only quest left here is done or skipped.<br>Turn on <b>Done</b> to see it.'
+      : `The ${hiddenDone} quests left here are done or skipped.<br>Turn on <b>Done</b> to see them.`;
+  }
+  if (o.checkedOnly && !quest.checked.size) return 'You are not tracking any quests yet.<br>Turn off <b>Tracked</b>, then press the round button next to a quest.';
+  if (o.showDone && !o.query) return 'Nothing here is done or skipped yet.<br>Press <b>Done</b> on a quest and it moves to this list.';
+  if (o.query) return 'No quests match your search.';
+  const off = [];
+  if (o.mapOnly && o.mapId) off.push('This map');
+  if (o.checkedOnly) off.push('Tracked');
+  if (quest.ui.keyOnly) off.push('Has a key');
+  if (off.length) return `No quests match.<br>Try turning off ${off.map((x) => `<b>${x}</b>`).join(' or ')}.`;
+  return 'No quests to show.';
+}
+
+/**
+ * Redraw the quest panel and sync the map layer.
+ * `listOnly: true` (search box, grouping) skips the map layer, legend, map picker and
+ * "Bring to this map": none of them depend on the search, and syncQuestLayer is the slow part.
+ */
 function refreshQuests({ listOnly = false } = {}) {
-  const panel = $('#quest-panel');
   const list = $('#quest-list');
   const keepScroll = list.scrollTop;
   quest.lastMapId = currentMapId();
@@ -5315,125 +4658,80 @@ function refreshQuests({ listOnly = false } = {}) {
   if (!quest.dump) {
     list.innerHTML = '<div class="quest-empty">Loading quest data…</div>';
     $('#quest-stat').textContent = 'Not loaded';
-    renderQuestCarry(); // 没数据就没有"要带"清单，顺手把底栏藏掉
+    renderQuestCarry();
     return;
   }
 
   const tasks = quest.dump.tasks || [];
   const mapId = currentMapId();
-  // 队友勾选的任务（房间共享）：筛选「队友勾选」用 ids，列表角标/展开明细用 byTask
   const filterOpts = {
     query: quest.ui.query,
-    traderId: quest.ui.trader,
     mapId,
-    mapOnly: quest.ui.mapOnly !== false,
-    locationOnly: quest.ui.locationOnly !== false,
+    mapOnly: Boolean(quest.ui.mapOnly),
+    locationOnly: false,
     checkedOnly: Boolean(quest.ui.checkedOnly),
     checked: quest.checked,
     showKill: Boolean(quest.ui.showKill),
-    levelMax: Number(quest.ui.levelMax) || 0,
-    // 已完成的任务默认从列表里隐掉（勾选没动，地图上照旧画）
+    // Done and skipped quests stay out of the list unless "Done" is on (then only they show).
     doneIds: questLine.done,
     showDone: Boolean(quest.ui.showDone),
-    // 「不想做/失败」同理：默认隐掉，打开筛选才看得到（那是撤销的地方）
     ignoredIds: questLine.ignored,
     showIgnored: Boolean(quest.ui.showIgnored),
   };
-  const filtered = filterTasks(tasks, quest.tradersById, filterOpts);
-  // 列表空了但"其实只是被已完成/不想做/失败筛掉了"：得说清楚，否则用户以为任务数据丢了。
-  // 注意这两个开关现在是"只看"语义（见 filterTasks 的注释），所以只在**都没开**时才提示，
-  // 否则用户已经在看那份清单了，再提示"点上面的已完成就能看回来"是自相矛盾的。
-  const noStatusFilter = !filterOpts.showDone && !filterOpts.showIgnored;
-  // 这两个数字只为了"列表空了但其实是已完成/不想做/失败被隐藏了"那句提示。
-  // 有搜索词时不光算它没用（空列表该说"没有匹配的任务"），而且要多跑两遍全量 filterTasks。
-  const hiddenDoneCount = (!filterOpts.query && !filtered.length && noStatusFilter && filterOpts.doneIds.size)
-    ? filterTasks(tasks, quest.tradersById, { ...filterOpts, showDone: true }).length
+  const keyOnly = Boolean(quest.ui.keyOnly);
+  const run = (opts) => {
+    const out = filterTasks(tasks, quest.tradersById, opts);
+    return keyOnly ? out.filter((t) => questBringOf(t).keys.length) : out;
+  };
+  const filtered = run(filterOpts);
+  // Empty only because everything left is done / skipped? Then say so (needs one more pass).
+  const doneView = filterOpts.showDone || filterOpts.showIgnored;
+  const hiddenDone = (!filterOpts.query && !filtered.length && !doneView && (questLine.done.size || questLine.ignored.size))
+    ? run({ ...filterOpts, showDone: true, showIgnored: true }).length
     : 0;
-  const hiddenIgnoredCount = (!filterOpts.query && !filtered.length && noStatusFilter && filterOpts.ignoredIds.size)
-    ? filterTasks(tasks, quest.tradersById, { ...filterOpts, showIgnored: true }).length
-    : 0;
+
   let drawn;
   if (listOnly && quest.lastDrawn != null) {
-    drawn = quest.lastDrawn;   // 搜索只改列表：地图那一坨一个都不重算
+    drawn = quest.lastDrawn;
   } else {
     drawn = syncQuestLayer();
     quest.lastDrawn = drawn;
-    renderQuestCarry(); // 底栏「本图要带」跟着勾选/取消勾选/切图一起变
-    renderLegend(); // 任务/玩家图例项的数量要跟着更新（"地图上有的图例里必有"）
-    renderMapSelect(); // 下拉里每张地图后面的"已勾选任务数"也要跟着变
+    renderQuestCarry();
+    renderLegend();
+    renderMapSelect();
   }
 
   list.innerHTML = '';
   if (!tasks.length) {
     list.innerHTML = '<div class="quest-empty">Quest data didn\'t load; try reloading the page.</div>';
   } else if (!filtered.length) {
-    let hint;
-    if (hiddenDoneCount || hiddenIgnoredCount) {
-      const parts = [];
-      if (hiddenDoneCount) parts.push(`${hiddenDoneCount} <b>completed</b>`);
-      if (hiddenIgnoredCount) parts.push(`${hiddenIgnoredCount} <b>skipped / failed</b>`);
-      hint = `With these filters only ${parts.join(' / ')} quests are left, and they're hidden by default.<br>Click "Completed" / "Skipped / failed" above to see that list.`;
-    } else if (!noStatusFilter) {
-      // 已经开着一个状态筛选，但这份清单是空的：别说"被隐藏了"，直接告诉他这份清单里没有
-      const which = quest.ui.showDone && quest.ui.showIgnored ? 'Completed / Skipped / failed' : (quest.ui.showDone ? 'completed' : 'Skip / failed');
-      hint = `The "${which}" list has no quests matching these filters.<br>It only shows quests marked that way; try turning off "This map" or "Has location".`;
-    } else if (quest.ui.checkedOnly) {
-      hint = 'No quests checked yet.<br>Turn off the "Checked" filter, search for a quest and tick its box.';
-    } else {
-      hint = (quest.ui.mapOnly !== false && mapId) ? 'No quests on this map match the filters.<br>Try turning off "This map" or "Has location".' : 'No matching quests; try another search.';
-    }
-    list.innerHTML = `<div class="quest-empty">${hint}</div>`;
+    list.innerHTML = `<div class="quest-empty">${questEmptyHint(filterOpts, hiddenDone)}</div>`;
+  } else if (quest.ui.groupBy === 'none') {
+    const flat = [...filtered].sort((a, b) => (a.level || 0) - (b.level || 0) || String(a.name).localeCompare(String(b.name), 'en'));
+    const rows = document.createElement('div');
+    rows.className = 'quest-rows quest-rows-flat';
+    for (const t of flat) rows.appendChild(questRow(t, mapId, { showTrader: true }));
+    list.appendChild(rows);
+  } else if (quest.ui.groupBy === 'map') {
+    // One section per map (current map first). With "This map" on, only this map's section.
+    const groups = groupTasksByMap(filtered, questMapOrder(), {
+      onlyMapId: quest.ui.mapOnly ? mapId : null,
+      firstMapId: mapId,
+    });
+    const frag = document.createDocumentFragment();
+    for (const g of groups) frag.appendChild(questTraderSection(g, mapId, { showTrader: true }));
+    list.appendChild(frag);
   } else {
-    // 不再截断行数：任务库一共 500 多条，以前只画前 400 行，
-    // 关掉「本图」看全部时最后那一百个任务就永远看不见了。
-    if (quest.ui.groupBy === 'none') {
-      // 不分商人：全部任务平铺成一张列表，按等级/名字排（行上补商人名，否则看不出是谁给的任务）
-      const flat = [...filtered].sort((a, b) => (a.level || 0) - (b.level || 0) || String(a.name).localeCompare(String(b.name), 'en'));
-      const rows = document.createElement('div');
-      rows.className = 'quest-rows quest-rows-flat';
-      for (const t of flat) rows.appendChild(questRow(t, mapId, { showTrader: true }));
-      list.appendChild(rows);
-    } else if (quest.ui.groupBy === 'map') {
-      // One section per map (current map first). With "This map" on, only this map's section.
-      const groups = groupTasksByMap(filtered, questMapOrder(), {
-        onlyMapId: quest.ui.mapOnly !== false ? mapId : null,
-        firstMapId: mapId,
-      });
-      const frag = document.createDocumentFragment();
-      for (const g of groups) frag.appendChild(questTraderSection(g, mapId, { showTrader: true }));
-      list.appendChild(frag);
-    } else {
-      const groups = groupTasks(filtered, quest.tradersById);
-      const frag = document.createDocumentFragment();
-      for (const g of groups) frag.appendChild(questTraderSection(g, mapId));
-      list.appendChild(frag);
-    }
+    const frag = document.createDocumentFragment();
+    for (const g of groupTasks(filtered, quest.tradersById)) frag.appendChild(questTraderSection(g, mapId));
+    list.appendChild(frag);
   }
   syncQuestColorStrips();
   list.scrollTop = keepScroll;
-
-  // 状态栏
-  const mapName = state.detail ? state.detail.name : null;
-  const checkedOnMap = [...quest.checked].filter((id) => {
-    const t = tasks.find((x) => x.id === id);
-    return t && mapId && (t.maps || []).includes(mapId);
-  }).length;
-  $('#quest-stat').textContent = mapName
-    ? `This map: ${filtered.length} · checked ${quest.checked.size} (${checkedOnMap} here) · drawn ${drawn}`
-    : `${tasks.length} quests · checked ${quest.checked.size} (waiting for a map)`;
-  // 以前这里还有一条横幅（"勾选的 N 个任务在这张图上没有位置 · 切到 XX · 另有 M 个任务
-  // 公开数据里没有坐标"）。用户原话（2026-11-11）："把任务栏里面的『勾选的xx任务在这张图上
-  // 没有位置  切到xxx 另有xx个任务公开数据里没有坐标』去掉"。
-  // 位置信息现在只在**任务行**上（`位置在 XX` / `无坐标` 角标）+ 展开明细里的切图按钮，
-  // 不再在列表底部额外挂一条常驻提示。
+  quest.lastListCount = filtered.length;
+  refreshQuestStatLight();
 }
 
-/**
- * 一个商人分组。
- * 以前商人下面还按"起始/前期/中期/后期/终局"再分一层小节 —— 用户明确要求去掉：
- * 同一个商人的任务直接平铺，按等级从小到大排（同等级按名字），
- * 想看进度就靠行上的「Lv」角标和「链N」角标，不再多一层折叠。
- */
 /** Maps for "By map" grouping, in the map picker's order (plus names for any map not in it). */
 function questMapOrder() {
   const out = (state.maps || []).map((m) => ({ id: m.id, name: m.name }));
@@ -5444,40 +4742,33 @@ function questMapOrder() {
   return out;
 }
 
+/** One trader (or map) section: a sticky heading that folds the section, then its rows. */
 function questTraderSection(group, mapId, rowOpts = {}) {
   const sec = document.createElement('section');
   sec.className = 'quest-trader-group';
   const collapsed = quest.collapsedTraders.has(group.trader.id);
   sec.classList.toggle('collapsed', collapsed);
 
-  const checkedInGroup = group.tasks.filter((t) => quest.checked.has(t.id)).length;
-  const head = document.createElement('div');
+  const tracked = group.tasks.filter((t) => quest.checked.has(t.id)).length;
+  const nick = group.trader.nickname && group.trader.nickname !== group.trader.name ? group.trader.nickname : '';
+  const head = document.createElement('button');
+  head.type = 'button';
   head.className = 'quest-trader-head';
-  head.innerHTML = `
-    <span class="legend-caret">${collapsed ? '▶' : '▼'}</span>
-    <span class="quest-trader-name"></span>
-    <span class="quest-trader-en"></span>
-    <span class="quest-trader-count"></span>`;
-  head.querySelector('.quest-trader-name').textContent = group.trader.name;
-  // English data: name and nickname are usually the same, so only show a different nickname
-  head.querySelector('.quest-trader-en').textContent = group.trader.nickname && group.trader.nickname !== group.trader.name ? group.trader.nickname : '';
-  const countEl = head.querySelector('.quest-trader-count');
-  countEl.innerHTML = checkedInGroup
-    ? `<span class="quest-trader-checked">✓${checkedInGroup}</span> / ${group.count}`
-    : String(group.count);
+  head.setAttribute('aria-expanded', String(!collapsed));
+  head.innerHTML = `<span class="quest-trader-name">${escapeHtml(group.trader.name)}</span>`
+    + (nick ? `<span class="quest-trader-en">${escapeHtml(nick)}</span>` : '')
+    + `<span class="quest-trader-count">${questGroupCountHtml(tracked, group.count)}</span>${ICON_CHEVRON}`;
   head.addEventListener('click', () => {
     const willCollapse = !quest.collapsedTraders.has(group.trader.id);
     if (willCollapse) quest.collapsedTraders.add(group.trader.id);
     else quest.collapsedTraders.delete(group.trader.id);
     sec.classList.toggle('collapsed', willCollapse);
-    head.querySelector('.legend-caret').textContent = willCollapse ? '▶' : '▼';
-    // 用户 2026-11-15：在某个商人组中间点折叠，内容一收，视口会落到下一个商人的
-    // 任务中间。折叠后把这一组的标题对齐到任务栏顶部 —— 下面正好接下一个商人的条。
+    head.setAttribute('aria-expanded', String(!willCollapse));
+    // Folding from the middle of a long section: bring its heading back to the top of the list.
     if (willCollapse) {
       const list = $('#quest-list');
       if (list) {
         requestAnimationFrame(() => {
-          // sec 不是 sticky，它的 rect 反映真实内容位置；用内容坐标算，滚动位置多深都准
           const top = sec.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
           list.scrollTop = Math.max(0, top);
         });
@@ -5488,312 +4779,238 @@ function questTraderSection(group, mapId, rowOpts = {}) {
 
   const rows = document.createElement('div');
   rows.className = 'quest-rows';
-  // 整组全画：不再按总行数截断（见 refreshQuests 里的说明）
   for (const task of group.tasks) rows.appendChild(questRow(task, mapId, rowOpts));
   sec.appendChild(rows);
   return sec;
 }
 
-// Small line icons for quest badges (instead of emoji)
-const ICON_KEY = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg>';
-const ICON_BOX = '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg>';
+/** Row element -> its quest (the data can hold two records with the same id, so not by id). */
+const qrTask = new WeakMap();
 
-/** 单个任务行 */
+const trackTitle = (on) => (on ? 'Tracking: drawn on the map. Click to stop tracking' : 'Track: draw this quest on the map');
+
+/** One quest row. */
 function questRow(task, mapId, opts = {}) {
+  const id = String(task.id);
+  const tracked = quest.checked.has(id);
+  const done = qlIsDone(id);
+  const skipped = questLine.ignored.has(id);
+  const open = quest.expanded.has(id);
   const row = document.createElement('div');
-  const checked = quest.checked.has(task.id);
-  row.className = 'quest-row' + (checked ? ' checked' : '');
-  row.dataset.taskId = task.id;
-  // 等级写到行上：验收/调试直接读 DOM 就行，不用回 dump 里按 id 反查
-  // （补录层曾经让同一个 id 出现两条，反查永远只返回第一条 —— 看着像"列表没按等级排"）
+  row.className = 'quest-row' + (tracked ? ' checked' : '') + (open ? ' open' : '') + (done ? ' is-done' : '') + (skipped ? ' is-skipped' : '');
+  row.dataset.taskId = id;
   row.dataset.level = String(Number(task.level) || 0);
+  qrTask.set(row, task);
 
-  // 注意：这里用 div 而不是 label —— label 会让"点任务名"变成切换勾选框，
-  // 而点击任务名应该是展开目标明细、点方框才是勾选。
-  const main = document.createElement('div');
-  main.className = 'quest-row-main';
-  const box = document.createElement('input');
-  box.type = 'checkbox';
-  box.checked = checked;
-  box.addEventListener('change', () => {
-    setQuestChecked(task.id, box.checked);
-    row.classList.toggle('checked', box.checked);
-    // "By map" lists a multi-map quest under each of its maps: keep the other copies in step.
-    for (const other of document.querySelectorAll(`#quest-list .quest-row[data-task-id="${task.id}"]`)) {
-      if (other === row) continue;
-      other.classList.toggle('checked', box.checked);
-      const otherBox = other.querySelector('.quest-check-hit input');
-      if (otherBox) otherBox.checked = box.checked;
-      updateQuestGroupCount(other);
-    }
-    if (quest.ui.checkedOnly) {
-      // 「只看已勾选」开着：勾掉一个它就该从列表里消失，只能重画
-      refreshQuests();
-    } else {
-      // 普通勾选只影响：本组标题计数 / 地图任务点 / 图例计数 / 地图下拉勾选数 / 底栏要带。
-      // 不重建列表 —— 用户 2026-11-15："一点击勾选，任务栏就会跳动一下，不要这样"。
-      updateQuestGroupCount(row);
-      syncQuestLayer();
-      renderQuestCarry();
-      renderLegend();
-      renderMapSelect();
-      refreshQuestStatLight();
-    }
-    saveQuestCfg();
-    // 勾上 = 我正在做这个任务 -> 任务线上它前面的环节按定义已经做完了，顺手推断一次
-    qlScheduleSync();
-  });
-
-  // 勾选框热区（用户 2026-11-15："判定范围大些，把勾选框下面、任务描述左边空白部分利用上"）：
-  // 包一层 <label> —— 点它内部任何位置都等于点勾选框，所以下方空白和与文字之间的间隙都能用上。
-  // 只包勾选框、不包任务名（包了任务名就会"点名字 = 勾选"，那是另一条明确不要的行为）。
-  const checkHit = document.createElement('label');
-  checkHit.className = 'quest-check-hit';
-  checkHit.appendChild(box);
-
-  const text = document.createElement('div');
-  text.className = 'quest-row-text';
-  const name = document.createElement('div');
-  name.className = 'quest-row-name';
-  name.textContent = task.name;
-  name.title = `${task.name}\n${questWikiUrl(task)}`;
-  const sub = document.createElement('div');
-  sub.className = 'quest-row-sub';
-  sub.textContent = taskSummary(task, mapId, quest.dump.maps, { showKill: quest.ui.showKill });
-  const badges = document.createElement('div');
-  badges.className = 'quest-row-badges';
-  // 本图有没有可画的东西：没有就说清楚位置在别的图（或者公开数据里压根没坐标）
-  const loc = taskLocation(task, mapId, { showKill: quest.ui.showKill });
-  let locBadge = '';
-  if (!loc.zones.length && !loc.spots.length) {
-    const names = otherMapsWithLocation(task, mapId, { showKill: quest.ui.showKill })
-      .slice(0, 2)
-      .map((m) => mapNameOf(m.mapId))
-      .join('/');
-    locBadge = names
-      ? `<span class="qbadge elsewhere" title="No location on this map; expand to switch to the right map">${escapeHtml(names)}</span>`
-      : '<span class="qbadge nocord" title="The quest data has no coordinates for this quest, only text objectives">No location</span>';
-    row.classList.add('no-loc');
-  }
-  // 「进图要带」的角标：要钥匙 / 要带物品的任务在折叠状态下也能一眼看出来（黄色）
-  const bring = questBringList(task, questItemName);
-  const bringBadge = bring.empty
-    ? ''
-    : `<span class="qbadge bring" title="Expand for what to bring: ${escapeHtml([formatBringKeys(bring.keys), bring.items.map((i) => i.name).join(', ')].filter(Boolean).join(' · '))}">${bring.keys.length ? ICON_KEY : ICON_BOX}${bring.keys.length + bring.items.length}</span>`;
-  // 谁勾了这个任务：自己勾的给「我」角标，队友勾的按他的颜色给一个名字角标
-  const mineChecked = quest.checked.has(task.id);
-  const ownerBadge = mineChecked ? '<span class="qbadge mine" title="You checked this quest">✓</span>' : '';
-  badges.innerHTML = `
-    ${opts.showTrader ? `<span class="qbadge trader" title="Trader who gives this quest">${escapeHtml((quest.tradersById.get(task.trader) || {}).name || 'Other')}</span>` : ''}
-    ${task.level > 0 ? `<span class="qbadge lv">Lv${task.level}</span>` : ''}
-    ${task.kappa ? '<span class="qbadge kappa">Kappa</span>' : ''}
-    ${!QUEST_LINE_DETACHED && questLine.done.has(task.id) ? '<span class="qbadge done" title="Marked completed in quest lines; turn off the \"Completed\" filter above to hide this row">Completed</span>' : ''}
-    ${ownerBadge}
-    ${bringBadge}
-    ${locBadge}`;
-  text.append(name, sub, badges);
-  // 同一张图多个已勾选任务时，右侧「详情 / 完成」左边显示一条任务颜色。
-  const colorStrip = document.createElement('span');
-  colorStrip.className = 'quest-row-color';
-  colorStrip.setAttribute('aria-hidden', 'true');
-  // 右侧「详情」：和地图上点任务点弹出的是**同一张卡**（中文说明 / 攻略 / 截图 / 奖励 / Wiki 链接），
-  // 这样不用先在地图上找到这个任务的标记也能看攻略。
-  const actions = document.createElement('div');
-  actions.className = 'quest-row-actions';
-  const detailBtn = document.createElement('button');
-  detailBtn.type = 'button';
-  detailBtn.className = 'quest-detail-btn';
-  detailBtn.textContent = 'Details';
-  detailBtn.title = 'Open quest details: objectives, guide screenshots, required items, wiki';
-  detailBtn.addEventListener('click', (e) => {
-    e.stopPropagation(); // 别顺手把这一行展开/收起
-    showQuestCard({ id: task.id, label: task.name }, null);
-  });
-  actions.appendChild(detailBtn);
-  // 「已完成」就放在「详情」正下方（用户指定的位置）：
-  // 挂在展开明细底部的话，一行展开后它会掉到整个块的最右下角，找不到；
-  // 放这儿则不管展不展开都固定在这一行右上角。
-  // 剥离态：这颗「完成」按钮整个不画（它写的就是任务线进度，摘掉任务线就没有意义了）。
-  // 注意「已完成」筛选仍然照旧工作 —— done 集合还是从配置里读进来的。
-  if (!QUEST_LINE_DETACHED) {
-    const rowDone = qlIsDone(task.id);
-    const doneBtn = document.createElement('button');
-    doneBtn.type = 'button';
-    doneBtn.className = 'quest-row-done' + (rowDone ? ' on' : '');
-    doneBtn.textContent = rowDone ? 'completed' : 'Done';
-    doneBtn.title = rowDone
-      ? 'Click to undo: un-completes this step in quest lines'
-      : 'Mark completed: ticks this step in quest lines and hides it from the quest list';
-    doneBtn.addEventListener('click', (e) => {
-      e.stopPropagation(); // 别顺手把这一行展开/收起
-      const want = !qlIsDone(task.id);
-      const at = centerOf(doneBtn); // 必须在重画之前取：qlSetTaskDone 会把这一行整个换掉
-      const before = want ? qlMarkPrereqs(task.id) : 0; // 顺序线 + requires 闭包，一起标（数量用来提示）
-      // advance：任务行上的「完成」和任务线里的「完成」是同一件事，勾选也得挪到下一环
-      if (!qlSetTaskDone(task.id, want, { at, advance: true })) return;
-      // 标记完成 = 这一行马上从列表里消失（已完成默认不显示），不提示一句会像"点丢了"
-      if (want) {
-        flashQuestStat(before
-          ? `Marked completed, together with ${before} prerequisite steps (hidden by "Hide completed"; turn it off to see them)`
-          : 'Marked completed · hidden from the quest list (the "Completed" filter shows it again)');
-      }
-    });
-    actions.appendChild(doneBtn);
-  }
-  main.append(checkHit, text, colorStrip, actions);
-  row.appendChild(main);
-
-  // 展开：目标明细（点任务名展开，勾选框不触发）
-  main.addEventListener('click', (e) => {
-    // 勾选框外面包了一层 label（放大热区）：点它的任何位置都算"勾选"，不要顺手展开这一行
-    if (e.target === box || checkHit.contains(e.target)) return;
-    if (quest.expanded.has(task.id)) quest.expanded.delete(task.id);
-    else quest.expanded.add(task.id);
-    const old = row.querySelector('.quest-detail');
-    if (old) old.remove();
-    else row.appendChild(questDetail(task, mapId));
-  });
-  if (quest.expanded.has(task.id)) row.appendChild(questDetail(task, mapId));
+  const name = escapeHtml(task.name);
+  const status = done ? '<span class="qr-status">Done</span>' : (skipped ? '<span class="qr-status">Skipped</span>' : '');
+  const trader = opts.showTrader ? `<span class="qr-trader">${escapeHtml((quest.tradersById.get(task.trader) || {}).name || 'Other')}</span>` : '';
+  const kappa = task.kappa ? '<span class="qr-tag" title="Needed for the Kappa container">Kappa</span>' : '';
+  row.innerHTML = `<span class="quest-row-color" aria-hidden="true"></span>
+    <div class="qr-main">
+      <button type="button" class="qr-track" data-act="track" aria-pressed="${tracked}" aria-label="${tracked ? 'Stop tracking' : 'Track'} ${name}" title="${trackTitle(tracked)}">${ICON_TRACK}</button>
+      <div class="qr-text">
+        <button type="button" class="qr-name" data-act="toggle" aria-expanded="${open}">${name}</button>
+        <div class="qr-meta">${status}${trader}${questMapPills(task, mapId)}<span class="qr-facts">${escapeHtml(questFactsText(task))}</span>${kappa}</div>
+      </div>
+      <button type="button" class="qr-done${done ? ' on' : ''}" data-act="done" aria-label="${done ? 'Undo done' : 'Done'}: ${name}" title="${done ? 'Undo: put this quest back in your list' : 'Done: hides it from the list and moves its quest line on'}">${done ? ICON_UNDO : ICON_CHECK}<span class="qr-done-label">${done ? 'Undo' : 'Done'}</span></button>
+    </div>`;
+  if (open) row.appendChild(questDetail(task, mapId));
   return row;
 }
 
-/** 目标明细：类型 + 中文描述 + （有地点时）定位按钮 */
+/** Points of one step on the given map (zones and item spots). */
+function questStepTargets(o, mapId) {
+  if (!mapId || !o) return [];
+  return [...(o.zones || []), ...(o.spots || [])].filter((p) => p.map === mapId);
+}
+
+/** Where "Show on map" goes: a point on this map, else the first other map that has one. */
+function questShowTarget(task, mapId) {
+  const showKill = Boolean(quest.ui.showKill);
+  if (mapId) {
+    const loc = taskLocation(task, mapId, { showKill, hiddenObjectives: quest.hiddenObjectives });
+    const pts = [...loc.zones, ...loc.spots];
+    if (pts.length) return { here: true, mapId, pt: pts[0] };
+  }
+  // Not on this map: the map of the first step that has a marker (steps are in quest order).
+  for (const o of task.objectives || []) {
+    if (typeGroup(o.type) === 'kill' && !showKill) continue;
+    const pt = [...(o.zones || []), ...(o.spots || [])].find((p) => p.map && p.map !== mapId);
+    if (pt) return { here: false, mapId: pt.map, pt };
+  }
+  return null;
+}
+
+/** Item names in a step: quest-only items (a package picked up earlier) have no name in the data. */
+const stepItemName = (id) => (quest.dump && quest.dump.items && quest.dump.items[id]) || 'Quest item';
+
+function questStepHtml(o, i, mapId) {
+  const need = questBringList({ objectives: [o] }, stepItemName);
+  const needs = [
+    ...need.keys.map((g) => `<div class="qd-need">${ICON_KEY}<span>${escapeHtml(g.join(' or '))}</span></div>`),
+    ...need.items.map((it) => `<div class="qd-need">${ICON_BOX}<span>${escapeHtml(it.name)}${it.count > 1 ? ` ×${it.count}` : ''}</span></div>`),
+  ].join('');
+  const targets = questStepTargets(o, mapId);
+  const hidden = Boolean(o.id && quest.hiddenObjectives.has(o.id));
+  let acts = '';
+  if (targets.length) {
+    const many = targets.length > 1;
+    acts = `<div class="qd-step-acts">
+        <button type="button" class="qd-go" data-act="step-go" data-obj="${i}" title="${many ? `This step can be done in ${targets.length} places. Click again for the next one` : 'Center this step on the map'}">${many ? `Show 1/${targets.length}` : 'Show'}</button>`
+      + (o.id ? `<button type="button" class="qd-eye" data-act="step-hide" data-obj="${i}" aria-pressed="${hidden}" aria-label="${hidden ? 'Draw this step on the map' : 'Hide this step on the map'}" title="${hidden ? 'Hidden from the map. Click to draw it again' : 'Hide this step on the map'}">${hidden ? ICON_EYE_OFF : ICON_EYE}</button>` : '')
+      + '</div>';
+  }
+  return `<li class="qd-step${o.optional ? ' optional' : ''}${hidden ? ' obj-hidden' : ''}">
+      <span class="qd-n" aria-hidden="true">${i + 1}</span>
+      <div class="qd-body"><div class="qd-text">${boldMapNames(o.text || '(no description)')}${o.optional ? ' <span class="qd-opt">optional</span>' : ''}</div>${needs}</div>
+      ${acts}
+    </li>`;
+}
+
+/** Opened quest: numbered steps, then Show on map · Guide · Wiki · Skip. */
 function questDetail(task, mapId) {
   const wrap = document.createElement('div');
   wrap.className = 'quest-detail';
-  // 最上面先给「进图要带」：钥匙 / 要带进图放置·使用的物品（黄色高亮，一眼能看到）
-  const bring = questBringList(task, questItemName);
-  if (!bring.empty) wrap.appendChild(questBringBox(bring));
-  const loc = taskLocation(task, mapId, { showKill: quest.ui.showKill, hiddenObjectives: quest.hiddenObjectives });
-  const located = [...loc.zones.map((z) => z), ...loc.spots.map((s) => s)];
-  for (const o of task.objectives || []) {
-    const line = document.createElement('div');
-    line.className = 'quest-obj' + (o.optional ? ' optional' : '');
-    // 这个目标在当前地图上有没有点可去（只有"有地点"的目标才给显示/隐藏勾选框，
-    // 否则"上交物品/达到等级"这类纯文字目标勾了没反应，反而让人困惑）
-    // 同一目标可能有多个可完成地点（油料快车 = 4 辆油罐车）：全收起来，
-    // 「定位」默认去第一个，下面的箭头循环切换到其余几个。
-    const targets = [...(o.zones || []), ...(o.spots || [])].filter((p) => !mapId || p.map === mapId);
-    const target = targets[0] || null;
-
-    // 次要目标显示/隐藏勾选框：勾选 = 在地图上显示（默认），取消 = 不再显示它的地点
-    if (target && o.id) {
-      const box = document.createElement('input');
-      box.type = 'checkbox';
-      box.className = 'quest-obj-box';
-      box.checked = !quest.hiddenObjectives.has(o.id);
-      box.title = 'Untick to hide this objective\'s location on the map';
-      box.addEventListener('click', (e) => {
-        e.stopPropagation(); // 不触发任务行的展开/收起
-        if (box.checked) quest.hiddenObjectives.delete(o.id);
-        else quest.hiddenObjectives.add(o.id);
-        line.classList.toggle('obj-hidden', !box.checked);
-        syncQuestLayer();     // 立即重画地图上的任务点
-        renderQuestCarry();   // 底栏「本图要带」也要跟着变（否则取消勾选目标后清单还留着它的东西）
-        saveQuestCfg();       // 持久化
-      });
-      line.appendChild(box);
-    }
-
-    const tag = document.createElement('span');
-    tag.className = 'quest-obj-type';
-    tag.textContent = typeLabel(o.type) + (o.count > 1 ? ` ×${o.count}` : '');
-    const txt = document.createElement('span');
-    txt.className = 'quest-obj-text';
-    txt.textContent = o.text || '(no description)';
-    line.append(tag, txt);
-
-    if (target) {
-      const go = document.createElement('button');
-      go.className = 'quest-obj-go';
-      go.textContent = 'Show';
-      go.title = 'Center this location on the map';
-      go.addEventListener('click', (e) => {
-        e.stopPropagation();
-        focusWorld(target.x, target.z);
-      });
-      line.appendChild(go);
-    }
-    if (o.id && quest.hiddenObjectives.has(o.id)) line.classList.add('obj-hidden');
-    wrap.appendChild(line);
-    // 定位下面一个箭头：同一个次要目标换了地点也能一一定位过去（用户 2026-11-14）。
-    // 只在真有多个点时显示，按钮上带「第几个 / 共几个」，点一下换下一个并立刻定位。
-    if (targets.length > 1) {
-      const alt = document.createElement('div');
-      alt.className = 'quest-obj-alt';
-      let idx = 0;
-      const next = document.createElement('button');
-      next.type = 'button';
-      next.className = 'quest-obj-next';
-      next.textContent = '▶ 1/' + targets.length;
-      next.title = 'This objective can be done in several places; click for the next one';
-      next.addEventListener('click', (e) => {
-        e.stopPropagation();   // 别触发任务行的展开/收起
-        idx = (idx + 1) % targets.length;
-        next.textContent = '▶ ' + (idx + 1) + '/' + targets.length;
-        focusWorld(targets[idx].x, targets[idx].z);
-      });
-      alt.appendChild(next);
-      wrap.appendChild(alt);
-    }
-  }
-  if (!task.objectives || !task.objectives.length) {
-    const none = document.createElement('div');
-    none.className = 'quest-obj';
-    none.textContent = '(no objective data)';
-    wrap.appendChild(none);
-  }
-  if (!located.length) {
-    const none = document.createElement('div');
-    none.className = 'quest-obj quest-obj-none';
-    if (!mapId) {
-      none.textContent = 'No map selected yet, can\'t show it';
-    } else {
-      const others = otherMapsWithLocation(task, mapId, { showKill: quest.ui.showKill });
-      if (others.length) {
-        none.textContent = `This map (${mapNameOf(mapId)}) has no location for this quest. Switch to:`;
-        for (const m of others.slice(0, 3)) {
-          const go = document.createElement('button');
-          go.type = 'button';
-          go.className = 'quest-obj-go';
-          go.textContent = `Go to ${mapNameOf(m.mapId)} (${m.zones + m.spots} spots)`;
-          go.addEventListener('click', (e) => {
-            e.stopPropagation();
-            api.selectMap({ id: m.mapId });
-          });
-          none.appendChild(go);
-        }
-      } else {
-        none.textContent = 'The quest data has no coordinates for this quest (only text objectives such as "hand over items" or "reach a level")';
-      }
-    }
-    wrap.appendChild(none);
-  }
-
-  // 左下角「不想做/失败」：看完目标发现不打算做了，就地把它从列表里摘掉，不用再去翻筛选。
-  // 点下去会**顺手取消勾选**（地图上不再画它的地点、「本图要带」里也不再算它的钥匙/物品）。
-  // 只是那一刻的一次性动作：之后在列表里（筛选「不想做/失败」打开后）照样能再勾回来。
-  const acts = document.createElement('div');
-  acts.className = 'quest-detail-actions';
-  const ignored = questLine.ignored.has(task.id);
-  const skipBtn = document.createElement('button');
-  skipBtn.type = 'button';
-  skipBtn.className = 'quest-ignore-btn' + (ignored ? ' on' : '');
-  skipBtn.textContent = ignored ? 'Marked skipped / failed — click to restore' : 'Skip / failed';
-  skipBtn.title = ignored
-    ? 'Restore: back to the quest list (it isn\'t re-checked automatically; check it again if you need it)'
-    : 'Skipped / failed: uncheck it and hide it from the quest list (the "Skipped / failed" filter shows it again, and you can re-check it later)';
-  skipBtn.addEventListener('click', (e) => {
-    e.stopPropagation(); // 别把这一行收起/展开
-    const want = !questLine.ignored.has(task.id);
-    if (!qlSetTaskIgnored(task.id, want)) return;
-    // 标完这一行就从列表里消失了，不提示一句会像"点丢了"
-    if (want) flashQuestStat('Marked "skipped / failed" · unchecked and no longer drawn (the "Skipped / failed" filter shows it again)');
-  });
-  acts.appendChild(skipBtn);
-  wrap.appendChild(acts);
-
+  const objs = task.objectives || [];
+  const steps = objs.map((o, i) => questStepHtml(o, i, mapId)).join('');
+  const target = questShowTarget(task, mapId);
+  const show = target
+    ? `<button type="button" class="qd-link qd-show" data-act="show-map" title="Track this quest and center it on the map">${target.here ? 'Show on map' : `Go to ${escapeHtml(mapNameOf(target.mapId))}`}</button>`
+    : '<span class="qd-nomark" title="The quest data has no coordinates for this quest">No map marker</span>';
+  const skipped = questLine.ignored.has(String(task.id));
+  wrap.innerHTML = `${steps ? `<ol class="qd-steps">${steps}</ol>` : '<p class="qd-none">No objective data for this quest.</p>'}
+    <div class="qd-links">${show}<button type="button" class="qd-link quest-detail-btn" data-act="guide" title="Guide screenshots, unlock requirements, prerequisites and rewards">Guide</button><a class="qd-link" href="${escapeHtml(questWikiUrl(task))}" target="_blank" rel="noopener noreferrer">Wiki</a>`
+    + `<button type="button" class="qd-link qd-skip" data-act="skip" title="${skipped ? 'Put this quest back in your list' : 'Not doing it (or failed): stop tracking it and move it to Done'}">${skipped ? 'Unskip' : 'Skip'}</button></div>`;
   return wrap;
+}
+
+function qrToggleOpen(row, task) {
+  const id = String(task.id);
+  const open = !quest.expanded.has(id);
+  if (open) quest.expanded.add(id);
+  else quest.expanded.delete(id);
+  row.classList.toggle('open', open);
+  const nameBtn = row.querySelector('.qr-name');
+  if (nameBtn) nameBtn.setAttribute('aria-expanded', String(open));
+  const old = row.querySelector('.quest-detail');
+  if (old) old.remove();
+  if (open) row.appendChild(questDetail(task, currentMapId()));
+}
+
+/** Track / untrack from the list: repaint the row(s) in place, no full redraw (it would jump). */
+function qrSetTracked(taskId, on) {
+  const id = String(taskId);
+  if (!setQuestChecked(id, on)) return;
+  for (const r of document.querySelectorAll(`#quest-list .quest-row[data-task-id="${id}"]`)) {
+    r.classList.toggle('checked', on);
+    const b = r.querySelector('.qr-track');
+    if (b) {
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', `${on ? 'Stop tracking' : 'Track'} ${(qrTask.get(r) || {}).name || ''}`);
+      b.title = trackTitle(on);
+    }
+    updateQuestGroupCount(r);
+  }
+  if (quest.ui.checkedOnly) {
+    refreshQuests();   // "Tracked" is on: an untracked quest has to leave the list
+  } else {
+    syncQuestLayer();
+    renderQuestCarry();
+    renderLegend();
+    renderMapSelect();
+    refreshQuestStatLight();
+  }
+  saveQuestCfg();
+  qlScheduleSync();    // tracking a quest marks the earlier steps of its quest line done
+}
+
+function qrWireList() {
+  const list = $('#quest-list');
+  list.addEventListener('click', (e) => {
+    const row = e.target.closest('.quest-row');
+    if (!row || !list.contains(row)) return;
+    const task = qrTask.get(row);
+    if (!task) return;
+    const id = String(task.id);
+    const actEl = e.target.closest('[data-act]');
+    // Anywhere on the row's top part opens / closes it; the buttons do their own thing.
+    const act = actEl ? actEl.dataset.act : (e.target.closest('.qr-main') ? 'toggle' : null);
+    if (!act) return;
+    switch (act) {
+      case 'toggle':
+        qrToggleOpen(row, task);
+        break;
+      case 'track':
+        qrSetTracked(id, !quest.checked.has(id));
+        break;
+      case 'done': {
+        const want = !qlIsDone(id);
+        const at = centerOf(actEl);   // before the redraw replaces the button
+        const before = want ? qlMarkPrereqs(id) : 0;
+        if (!qlSetTaskDone(id, want, { at, advance: true })) return;
+        if (want) {
+          flashQuestStat(before
+            ? `Done, with ${plural(before, 'earlier quest')}. They are under Done`
+            : 'Done. It is under Done now');
+        }
+        break;
+      }
+      case 'skip': {
+        const want = !questLine.ignored.has(id);
+        if (!qlSetTaskIgnored(id, want)) return;
+        if (want) flashQuestStat('Skipped and no longer tracked. It is under Done');
+        break;
+      }
+      case 'guide':
+        showQuestCard({ id: task.id, label: task.name }, null);
+        break;
+      case 'show-map': {
+        const t = questShowTarget(task, currentMapId());
+        if (!t) return;
+        if (!quest.checked.has(id)) qrSetTracked(id, true);   // untracked quests aren't drawn
+        if (t.here) {
+          focusWorld(t.pt.x, t.pt.z);
+        } else {
+          if (t.pt) pendingFocus = { mapId: t.mapId, x: Number(t.pt.x), z: Number(t.pt.z) };
+          api.selectMap({ id: t.mapId });
+        }
+        break;
+      }
+      case 'step-go': {
+        const targets = questStepTargets((task.objectives || [])[Number(actEl.dataset.obj)], currentMapId());
+        if (!targets.length) return;
+        const idx = (Number(actEl.dataset.next) || 0) % targets.length;
+        if (!quest.checked.has(id)) qrSetTracked(id, true);
+        focusWorld(targets[idx].x, targets[idx].z);
+        if (targets.length > 1) {
+          const next = (idx + 1) % targets.length;
+          actEl.dataset.next = String(next);
+          actEl.textContent = `Show ${next + 1}/${targets.length}`;
+        }
+        break;
+      }
+      case 'step-hide': {
+        const o = (task.objectives || [])[Number(actEl.dataset.obj)];
+        if (!o || !o.id) return;
+        const hide = !quest.hiddenObjectives.has(o.id);
+        if (hide) quest.hiddenObjectives.add(o.id);
+        else quest.hiddenObjectives.delete(o.id);
+        const li = actEl.closest('.qd-step');
+        if (li) li.classList.toggle('obj-hidden', hide);
+        actEl.setAttribute('aria-pressed', String(hide));
+        actEl.setAttribute('aria-label', hide ? 'Draw this step on the map' : 'Hide this step on the map');
+        actEl.title = hide ? 'Hidden from the map. Click to draw it again' : 'Hide this step on the map';
+        actEl.innerHTML = hide ? ICON_EYE_OFF : ICON_EYE;
+        syncQuestLayer();
+        renderQuestCarry();
+        saveQuestCfg();
+        break;
+      }
+      default:
+        return;
+    }
+  });
 }
 
 /** 状态栏临时说一句话，过几秒自动回到 refreshQuests 写的那句 */
@@ -5829,15 +5046,6 @@ function questBringHtml(bring) {
     rows.push(`<div class="qb-row qb-items"><span class="qb-tag">Items</span>${txt}</div>`);
   }
   return `<div class="quest-bring"><div class="qb-title">Bring into the raid</div>${rows.join('')}</div>`;
-}
-
-/**
- * 「进图要带」黄色高亮块（任务明细最上面那一块）。
- */
-function questBringBox(bring) {
-  const wrap = document.createElement('div');
-  wrap.innerHTML = questBringHtml(bring);
-  return wrap.firstElementChild || wrap;
 }
 
 /**
@@ -5964,13 +5172,12 @@ function focusQuest(taskId, opts = {}) {
   setQuestPanelOpen(true);
   quest.expanded.add(id);
 
-  // 任务可能被筛选条件挡着，先放开过滤再找
-  if (quest.ui.checkedOnly && !quest.checked.has(id)) { quest.ui.checkedOnly = false; $('#qc-checked').classList.remove('active'); }
-  if (quest.ui.trader) { quest.ui.trader = ''; $('#quest-trader').value = ''; }
-  if (quest.ui.levelMax) { quest.ui.levelMax = 0; $('#quest-level').value = '0'; }
+  const task = (quest.dump.tasks || []).find((t) => String(t.id) === id);
+  // The quest may be filtered out: lift the filters that hide it.
+  if (quest.ui.checkedOnly && !quest.checked.has(id)) quest.ui.checkedOnly = false;
+  if (quest.ui.keyOnly && !(task && questBringOf(task).keys.length)) quest.ui.keyOnly = false;
 
   // 商人分组折叠着的话，那一行虽然在 DOM 里但 display:none，scrollIntoView 等于没滚
-  const task = (quest.dump.tasks || []).find((t) => String(t.id) === id);
   if (task && task.trader) quest.collapsedTraders.delete(task.trader);
   // same for "By map" sections
   if (task) for (const m of (task.maps && task.maps.length ? task.maps : ['any'])) quest.collapsedTraders.delete(`map:${m}`);
@@ -5978,22 +5185,18 @@ function focusQuest(taskId, opts = {}) {
   // 「已完成」「不想做/失败」是"只看"语义：定位谁就把列表切到谁所在的那份清单。
   // 必须**双向**同步 —— 之前只在目标是已完成/不想做/失败时打开，定位一个普通任务时不会关掉，
   // 于是列表里只剩已完成的行，要定位的任务根本不在 DOM 里（用户报的"定位不到"）。
-  const isDone = questLine.done.has(id);
-  const isIgnored = questLine.ignored.has(id);
-  if (quest.ui.showDone !== isDone || quest.ui.showIgnored !== isIgnored) {
-    quest.ui.showDone = isDone;
-    quest.ui.showIgnored = isIgnored;
-    $('#qc-done').classList.toggle('active', isDone);
-    $('#qc-ignored').classList.toggle('active', isIgnored);
-  }
+  // "Done" lists done and skipped quests together: switch to the list the quest is in.
+  const inDone = questLine.done.has(id) || questLine.ignored.has(id);
+  quest.ui.showDone = quest.ui.showIgnored = inDone;
+  syncQuestChips();
 
   refreshQuests();
   let row = $(`#quest-list .quest-row[data-task-id="${id}"]`);
   // 还没找到（搜索词 / 本图 / 有地点把它挡在外面）：从任务线跳过来时再放开一轮
   if (!row && fromLine) {
     if (quest.ui.query) { quest.ui.query = ''; $('#quest-q').value = ''; }
-    if (quest.ui.mapOnly) { quest.ui.mapOnly = false; $('#qc-map').classList.remove('active'); }
-    if (quest.ui.locationOnly) { quest.ui.locationOnly = false; $('#qc-loc').classList.remove('active'); }
+    quest.ui.mapOnly = false;
+    syncQuestChips();
     refreshQuests();
     row = $(`#quest-list .quest-row[data-task-id="${id}"]`);
   }
