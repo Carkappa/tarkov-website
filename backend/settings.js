@@ -154,7 +154,10 @@ export function saveSettings(settings) {
   pendingSave = settings;
   saveTimer = setTimeout(() => saveSettingsNow(settings), 80);
 }
-addEventListener('pagehide', () => { if (pendingSave) saveSettingsNow(pendingSave); });
+/** Write a waiting save right away (the tab is being closed or hidden). */
+export function flushSettings() { if (pendingSave) saveSettingsNow(pendingSave); }
+addEventListener('pagehide', flushSettings);
+addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSettings(); });
 
 export function saveSettingsNow(settings) {
   clearTimeout(saveTimer);

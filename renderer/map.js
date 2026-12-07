@@ -91,6 +91,9 @@ async function init() {
   view.setMapNames(mapNames);
   state.cfg = await api.getConfig();
   state.applyState = await api.getState();
+  // initQuests() below picks the quest save by game mode: give it the real one, not the PVP fallback
+  // (the first state event comes later, and the quest list would show the wrong mode until then).
+  if (state.applyState && state.applyState.gameMode) state.gameMode = state.applyState.gameMode;
   // 赛季文件刷点（版本活动：在地图上找赛季文件）——静态快照，离线可用
   try {
     state.season = await (await fetch('data/season-documents.json')).json();
@@ -3849,16 +3852,20 @@ function buildStoryIndex() {
 
 function saveStoryCfg() {
   clearTimeout(story.saveTimer);
-  story.saveTimer = setTimeout(() => {
-    api.setConfig({
-      story: {
-        byMode: serializeStoryByMode(story.byMode),
-        // 老版本只读这两个字段（当前模式的镜像），留着不费事，也方便回退
-        checked: [...story.checked],
-        choices: { ...story.choices },
-      },
-    }).catch(() => {});
-  }, 400);
+  story.saveTimer = setTimeout(writeStoryCfg, 400);
+}
+
+function writeStoryCfg() {
+  clearTimeout(story.saveTimer);
+  story.saveTimer = null;
+  api.setConfig({
+    story: {
+      byMode: serializeStoryByMode(story.byMode),
+      // 老版本只读这两个字段（当前模式的镜像），留着不费事，也方便回退
+      checked: [...story.checked],
+      choices: { ...story.choices },
+    },
+  }).catch(() => {});
 }
 
 /**
@@ -4420,7 +4427,23 @@ function wireGuideContent(card) {
 
 function saveQuestCfg() {
   clearTimeout(quest.saveTimer);
-  quest.saveTimer = setTimeout(() => {
+  quest.saveTimer = setTimeout(writeQuestCfg, 400);
+}
+
+// Closing or switching away from the tab: save waiting quest / story changes now instead of
+// after the 0.4 s wait, or the last click before closing would be lost.
+function flushPendingSaves() {
+  if (quest.saveTimer) writeQuestCfg();
+  if (story.saveTimer) writeStoryCfg();
+  if (api.flushSaves) api.flushSaves();
+}
+addEventListener('pagehide', flushPendingSaves);
+addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushPendingSaves(); });
+
+function writeQuestCfg() {
+  clearTimeout(quest.saveTimer);
+  quest.saveTimer = null;
+  {
     // 进度（checked / done / doneSkip / ignored）按模式分开存：三份一起写。
     // **必须三份都带上** —— 主进程 config:set 对 quests 是整体替换（浅合并），
     // 只传当前模式会把另外两个模式的存档抹掉。
@@ -4458,7 +4481,7 @@ function saveQuestCfg() {
         lineFilter: questLine.filter || 'todo',
       },
     }).catch(() => {});
-  }, 400);
+  }
 }
 
 function currentMapId() {

@@ -8,7 +8,7 @@
 //
 // The library page runs in an iframe inside the map page and shares this same instance
 // (see resolveApi at the bottom), just like the desktop windows shared one main process.
-import { loadSettings, saveSettings, saveSettingsNow, applyPatch, exportSettings, parseImportedSettings } from './settings.js';
+import { loadSettings, saveSettings, saveSettingsNow, flushSettings, applyPatch, exportSettings, parseImportedSettings } from './settings.js';
 import * as annotations from './annotations.js';
 import { loadJson } from './data.js';
 import { keyInfo, keyMapIndex, hideoutFacilities } from './economy.js';
@@ -314,6 +314,8 @@ function createApi() {
       broadcast({});
       return settings;
     },
+    // The page is closing or hidden: write waiting settings to storage now.
+    flushSaves: () => flushSettings(),
     exportData: () => exportSettings(settings, annotations.get()),
     importData: async (text) => {
       const imported = parseImportedSettings(text);
